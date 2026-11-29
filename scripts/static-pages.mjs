@@ -58,9 +58,6 @@ ${list(['Et tiedä, mitä tarvitset: tekoäly selvittää tarpeen ja tekee suunn
 <p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong></p>
 ${list(['Helppo tilata: yhtä vaivatonta kuin minkä tahansa digitaalisen palvelun ostaminen.', 'Vastuu lopputuloksesta: ammattimaisen palvelu- ja urakointiyrityksen ote.', 'Työyhteisö: tiimit, joihin ihmiset haluavat kuulua.'])}
 <p>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
-<h3>Kaksi tapaa saada työ tehtyä</h3>
-<p><strong lang="en">Get to Work:</strong> kevyt ja nopea malli yksinkertaisiin ja selkeästi määriteltäviin töihin. Saat sopivat tekijät nopeasti ja joustavasti.</p>
-<p><strong lang="en">Get to Work PRO:</strong> isommat kokonaisuudet ja ulkoistukset. Ostat sovitun lopputuloksen, et tekijöiden tunteja. Tekoäly laatii tarjouksen, ja kun otat yhteyttä, tiimimme näkee valmiin suunnitelman. Yksi kumppani suunnittelee, johtaa ja vastaa laadusta.</p>
 <h3>Nämä ihmiset saavat sen tehtyä</h3>
 <p>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan: siivouksen ammattilainen, joustava tekijä, logistiikan osaaja, tapahtuma-avustaja, verkkosuunnittelija, somesisältöjen tekijä, markkinoinnin asiantuntija ja kuvaaja.</p>
 <p>Tulossa: kiinteistö ja korjaus, muutot, design ja sisältö, liiketoiminta (myynti, projektinhallinta, kirjanpito) sekä IT ja teknologia.</p>
@@ -99,6 +96,11 @@ ${list(['Hinta ennen aloitusta, ja maksat vasta, kun olet hyväksynyt työn.', '
 <p><strong>Missio:</strong> Tehdä töiden teettämisestä ja töihin pääsemisestä mahdollisimman helppoa.</p>
 <p><strong>Visio:</strong> Yritysten tarpeet ja ihmisten osaaminen löytävät toisensa yhdellä viestillä.</p>
 <p><strong>Kulttuuri:</strong> Ei vain paikka, josta saa töitä, vaan paikka, jossa halutaan olla töissä. Tekoäly on mahdollistaja. Ihmiset ovat pääosassa.</p>
+
+<h2>Get to Work PRO: kun tarvitset kumppanin, et vain tekijöitä.</h2>
+<p>Crew kantaa jo ison vastuun yksittäisestä työstä. PRO on laajempaa ja jatkuvaa yhteistyötä: olemme mukana suunnittelussa, työnjohdossa ja laadussa, ja tekoäly pitää kokonaisuuden koossa. Vähän kuin jäsenyys, jolla Get to Work toimii tiiminne jatkeena.</p>
+${list(['Oma vastuuhenkilö koko kokonaisuudelle', 'Yhteinen suunnitelma: tavoitteet, vaiheet ja resurssit', 'Työnjohto: me johdamme tekijät', 'Useampi Crew samassa kokonaisuudessa', 'Laatu ja säännöllinen raportointi', 'Jatkuvuus ja varahenkilöt', 'Tekoäly taustalla pitää tarjoukset, aikataulut ja resurssit ajan tasalla', 'Yksi sopimus, yksi lasku'])}
+<p><a href="mailto:${EMAIL}?subject=Get%20to%20Work%20PRO">Kysy PRO:sta</a></p>
 
 <h2>Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=T%C3%B6ihin%20Get%20to%20Workiin">Ansaitse Get to Workissa</a></p>
@@ -194,7 +196,7 @@ writeFileSync(new URL('llms.txt', dist), `# Get to Work
 
 > Get to Work (Gettowork Oy, Espoo) on tekoälyavusteinen palveluyritys. Asiakas kertoo ongelman, tekoäly selvittää tarpeen ja tekee suunnitelman hintoineen, ja työn tekevät Get to Workin Crew-tiimit ja vahvistetut kumppanit. Asiakas ei tilaa ihmisiä vaan ratkaisun. Palvelualueet: siivous ja ylläpito, henkilöstö, web ja verkkokaupat, some ja markkinointi sekä video ja valokuvaus; lisää on tulossa. Better ways to get work done. Better ways to get to work. Prompt to done.
 
-Kaksi palvelumallia: Get to Work (kevyt malli selkeisiin töihin) ja Get to Work PRO (Get to Work vastaa suunnittelusta, työnjohdosta ja laadusta). Get to Work ei ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Crewit ja urapolku ovat rakenteilla.
+Get to Work PRO on laajempaa, jatkuvaa yhteistyötä jäsenyyden tapaan: oma vastuuhenkilö, työnjohto, useampi Crew ja raportointi. Get to Work ei ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Crewit ja urapolku ovat rakenteilla.
 
 ## Sivut
 

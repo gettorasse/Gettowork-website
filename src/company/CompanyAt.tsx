@@ -135,6 +135,7 @@ const DOCK_ITEMS: DockItem[] = [
   { id: 'tyontekijoille', label: 'Työntekijöille' },
   { id: 'laatu', label: 'Laatu' },
   { id: 'meista', label: 'Meistä' },
+  { id: 'pro', label: 'PRO' },
 ];
 
 export function Company() {
@@ -153,6 +154,7 @@ export function Company() {
     <Workers />
     <Quality />
     <About />
+    <Pro />
     <Closing />
     <SectionDock items={DOCK_ITEMS} />
   </main>;
@@ -260,52 +262,6 @@ const PILLARS = [
   { i: 'users', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
 ];
 
-const MODELS = [
-  {
-    k: 'Get to Work', tag: 'Kevyt ja nopea', meter: 45,
-    rows: [
-      ['Sopii', 'Selkeisiin töihin, myös suoraan palvelualueista valiten'],
-      ['Saat', 'Ratkaisun ja sopivat tekijät nopeasti'],
-      ['Ohjaus', 'Sinä hyväksyt suunnitelman, tekijät toteuttavat'],
-      ['Painopiste', 'Nopeus, joustavuus ja helppous'],
-    ],
-  },
-  {
-    k: 'Get to Work PRO', tag: 'Valmis lopputulos', meter: 100,
-    rows: [
-      ['Sopii', 'Isompiin kokonaisuuksiin ja ulkoistuksiin'],
-      ['Saat', 'Sovitun lopputuloksen, et tekijöiden tunteja'],
-      ['Käynnistys', 'Tekoäly laatii tarjouksen. Kun otat yhteyttä, tiimimme näkee valmiin suunnitelman'],
-      ['Vastuu', 'Yksi kumppani suunnittelee, johtaa ja vastaa laadusta'],
-    ],
-  },
-] as const;
-
-function Models() {
-  const [m, setM] = useState(1);
-  const model = MODELS[m];
-  return <div className="at-models" data-reveal>
-    <div className={`at-switch is-${m}`} role="tablist" aria-label="Palvelumallit">
-      <span className="at-switch__thumb" aria-hidden="true" />
-      {MODELS.map((x, n) => <button key={x.k} type="button" role="tab" aria-selected={m === n} lang="en"
-        className={`at-switch__btn${m === n ? ' is-on' : ''}`} onClick={() => setM(n)}>{x.k}</button>)}
-    </div>
-    <div key={m} className={`at-model${m === 1 ? ' at-model--pro' : ''}`} role="tabpanel">
-      <div className="at-model__head">
-        <p className="at-model__name" lang="en">{model.k}</p>
-        <span className="at-model__tag">{model.tag}</span>
-      </div>
-      <dl className="at-model__rows">
-        {model.rows.map(([k, val], n) => <div key={k} style={v('--i', n)}><dt>{k}</dt><dd>{val}</dd></div>)}
-      </dl>
-      <div className="at-model__meter">
-        <span>Get to Workin vastuu</span>
-        <span className="at-model__track"><span style={v('--w', `${model.meter}%`)} /></span>
-      </div>
-    </div>
-  </div>;
-}
-
 type Area = { k: string; d: string; i: string; items: string[]; img?: string; pos?: string; role?: string };
 const AREAS_NOW: Area[] = [
   { k: 'Siivous ja ylläpito', role: 'Siivouksen ammattilainen', i: 'drop', img: 'c06-luumu', d: 'Pidän tilat puhtaina, ettei sinun tarvitse ajatella siivousta lainkaan.', items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous'] },
@@ -401,9 +357,6 @@ function WhatWeDo() {
         </div>)}
       </div>
       <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
-
-      <h3 className="at-h3 at-ink" data-reveal>Kaksi tapaa saada työ tehtyä</h3>
-      <Models />
 
       <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
       <p className="at-lead" data-reveal>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan. Valitse osaaja tai palvelu suoraan, tai kerro ongelmasi, niin tekoäly kokoaa sopivat tekijät. Uusia osaajia tulee koko ajan.</p>
@@ -883,6 +836,59 @@ function About() {
 }
 
 // --- Lopetus ---------------------------------------------------------------------------------
+
+// --- Get to Work PRO: laajempi yhteistyö, jäsenyyden tapaan ----------------------------------
+
+const PRO_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Get to Work PRO')}`;
+
+const PRO_ITEMS = [
+  { i: 'users', t: 'Oma vastuuhenkilö', d: 'Yksi yhteyshenkilö koko kokonaisuudelle.' },
+  { i: 'doc', t: 'Yhteinen suunnitelma', d: 'Tavoitteet, vaiheet ja resurssit sovitaan yhdessä.' },
+  { i: 'shield', t: 'Työnjohto', d: 'Me johdamme tekijät, sinun ei tarvitse.' },
+  { i: 'layers', t: 'Useampi Crew', d: 'Esimerkiksi siivous, logistiikka ja markkinointi samassa kokonaisuudessa.' },
+  { i: 'star', t: 'Laatu ja raportointi', d: 'Säännöllinen raportti tehdystä ja seuraavista askelista.' },
+  { i: 'calendar', t: 'Jatkuvuus', d: 'Varahenkilöt, ettei työ katkea poissaoloihin.' },
+  { i: 'zap', t: 'Tekoäly taustalla', d: 'Tarjoukset, aikataulut ja resurssit pysyvät ajan tasalla.' },
+  { i: 'euro', t: 'Yksi sopimus, yksi lasku', d: 'Selkeä kokonaisuus ilman erillisiä tilauksia.' },
+];
+
+const PRO_CREWS = [
+  { k: 'Cleaning Crew', s: 'Käynnissä', w: 100 },
+  { k: 'Logistics Crew', s: 'Ensi viikolla', w: 55 },
+  { k: 'Marketing Crew', s: 'Kuukausisuunnitelma', w: 75 },
+];
+
+function Pro() {
+  const [ref, inView] = useInView<HTMLDivElement>(0.3);
+  return <section id="pro" className="at-band at-pro" aria-labelledby="at-pro-title">
+    <div className="at-wrap">
+      <p className="at-kicker" lang="en" data-reveal>Get to Work PRO</p>
+      <h2 id="at-pro-title" className="at-h2" data-reveal>Kun tarvitset kumppanin, et vain tekijöitä.</h2>
+      <p className="at-lead at-lead--on-blue" data-reveal>Crew kantaa jo ison vastuun yksittäisestä työstä. PRO on laajempaa ja jatkuvaa yhteistyötä: olemme mukana suunnittelussa, työnjohdossa ja laadussa, ja tekoäly pitää kokonaisuuden koossa. Vähän kuin jäsenyys, jolla Get to Work toimii tiiminne jatkeena.</p>
+      <div className="at-pro__grid">
+        <ul className="at-pro__list">
+          {PRO_ITEMS.map((x, n) => <li key={x.t} data-reveal style={d(n % 4)}>
+            <span className="at-pro__i"><Icon n={x.i} /></span>
+            <span><b>{x.t}</b><small>{x.d}</small></span>
+          </li>)}
+        </ul>
+        <div ref={ref} className={`at-pro__card${inView ? ' is-in' : ''}`} data-reveal aria-hidden="true">
+          <div className="at-pro__head"><b>Asiakas Oy</b><span lang="en">PRO</span></div>
+          <p className="at-pro__k">Vastuuhenkilö</p>
+          <div className="at-pro__lead"><Face c="c02-lasit" /><span><b lang="en">Crew Manager</b><small>Vastaa koko kokonaisuudesta</small></span></div>
+          <p className="at-pro__k">Crewit</p>
+          {PRO_CREWS.map((c, n) => <div key={c.k} className="at-pro__crew" style={v('--i', n)}>
+            <span><b lang="en">{c.k}</b><small>{c.s}</small></span>
+            <span className="at-pro__bar"><span style={v('--w', `${c.w}%`)} /></span>
+          </div>)}
+          <div className="at-pro__report"><Icon n="doc" />Kuukausiraportti valmis<span className="at-pro__ok"><Check /></span></div>
+          <p className="at-pro__src">Esimerkki</p>
+        </div>
+      </div>
+      <a className="at-btn at-btn--white" href={PRO_HREF} data-reveal>Kysy PRO:sta <span aria-hidden="true">→</span></a>
+    </div>
+  </section>;
+}
 
 function Closing() {
   return <section className="at-close" data-section-dock-hide aria-labelledby="at-close-title">
