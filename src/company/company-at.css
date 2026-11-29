@@ -547,3 +547,4 @@
 @media (prefers-reduced-motion: reduce) { .at-marq { overflow-y: auto; } .at-marq__list[aria-hidden] { display: none; } }
 .at-people { margin-top: clamp(64px, 8vw, 96px); }
 .at-people .at-h3 { margin-top: 0 !important; }
+.at-sol--white .at-sol__card { background: #fff; box-shadow: 0 12px 32px rgb(11 20 80 / 0.06); }

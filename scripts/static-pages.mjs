@@ -59,7 +59,7 @@ ${list(['Et tiedä, mitä tarvitset: tekoäly selvittää tarpeen ja tekee suunn
 ${list(['Helppo tilata: yhtä vaivatonta kuin minkä tahansa digitaalisen palvelun ostaminen.', 'Vastuu lopputuloksesta: ammattimaisen palvelu- ja urakointiyrityksen ote.', 'Työyhteisö: tiimit, joihin ihmiset haluavat kuulua.'])}
 <p>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
 <h3>Nämä ihmiset saavat sen tehtyä</h3>
-<p>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan: siivouksen ammattilainen, joustava tekijä, logistiikan osaaja, tapahtuma-avustaja, verkkosuunnittelija, somesisältöjen tekijä, markkinoinnin asiantuntija ja kuvaaja.</p>
+<p>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan: siivouksen ammattilainen, joustava tekijä, logistiikan osaaja, tapahtuma-avustaja, verkkosuunnittelija, somesisältöjen tekijä, markkinoinnin asiantuntija, kuvaaja, kuljettaja, ikkunanpesijä, graafinen suunnittelija, sisällöntuottaja, videoeditoija, myyjä, asiakaspalvelija, projektipäällikkö, tekoälyasiantuntija ja IT-tukihenkilö.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
 <p>Kerro avustajallemme, mitä haluat saada ratkaistuksi. Se selvittää, mitä oikeasti tarvitset, ja tekee suunnitelman, jonka voit hyväksyä, muuttaa tai hylätä.</p>
@@ -91,10 +91,12 @@ ${list(['Rookie: aloitat työelämässä ja opit kokeneempien rinnalla.', 'Crew 
 ${list(['Hinta ennen aloitusta, ja maksat vasta, kun olet hyväksynyt työn.', 'Varmennettu osaaminen sekä tarvittavat luvat ja vakuutukset.', 'Yhteiset standardit, koulutus, laadunvalvonta ja arviot jokaisesta työstä.', 'Tutut tekijät ja varahenkilöt.', 'PRO-palvelussa yksi vastuullinen kumppani. Vastuut sovitaan ennen aloitusta.', 'Tekoäly auttaa päätöksissä, mutta ihmiset vastaavat ammattitaidosta, turvallisuudesta ja laadusta.'])}
 <p>Automatisoimme kaiken vastuun ympärillä, emme vastuuta. <span lang="en">People powered. AI assisted.</span></p>
 
-<h2>Yhtä hyvä asiakkaille ja tekijöille.</h2>
-<p><strong>Missio:</strong> Tehdä töiden teettämisestä ja töihin pääsemisestä mahdollisimman helppoa.</p>
-<p><strong>Visio:</strong> Yritysten tarpeet ja ihmisten osaaminen löytävät toisensa yhdellä viestillä.</p>
-<p><strong>Kulttuuri:</strong> Ei vain paikka, josta saa töitä, vaan paikka, jossa halutaan olla töissä. Tekoäly on mahdollistaja. Ihmiset ovat pääosassa.</p>
+<h2>Enemmän kuin keikkojen välitys.</h2>
+<p>Oman työn tai yrityksen luominen on nykyään vaikeaa. Keikkatyössä tekijä jää usein yksin: pitäisi löytää asiakkaat, hoitaa markkinointi ja todistaa osaamisensa. Get to Work on väliporras. Crewin kautta voit tarjota omaa osaamistasi palveluna turvallisesti, ja työllä on isompi merkitys.</p>
+${list(['Sinä tuot osaamisen: teet sitä, missä olet hyvä, omassa Crewissäsi ja ilman omaa yritystä.', 'Me varmistamme laadun: palvelu vastaa sitä, mitä luvattiin.', 'Me tuomme näkyvyyden: markkinointi, asiakkaat ja tekoäly toimivat taustalla puolestasi.'])}
+<p><strong>Missio:</strong> Tehdä oman osaamisen tarjoamisesta turvallista ja töiden teettämisestä helppoa.</p>
+<p><strong>Visio:</strong> Paikka, jossa asiat saadaan tehtyä ja oikeat ihmiset pääsevät tekemään oikeita asioita.</p>
+<p>Tekoäly on mahdollistaja. Ihmiset ovat pääosassa.</p>
 
 <h2>Get to Work PRO: kun tarvitset kumppanin, et vain tekijöitä.</h2>
 <p>Crew kantaa jo ison vastuun yksittäisestä työstä. PRO on laajempaa ja jatkuvaa yhteistyötä: olemme mukana suunnittelussa, työnjohdossa ja laadussa, ja tekoäly pitää kokonaisuuden koossa. Vähän kuin jäsenyys, jolla Get to Work toimii tiiminne jatkeena.</p>

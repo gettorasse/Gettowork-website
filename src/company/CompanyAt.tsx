@@ -262,21 +262,31 @@ const PILLARS = [
   { i: 'users', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
 ];
 
-type Pro = { role: string; d: string; img: string; pos?: string };
+type Maker = { role: string; d: string; img: string; pos?: string };
 /** Osaajat, joiden palvelut ovat tilattavissa nyt. Lyhyt rooli ja pieni selitys, kuten Airtaskerin listassa. */
-const PROS: Pro[] = [
+const PROS: Maker[] = [
   { role: 'Siivouksen ammattilainen', d: 'Toimitilat, rakennus- ja muuttosiivous', img: 'c06-luumu' },
-  { role: 'Joustava tekijä', d: 'Lisäkädet ruuhkiin ja poissaoloihin', img: 'c04-vaalea' },
-  { role: 'Logistiikan osaaja', d: 'Inventaariot, keräily ja palautukset', img: 'c07-pipo' },
-  { role: 'Tapahtuma-avustaja', d: 'Messut, opastus, pystytys ja purku', img: 'c08-pinkki' },
   { role: 'Verkkosuunnittelija', d: 'Kotisivut ja verkkokaupat, jotka myyvät', img: 'c02-lasit' },
+  { role: 'Joustava tekijä', d: 'Lisäkädet ruuhkiin ja poissaoloihin', img: 'c04-vaalea' },
   { role: 'Somesisältöjen tekijä', d: 'Postaukset, lyhytvideot ja yhteisö', img: 'c05-punakihara' },
+  { role: 'Logistiikan osaaja', d: 'Inventaariot, keräily ja palautukset', img: 'c07-pipo' },
   { role: 'Markkinoinnin asiantuntija', d: 'Kampanjat ja somemainonta', img: 'moment-sketch', pos: '70% 30%' },
+  { role: 'Tapahtuma-avustaja', d: 'Messut, opastus, pystytys ja purku', img: 'c08-pinkki' },
   { role: 'Kuvaaja', d: 'Yritysvideot ja tuotekuvat', img: 'cover-table', pos: '50% 35%' },
+  { role: 'Kuljettaja', d: 'Kuljetukset ja kuriirityöt', img: 'moment-doorway', pos: '78% 22%' },
+  { role: 'Graafinen suunnittelija', d: 'Logot, ilme ja painotuotteet', img: 'cover-writer', pos: '40% 25%' },
+  { role: 'Ikkunanpesijä', d: 'Ikkunat ja lasipinnat', img: 'c07-pipo' },
+  { role: 'Sisällöntuottaja', d: 'Tekstit, blogit ja uutiskirjeet', img: 'cover-newcomer', pos: '50% 15%' },
+  { role: 'Myyjä', d: 'Liidit, myynti ja asiakastapaamiset', img: 'moment-doorway', pos: '28% 22%' },
+  { role: 'Videoeditoija', d: 'Leikkaus ja somevideot', img: 'scene-camera', pos: '72% 30%' },
+  { role: 'Asiakaspalvelija', d: 'Puhelin, chat ja sähköposti', img: 'c08-pinkki' },
+  { role: 'Projektipäällikkö', d: 'Projektit alusta loppuun', img: 'c02-lasit' },
+  { role: 'Tekoälyasiantuntija', d: 'Tekoälyratkaisut ja automaatiot', img: 'workspace', pos: '50% 30%' },
+  { role: 'IT-tukihenkilö', d: 'Laitteet, ohjelmistot ja käyttäjätuki', img: 'c04-vaalea' },
 ];
 const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
 
-function ProCard({ p, hidden }: { p: Pro; hidden?: boolean }) {
+function ProCard({ p, hidden }: { p: Maker; hidden?: boolean }) {
   return <a className="at-proc" href={orderHref(p.role)} tabIndex={hidden ? -1 : undefined}>
     <span className="at-proc__img"><img src={`${IMG}/${p.img}.webp`} alt="" loading="lazy" style={p.pos ? { objectPosition: p.pos, height: '100%' } : undefined} /></span>
     <span className="at-proc__t"><b>{p.role}</b><small>{p.d}</small></span>
@@ -772,20 +782,31 @@ function Dual() {
   </p>;
 }
 
+const MEANING = [
+  { i: 'star', t: 'Sinä tuot osaamisen', d: 'Teet sitä, missä olet hyvä, omassa Crewissäsi ja ilman omaa yritystä.' },
+  { i: 'shield', t: 'Me varmistamme laadun', d: 'Get to Work huolehtii, että palvelu vastaa sitä, mitä luvattiin.' },
+  { i: 'trend', t: 'Me tuomme näkyvyyden', d: 'Markkinointi, asiakkaat ja tekoäly toimivat taustalla puolestasi.' },
+];
+
 function About() {
   return <section id="meista" className="at-band at-band--tint" aria-labelledby="at-about-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Meistä</p>
-      <h2 id="at-about-title" className="at-h2 at-ink" data-reveal>Yhtä hyvä asiakkaille ja tekijöille.</h2>
-      <p className="at-lead" data-reveal>Rakennamme yritystä, joka palvelee yhtä hyvin asiakkaita kuin työntekijöitä. Asiakkaille tarjoamme helpon ja luotettavan tavan saada työt tehtyä. Työntekijöille tarjoamme nopean pääsyn työelämään ja mahdollisuuden rakentaa pitkäaikainen ura.</p>
+      <h2 id="at-about-title" className="at-h2 at-ink" data-reveal>Enemmän kuin keikkojen välitys.</h2>
+      <p className="at-lead" data-reveal>Oman työn tai yrityksen luominen on nykyään vaikeaa. Keikkatyössä tekijä jää usein yksin: pitäisi löytää asiakkaat, hoitaa markkinointi ja todistaa osaamisensa. Get to Work on väliporras. Crewin kautta voit tarjota omaa osaamistasi palveluna turvallisesti, ja työllä on isompi merkitys.</p>
+      <div className="at-sol at-sol--white">
+        {MEANING.map((m, n) => <div key={m.t} className="at-sol__card" data-reveal style={d(n)}>
+          <span className="at-sol__i"><Icon n={m.i} /></span>
+          <b>{m.t}</b><small>{m.d}</small>
+        </div>)}
+      </div>
       <Dual />
       <figure className="at-wide" data-reveal>
         <img src={`${IMG}/street.webp`} alt="Get to Workin tekijöitä kadulla toimiston edessä." loading="lazy" />
       </figure>
-      <div className="at-mv at-mv--3">
-        <div className="at-mv__card" data-reveal><p className="at-kicker at-kicker--blue">Missio</p><p>Tehdä töiden teettämisestä ja töihin pääsemisestä mahdollisimman helppoa.</p></div>
-        <div className="at-mv__card at-mv__card--blue" data-reveal style={d(1)}><p className="at-kicker">Visio</p><p>Yritysten tarpeet ja ihmisten osaaminen löytävät toisensa yhdellä viestillä.</p></div>
-        <div className="at-mv__card" data-reveal style={d(2)}><p className="at-kicker at-kicker--blue">Kulttuuri</p><p>Ei vain paikka, josta saa töitä, vaan paikka, jossa halutaan olla töissä.</p></div>
+      <div className="at-mv">
+        <div className="at-mv__card" data-reveal><p className="at-kicker at-kicker--blue">Missio</p><p>Tehdä oman osaamisen tarjoamisesta turvallista ja töiden teettämisestä helppoa.</p></div>
+        <div className="at-mv__card at-mv__card--blue" data-reveal style={d(1)}><p className="at-kicker">Visio</p><p>Paikka, jossa asiat saadaan tehtyä ja oikeat ihmiset pääsevät tekemään oikeita asioita.</p></div>
       </div>
       <p className="at-tagline at-tagline--center" data-reveal>Tekoäly on mahdollistaja. Ihmiset ovat pääosassa.</p>
     </div>
