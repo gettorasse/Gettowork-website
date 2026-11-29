@@ -116,6 +116,10 @@ const ICONS: Record<string, string> = {
   grad: 'M22 10L12 5 2 10l10 5 10-5zM6 12v5c3 3 9 3 12 0v-5',
   heart: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z',
   arrow: 'M5 12h14M12 5l7 7-7 7',
+  monitor: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4',
+  trend: 'M23 6l-9.5 9.5-5-5L1 18M17 6h6v6',
+  sparkle: 'M12 3l1.9 5.8L20 10.7l-5.6 2.2L12 19l-2.4-6.1L4 10.7l6.1-1.9zM19 3v4M21 5h-4',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35',
 };
 const Icon = ({ n }: { n: string }) => <svg className="at-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n]} /></svg>;
 
@@ -176,7 +180,7 @@ function Hero({ headingRef }: { headingRef: React.RefObject<HTMLHeadingElement |
         <h1 id="at-hero-title" ref={headingRef} tabIndex={-1} className="at-hero__title">
           <span>Mitä pitäisi</span> <span className="at-hero__accent">saada tehtyä?</span>
         </h1>
-        <p className="at-hero__sub">Kerro tarpeesi. Me kokoamme tekijät ja huolehdimme toteutuksesta.</p>
+        <p className="at-hero__sub">Kerro, mitä haluat saada ratkaistuksi. Me laadimme suunnitelman, kokoamme tekijät ja huolehdimme toteutuksesta.</p>
         <div className="at-hero__btns">
           <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
           <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ansaitse Get to Workissa</a>
@@ -190,6 +194,8 @@ function Hero({ headingRef }: { headingRef: React.RefObject<HTMLHeadingElement |
 // --- Miksi (sininen osio): ongelma kääntyy ratkaisuksi ------------------------------------
 
 const FIXES = [
+  ['Et tiedä, mitä tarvitset', 'Tekoäly selvittää tarpeen ja tekee suunnitelman: mitä tehdään ja missä järjestyksessä'],
+  ['Tilaat tekijän, et lopputulosta', 'Tilaat ratkaisun, ja me vastaamme siitä, että se toteutuu'],
   ['Epävarmuus tekijän ammattitaidosta', 'Varmennettu osaaminen ja tehtäväkohtaiset pätevyysvaatimukset'],
   ['Vaihtuva henkilöstö', 'Pysyvät tiimit ja tutut tekijät'],
   ['Epätasainen työn laatu', 'Yhteiset standardit, koulutus ja laadunvalvonta'],
@@ -258,19 +264,19 @@ const MODELS = [
   {
     k: 'Get to Work', tag: 'Kevyt ja nopea', meter: 45,
     rows: [
-      ['Sopii', 'Yksinkertaisiin ja selkeästi määriteltäviin töihin'],
-      ['Saat', 'Sopivat tekijät nopeasti ja joustavasti'],
-      ['Työnjohto', 'Sinä kerrot, mitä tehdään'],
+      ['Sopii', 'Selkeisiin töihin, myös suoraan palvelualueista valiten'],
+      ['Saat', 'Ratkaisun ja sopivat tekijät nopeasti'],
+      ['Ohjaus', 'Sinä hyväksyt suunnitelman, tekijät toteuttavat'],
       ['Painopiste', 'Nopeus, joustavuus ja helppous'],
     ],
   },
   {
     k: 'Get to Work PRO', tag: 'Valmis lopputulos', meter: 100,
     rows: [
-      ['Sopii', 'Kokonaisiin töihin ja urakoihin'],
+      ['Sopii', 'Isompiin kokonaisuuksiin ja ulkoistuksiin'],
       ['Saat', 'Sovitun lopputuloksen, et tekijöiden tunteja'],
-      ['Työnjohto', 'Get to Work suunnittelee, johtaa ja valvoo laadun'],
-      ['Vastuu', 'Yksi sopimuskumppani vastaa koko työstä'],
+      ['Käynnistys', 'Tekoäly laatii tarjouksen. Kun otat yhteyttä, tiimimme näkee valmiin suunnitelman'],
+      ['Vastuu', 'Yksi kumppani suunnittelee, johtaa ja vastaa laadusta'],
     ],
   },
 ] as const;
@@ -300,12 +306,70 @@ function Models() {
   </div>;
 }
 
+const AREAS = [
+  { k: 'Siivous ja ylläpito', i: 'drop', now: true, items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous', 'Ylläpitosiivous'] },
+  { k: 'Henkilöstö', i: 'users', now: true, items: ['Vuokratyö', 'Varasto ja logistiikka', 'Tapahtuma-avustajat'] },
+  { k: 'Web ja verkkokaupat', i: 'monitor', now: true, items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
+  { k: 'Some ja markkinointi', i: 'trend', now: true, items: ['Somesisällöt', 'Somemainonta', 'Kampanjat'] },
+  { k: 'Video ja valokuvaus', i: 'camera', now: true, items: ['Yritysvideot', 'Tuotekuvaus', 'Lyhytvideot'] },
+  { k: 'Kiinteistö ja korjaus', i: 'tool', now: false, items: ['Kiinteistöhuolto', 'Pienkorjaukset', 'Maalaus', 'Asennukset'] },
+  { k: 'Muutot ja tapahtumat', i: 'truck', now: false, items: ['Toimistomuutot', 'Messut ja tapahtumat', 'Kalusteiden kokoaminen'] },
+  { k: 'Design ja sisältö', i: 'layers', now: false, items: ['Graafinen suunnittelu', 'Tekstit', 'Käännökset'] },
+  { k: 'Liiketoiminta', i: 'doc', now: false, items: ['Myynti', 'Projektinhallinta', 'Hallinto', 'Kirjanpito'] },
+  { k: 'IT ja teknologia', i: 'zap', now: false, items: ['IT-tuki', 'Tekoälyratkaisut', 'Integraatiot'] },
+];
+const FILTERS = [['all', 'Kaikki'], ['now', 'Nyt'], ['soon', 'Tulossa']] as const;
+const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
+
+/** Palvelualueet: haku ja suodatus, toimivat palvelut tilattavissa suoraan. */
+function Services() {
+  const [q, setQ] = useState('');
+  const [f, setF] = useState<'all' | 'now' | 'soon'>('all');
+  const needle = q.trim().toLowerCase();
+  const groups = AREAS
+    .filter(a => f === 'all' || (f === 'now') === a.now)
+    .map(a => ({ ...a, hits: needle ? a.items.filter(x => x.toLowerCase().includes(needle) || a.k.toLowerCase().includes(needle)) : a.items }))
+    .filter(a => a.hits.length);
+  const total = groups.reduce((n, a) => n + a.hits.length, 0);
+  return <div className="at-svc" data-reveal>
+    <div className="at-svc__bar">
+      <label className="at-svc__search">
+        <Icon n="search" />
+        <span className="at-sr">Hae palvelua</span>
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Hae palvelua, esim. video" />
+      </label>
+      <div className="at-svc__filters" role="group" aria-label="Suodata palvelualueita">
+        {FILTERS.map(([k, t]) => <button key={k} type="button" aria-pressed={f === k} className={`at-svc__f${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{t}</button>)}
+      </div>
+    </div>
+    <p className="at-svc__count" aria-live="polite">{total} palvelua</p>
+    {groups.length ? <div className="at-svc__grid">
+      {groups.map((a, n) => <div key={a.k} className={`at-area${a.now ? '' : ' at-area--soon'}`} style={v('--i', n)}>
+        <div className="at-area__head">
+          <span className="at-area__i"><Icon n={a.i} /></span>
+          <b>{a.k}</b>
+          <span className={`at-area__tag${a.now ? ' is-now' : ''}`}>{a.now ? 'Nyt' : 'Tulossa'}</span>
+        </div>
+        <div className="at-area__items">
+          {a.hits.map(x => a.now
+            ? <a key={x} href={orderHref(x)}>{x}<span aria-hidden="true">→</span></a>
+            : <span key={x}>{x}</span>)}
+        </div>
+      </div>)}
+    </div> : <div className="at-svc__empty">
+      <p><b>Ei suoraa osumaa.</b> Kerro ongelmasi, niin tekoäly selvittää, mitä tarvitset.</p>
+      <a className="at-btn at-btn--pri" href={ORDER_HREF}>Kerro ongelmasi</a>
+    </div>}
+  </div>;
+}
+
 function WhatWeDo() {
   return <section id="mita-teemme" className="at-band" aria-labelledby="at-what-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Mikä Get to Work on</p>
-      <h2 id="at-what-title" className="at-h2 at-ink" data-reveal>Yksi kumppani. Kaikki tarvittavat tekijät.</h2>
-      <p className="at-lead" data-reveal>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, millaisen ammattilaisen tarvitset tai miten työ pitäisi toteuttaa. Riittää, että kerrot, mitä pitää saada tehtyä. Me löydämme ratkaisun, kokoamme oikeat tekijät ja huolehdimme toteutuksesta.</p>
+      <h2 id="at-what-title" className="at-h2 at-ink" data-reveal>Kerro ongelma. Saat ratkaisun.</h2>
+      <p className="at-lead" data-reveal>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, mitä tarvitset. Kerro, mitä haluat saada ratkaistuksi, niin tekoäly laatii sinulle suunnitelman: mitä kannattaa tehdä ja missä järjestyksessä. Me tuomme siihen ammattilaiset, työkalut ja tekijät ja pidämme huolen, että asiat toteutuvat sovitusti.</p>
+      <p className="at-big" data-reveal>Et tilaa ihmisiä. <span>Tilaat ratkaisun.</span></p>
 
       <div className="at-listbox" data-reveal>
         {PILLARS.map(s => <div key={s.t} className="at-listcard">
@@ -313,10 +377,14 @@ function WhatWeDo() {
           <span><b>{s.t}</b><small>{s.d}</small></span>
         </div>)}
       </div>
-      <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, kuten henkilöstöpalvelut ja erikoistuneet yritykset.</p>
+      <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
 
       <h3 className="at-h3 at-ink" data-reveal>Kaksi tapaa saada työ tehtyä</h3>
       <Models />
+
+      <h3 className="at-h3 at-ink" data-reveal>Palvelualueet</h3>
+      <p className="at-lead" data-reveal>Tiedätkö jo, mitä tarvitset? Valitse palvelu suoraan. Laajennamme palvelualueita jatkuvasti.</p>
+      <Services />
     </div>
   </section>;
 }
@@ -324,21 +392,38 @@ function WhatWeDo() {
 // --- Näin se toimii: tekoälyavustaja ja työn vaativuus -------------------------------------
 
 const STEPS = [
-  { t: 'Kerro tarpeesi', d: 'Omin sanoin, kirjoittamalla tai puhumalla. Tarpeen kertominen on maksutonta.' },
-  { t: 'Tarkennetaan yhdessä', d: 'Avustaja kysyy olennaiset kysymykset ja pyytää tarvittaessa kuvia.' },
-  { t: 'Saat selkeän ehdotuksen', d: 'Mitä tehdään, milloin, mihin lopputulokseen pyritään ja mitä työ maksaa.' },
-  { t: 'Hyväksy, ja työ tehdään', d: 'Voit myös pyytää muutoksia tai hylätä ehdotuksen. Maksat vasta, kun olet hyväksynyt työn.' },
+  { t: 'Kerro ongelmasi', d: 'Omin sanoin, kirjoittamalla tai puhumalla. Sinun ei tarvitse tietää, mitä tarvitset. Kertominen on maksutonta.' },
+  { t: 'Tekoäly selvittää tarpeen', d: 'Avustaja kysyy olennaiset kysymykset, pyytää tarvittaessa kuvia ja päättelee, mitä ratkaisu vaatii.' },
+  { t: 'Saat suunnitelman ja ehdotuksen', d: 'Suora lista siitä, mitä tehdään ja missä järjestyksessä, sekä tekijät, aikataulu ja hinta.' },
+  { t: 'Hyväksy, ja työ alkaa sovitusti', d: 'Voit myös pyytää muutoksia tai hylätä ehdotuksen. Maksat vasta, kun olet hyväksynyt työn.' },
 ];
 
 type Msg = { me?: boolean; t?: string; photo?: string };
 type Chat = {
   chip: string; msgs: Msg[]; level: string;
+  todo?: string[];
   plan: [string, string][];
   edit: [string, string];
   patch?: [string, string];
+  ok?: string;
 };
 
 const CHATS: Chat[] = [
+  {
+    chip: 'Myynti ei kulje', level: 'Professional',
+    msgs: [
+      { me: true, t: 'Verkkokauppamme ei myy, vaikka kävijöitä on.' },
+      { t: 'Kerrotko, mitä myytte ja mistä kävijät tulevat?' },
+      { me: true, t: 'Sisustustuotteita. Kävijät tulevat lähinnä Instagramista.' },
+      { t: 'Lähetätkö kuvakaappauksen tuotesivusta?' },
+      { me: true, photo: 'tuotesivu.png' },
+      { t: 'Kiitos! Kävijöitä tulee, mutta ostopolku katkeaa. Tarvitset tätä:' },
+    ],
+    todo: ['Tuotesivujen ja kassan selkeytys', 'Uudet tuotekuvat ja lyhytvideot', 'Somemainonta oikeille ostajille', 'Seuranta: mikä tuo myyntiä'],
+    plan: [['Tekijät', 'Web Crew, Media Crew ja Marketing Crew'], ['Työkalut', 'Analytiikka ja mainostyökalut sisältyvät'], ['Aikataulu', 'Valmis 4 viikossa'], ['Hinta', '3 900 € + alv, kiinteä']],
+    edit: ['Voisiko aloittaa somemainonnasta?', 'Onnistuu. Siirsin mainonnan ensimmäiseksi, ja muut vaiheet seuraavat perässä.'],
+    patch: ['Aikataulu', 'Mainonta heti, muut 4 viikossa'],
+  },
   {
     chip: 'Varasto', level: 'Standard',
     msgs: [
@@ -347,39 +432,27 @@ const CHATS: Chat[] = [
       { me: true, t: 'Noin 800 m². Hyllyt on, mutta järjestys puuttuu.' },
       { t: 'Lähetätkö kuvan hyllyistä? Niin arvioin työmäärän tarkemmin.' },
       { me: true, photo: 'varasto.jpg' },
-      { t: 'Kiitos! Tässä ehdotus:' },
+      { t: 'Kiitos! Tässä suunnitelma:' },
     ],
-    plan: [['Työ', 'Järjestely, hyllypaikat ja inventointi'], ['Tekijät', 'Logistics Crew: 3 tekijää ja Crew Leader'], ['Aikataulu', 'Tiistai ja keskiviikko ensi viikolla'], ['Lopputulos', 'Selkeä paikkajärjestys ja saldot ajan tasalla'], ['Hinta', '1 480 € + alv, kiinteä']],
+    todo: ['Hyllypaikkojen suunnittelu', 'Järjestely ja merkinnät', 'Inventointi ja saldot ajan tasalle'],
+    plan: [['Tekijät', 'Logistics Crew: 3 tekijää ja Crew Leader'], ['Aikataulu', 'Tiistai ja keskiviikko ensi viikolla'], ['Lopputulos', 'Selkeä paikkajärjestys ja oikeat saldot'], ['Hinta', '1 480 € + alv, kiinteä']],
     edit: ['Voisiko aloittaa jo maanantaina?', 'Onnistuu. Päivitin aikataulun maanantaille ja tiistaille, hinta pysyy samana.'],
     patch: ['Aikataulu', 'Maanantai ja tiistai ensi viikolla'],
   },
   {
-    chip: 'Tapahtuma', level: 'Standard',
+    chip: 'Ulkoistus', level: 'Complex',
     msgs: [
-      { me: true, t: 'Messuosastolle tarvitaan kaksi avustajaa kolmeksi päiväksi.' },
-      { t: 'Mitä avustajat tekevät: rakentavat osaston, opastavat asiakkaita vai molempia?' },
-      { me: true, t: 'Molempia. Messut ovat maaliskuussa.' },
-      { t: 'Onko osastosta kuvaa tai pohjapiirrosta?' },
-      { me: true, photo: 'osasto.png' },
-      { t: 'Hienoa, tässä ehdotus:' },
+      { me: true, t: 'Haluamme ulkoistaa koko markkinoinnin. Oma aika ei riitä.' },
+      { t: 'Mitä markkinointi nyt sisältää, ja mikä on tärkein tavoite?' },
+      { me: true, t: 'Some, uutiskirje ja kotisivut. Tavoite on lisää tarjouspyyntöjä.' },
+      { t: 'Selvä. Tämä on PRO-kokonaisuus: laadin tarjouksen, ja asiantuntijamme jatkaa siitä.' },
+      { t: 'Tässä alustava suunnitelma:' },
     ],
-    plan: [['Työ', 'Osaston rakennus, opastus ja purku'], ['Tekijät', 'Event Crew: 2 tekijää'], ['Aikataulu', 'Messujen ajan, purku viimeisenä iltana'], ['Lopputulos', 'Osasto valmiina ennen ovien avautumista'], ['Hinta', '1 290 € + alv, kiinteä']],
-    edit: ['Tarvitsemme kolmannen avustajan lauantaiksi.', 'Lisäsin kolmannen tekijän lauantaille. Päivitetty hinta on 1 490 € + alv.'],
-    patch: ['Hinta', '1 490 € + alv, kiinteä'],
-  },
-  {
-    chip: 'Myymälä', level: 'Complex',
-    msgs: [
-      { me: true, t: 'Myymälän ilme pitäisi uudistaa: hyllyt, valaistus ja maalaus.' },
-      { t: 'Tehdäänkö työ aukioloaikojen ulkopuolella?' },
-      { me: true, t: 'Kyllä, iltaisin ja sunnuntaina.' },
-      { t: 'Tämä on vaativa kokonaisuus. Lähetätkö kuvia tiloista? Ohjaan suunnittelun asiantuntijalle.' },
-      { me: true, photo: 'myymala.jpg' },
-      { t: 'Kiitos! Tässä alustava ehdotus:' },
-    ],
-    plan: [['Työ', 'Suunnittelu ja vaiheittainen toteutus'], ['Tekijät', 'Construction Crew, asiantuntija suunnittelee'], ['Aikataulu', 'Asiantuntija on yhteydessä seuraavana arkipäivänä'], ['Lopputulos', 'Uudistettu myymälä ilman aukiolokatkoja'], ['Hinta', 'Tarkentuu katselmuksen jälkeen']],
-    edit: ['Valaistus ensin, muut myöhemmin?', 'Kirjasin toiveen. Asiantuntija suunnittelee valaistuksen ensimmäiseksi vaiheeksi.'],
-    patch: ['Työ', 'Valaistus ensin, sitten hyllyt ja maalaus'],
+    todo: ['Nykytilan läpikäynti ja tavoitteet', 'Kuukausittainen sisältö- ja mainossuunnitelma', 'Kotisivuille selkeä tarjouspyyntöpolku', 'Raportti tuloksista joka kuukausi'],
+    plan: [['Malli', 'Get to Work PRO: vastaamme lopputuloksesta'], ['Laajuus', 'Some, uutiskirje ja kotisivut'], ['Tekijät', 'Marketing Crew ja vastuullinen asiantuntija'], ['Hinta', 'Kuukausihinta tarkentuu tapaamisessa']],
+    edit: ['Uutiskirje voi jäädä pois.', 'Selvä, poistin uutiskirjeen suunnitelmasta.'],
+    patch: ['Laajuus', 'Some ja kotisivut'],
+    ok: 'Kiitos! Asiantuntijamme näkee suunnitelman ja on yhteydessä seuraavana arkipäivänä.',
   },
 ];
 
@@ -443,7 +516,8 @@ function ChatDemo() {
       </div>)}
       {typing && <div className="at-msg at-msg--typing" aria-hidden="true"><i /><i /><i /></div>}
       {plan && <div key={`p-${run}`} className="at-offer">
-        <div className="at-offer__head"><b>Ehdotus</b><span className={`at-lvl at-lvl--${chat.level.toLowerCase()}`} lang="en">{chat.level}</span></div>
+        <div className="at-offer__head"><b>Suunnitelma</b><span className={`at-lvl at-lvl--${chat.level.toLowerCase()}`} lang="en">{chat.level}</span></div>
+        {chat.todo && <ol className="at-offer__todo">{chat.todo.map((t, n) => <li key={t} style={v('--i', n)}>{t}</li>)}</ol>}
         <dl>{chat.plan.map(([k, val], n) => <div key={k} style={v('--i', n)}><dt>{k}</dt><dd>{choice === 'edit' && chat.patch?.[0] === k ? <span className="at-offer__new">{chat.patch[1]}</span> : val}</dd></div>)}</dl>
         <div className="at-offer__btns">
           <button type="button" className="at-ob at-ob--ok" disabled={!!choice} onClick={() => answer('ok')}>Hyväksy</button>
@@ -451,7 +525,7 @@ function ChatDemo() {
           <button type="button" className="at-ob at-ob--no" disabled={!!choice} onClick={() => answer('no')}>Hylkää</button>
         </div>
       </div>}
-      {choice === 'ok' && <div className="at-msg">Vahvistettu! Crew Leader on yhteydessä ennen aloitusta. <span className="at-msg__done"><Check /> Työ tilattu</span></div>}
+      {choice === 'ok' && <div className="at-msg">{chat.ok ?? 'Vahvistettu! Työ alkaa sovitusti, ja Crew Leader on yhteydessä ennen aloitusta.'} <span className="at-msg__done"><Check /> {chat.ok ? 'Tarjous hyväksytty' : 'Työ tilattu'}</span></div>}
       {choice === 'edit' && <><div className="at-msg at-msg--me">{chat.edit[0]}</div><div className="at-msg at-msg--late">{chat.edit[1]}</div></>}
       {choice === 'no' && <div className="at-msg">Selvä, ehdotus hylätty. Mitään ei veloiteta, ja voit palata asiaan milloin vain.</div>}
     </div>
@@ -468,8 +542,8 @@ function ChatDemo() {
 
 const LEVELS = [
   { k: 'Standard', fill: 1, d: 'Selkeästi määriteltävä ja vakioitava työ.', ex: 'Hyllytys, siivous, tapahtuma-avustus', who: [['c07-pipo', 'Rookie'], ['c04-vaalea', 'Crew Member']] },
-  { k: 'Professional', fill: 2, d: 'Ammattitaitoa ja varmennettua osaamista vaativa työ.', ex: 'Kiinteistön ylläpito, trukkityöt, rakennussiivous', who: [['c05-punakihara', 'Professional'], ['c04-vaalea', 'Crew Member']] },
-  { k: 'Complex', fill: 3, d: 'Vaativa työ tai urakka, jonka asiantuntija suunnittelee.', ex: 'Myymälän uudistus, muuttoprojekti, laaja urakka', who: [['c02-lasit', 'Asiantuntija'], ['c06-luumu', 'Crew Leader'], ['c08-pinkki', 'Tiimi']] },
+  { k: 'Professional', fill: 2, d: 'Ammattitaitoa ja varmennettua osaamista vaativa työ.', ex: 'Verkkosivut, somemainonta, tuotekuvaus, rakennussiivous', who: [['c05-punakihara', 'Professional'], ['c04-vaalea', 'Crew Member']] },
+  { k: 'Complex', fill: 3, d: 'Vaativa työ tai urakka, jonka asiantuntija suunnittelee.', ex: 'Markkinoinnin ulkoistus, verkkokaupan uudistus, laaja urakka', who: [['c02-lasit', 'Asiantuntija'], ['c06-luumu', 'Crew Leader'], ['c08-pinkki', 'Tiimi']] },
 ] as const;
 
 function Levels() {
@@ -506,7 +580,7 @@ function HowItWorks() {
       <h2 id="at-how-title" className="at-h2 at-ink" lang="en" data-reveal>Prompt. Plan. Done.</h2>
       <div className="at-how">
         <div>
-          <p className="at-lead" data-reveal>Kerro tarpeesi avustajallemme kirjoittamalla tai puhumalla. Saat selkeän ehdotuksen, jonka voit hyväksyä, muuttaa tai hylätä.</p>
+          <p className="at-lead" data-reveal>Kerro avustajallemme, mitä haluat saada ratkaistuksi. Se selvittää, mitä oikeasti tarvitset, ja tekee suunnitelman, jonka voit hyväksyä, muuttaa tai hylätä.</p>
           <ol className="at-steps">
             {STEPS.map((s, i) => <li key={s.t} data-reveal style={d(i)}>
               <span className="at-steps__n">{i + 1}</span>
@@ -532,12 +606,13 @@ function HowItWorks() {
 // --- Our Crews ---------------------------------------------------------------------------
 
 const CREWS = [
-  { k: 'Cleaning Crew', icon: 'drop', faces: ['c04-vaalea', 'c06-luumu', 'c05-punakihara'], jobs: ['Rakennussiivous', 'Toimiston loppusiivous', 'Ylläpitosiivous'] },
-  { k: 'Moving Crew', icon: 'truck', faces: ['c02-lasit', 'c07-pipo', 'c08-pinkki'], jobs: ['Toimiston tyhjennys', 'Kalusteiden kokoaminen', 'Kierrätys'] },
-  { k: 'Maintenance Crew', icon: 'tool', faces: ['c05-punakihara', 'c02-lasit', 'c04-vaalea'], jobs: ['Kiinteistön ylläpitokierros', 'Pienkorjaukset', 'Kausityöt'] },
-  { k: 'Construction Crew', icon: 'layers', faces: ['c06-luumu', 'c08-pinkki', 'c02-lasit'], jobs: ['Myymälän uudistus', 'Kalusteasennukset', 'Maalaus'] },
-  { k: 'Event Crew', icon: 'calendar', faces: ['c08-pinkki', 'c07-pipo', 'c06-luumu'], jobs: ['Messuosaston pystytys ja purku', 'Tapahtuma-avustajat', 'Opastus'] },
+  { k: 'Cleaning Crew', icon: 'drop', faces: ['c04-vaalea', 'c06-luumu', 'c05-punakihara'], jobs: ['Toimitilasiivous', 'Rakennussiivous', 'Ylläpitosiivous'] },
   { k: 'Logistics Crew', icon: 'box', faces: ['c07-pipo', 'c05-punakihara', 'c04-vaalea'], jobs: ['Varaston järjestely ja inventointi', 'Palautusten käsittely', 'Kampanjan hyllytys'] },
+  { k: 'Event Crew', icon: 'calendar', faces: ['c08-pinkki', 'c07-pipo', 'c06-luumu'], jobs: ['Messuosaston pystytys ja purku', 'Tapahtuma-avustajat', 'Opastus'] },
+  { k: 'Web Crew', icon: 'monitor', faces: ['c02-lasit', 'c08-pinkki', 'c04-vaalea'], jobs: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
+  { k: 'Content Crew', icon: 'sparkle', faces: ['c05-punakihara', 'c07-pipo', 'c02-lasit'], jobs: ['Somesisällöt', 'Lyhytvideot', 'Yhteisönhallinta'] },
+  { k: 'Media Crew', icon: 'camera', faces: ['c06-luumu', 'c02-lasit', 'c08-pinkki'], jobs: ['Yritysvideot', 'Tuotekuvaus', 'Tapahtumakuvaus'] },
+  { k: 'Marketing Crew', icon: 'trend', faces: ['c04-vaalea', 'c06-luumu', 'c07-pipo'], jobs: ['Kampanjat', 'Somemainonta', 'Markkinoinnin ulkoistus'] },
 ];
 
 const SUPPORT = ['Asiakashankinta', 'Teknologia', 'Hallinto', 'Koulutus', 'Laskutus', 'Laadunhallinta'];
@@ -551,7 +626,7 @@ function Crews() {
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" lang="en" data-reveal>Our Crews</p>
       <h2 id="at-crews-title" className="at-h2 at-ink" data-reveal>Pienet tiimit. Iso vastuu.</h2>
-      <p className="at-lead" data-reveal>Get to Work rakentuu pienistä, itsenäisistä ja ammattitaitoisista tiimeistä, joita kutsumme Creweiksi. Ne toimivat kuin pienten yritysten verkosto yhden yrityksen sisällä: omat nimet, vastuuhenkilöt, erikoisosaaminen ja tavoitteet.</p>
+      <p className="at-lead" data-reveal>Get to Work rakentuu pienistä, itsenäisistä ja ammattitaitoisista tiimeistä, joita kutsumme Creweiksi. Ne toimivat kuin pienten yritysten verkosto yhden yrityksen sisällä: omat nimet, vastuuhenkilöt, erikoisosaaminen ja tavoitteet. Siivouksesta ja logistiikasta verkkosivuihin, someen ja videoon.</p>
 
       <div ref={ref} data-reveal>
         <div className="at-tabs" role="tablist" aria-label="Crewit">
@@ -593,7 +668,7 @@ function Crews() {
           <p className="at-tile__t">Ilman, että jokaisen tarvitsee perustaa oma yritys.</p>
         </div>
       </div>
-      <p className="at-note" data-reveal>Henkilöstöpalvelut ja erikoistuneet yritykset täydentävät Crewejä kumppaneina. <a className="at-link" href={PARTNER_HREF}>Kumppaniksi <span aria-hidden="true">→</span></a></p>
+      <p className="at-note" data-reveal>Henkilöstöpalvelut ja erikoistuneet yritykset, kuten markkinointi- ja mediatoimistot, täydentävät Crewejä kumppaneina. <a className="at-link" href={PARTNER_HREF}>Kumppaniksi <span aria-hidden="true">→</span></a></p>
     </div>
   </section>;
 }

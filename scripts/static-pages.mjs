@@ -41,33 +41,37 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
   {
     path: '/tietoa',
     title: 'Tietoa yrityksestä · Get to Work',
-    description: 'Get to Work on tekoälyavusteinen palveluyritys. Kerro, mitä pitää saada tehtyä: saat selkeän ehdotuksen, ja Crew-tiimimme ja kumppanimme hoitavat työn. Better ways to get work done. Better ways to get to work.',
+    description: 'Get to Work on tekoälyavusteinen palveluyritys. Kerro ongelma, saat ratkaisun: tekoäly tekee suunnitelman, ja Crew-tiimimme ja kumppanimme toteuttavat sen. Better ways to get work done. Better ways to get to work.',
     body: `<p>Get to Work</p>
 <h1>Mitä pitäisi saada tehtyä?</h1>
-<p>Kerro tarpeesi. Me kokoamme tekijät ja huolehdimme toteutuksesta.</p>
+<p>Kerro, mitä haluat saada ratkaistuksi. Me laadimme suunnitelman, kokoamme tekijät ja huolehdimme toteutuksesta.</p>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=T%C3%B6ihin%20Get%20to%20Workiin">Ansaitse Get to Workissa</a></p>
 <p lang="en">Better ways to get work done. Better ways to get to work.</p>
 
 <h2>Työtä on. Tekijöitä on. Ne eivät vain löydä toisiaan.</h2>
 <p>Yrityksillä on töitä, joihin omat kädet eivät riitä. Silti tekijöiden löytäminen on hidasta, laatu vaihtelee ja vastuu jää epäselväksi. Samaan aikaan moni haluaisi töihin, mutta ovi ei aukea. Get to Work tekee töiden teettämisestä helpompaa ja työelämästä parempaa.</p>
 <h3>Näin ratkaisemme alan tutut ongelmat</h3>
-${list(['Epävarmuus tekijän ammattitaidosta: varmennettu osaaminen ja tehtäväkohtaiset pätevyysvaatimukset', 'Vaihtuva henkilöstö: pysyvät tiimit ja tutut tekijät', 'Epätasainen työn laatu: yhteiset standardit, koulutus ja laadunvalvonta', 'Epäselvä hinnoittelu: läpinäkyvä ehdotus ennen työn aloittamista', 'Hidas tilaaminen: tekoälyavusteinen tilaus, joka etenee keskustelemalla', 'Asiakas joutuu johtamaan tekijöitä: Get to Work PRO vastaa työnjohdosta', 'Tekijä ei saavu paikalle: varahenkilöt ja keskitetty resurssienhallinta', 'Epäselvä vastuu ongelmatilanteissa: yksi vastuullinen sopimuskumppani PRO-palvelussa', 'Heikko sitoutuminen: oma työyhteisö, kulttuuri ja uramahdollisuudet', 'Kokemattoman vaikea päästä töihin: aloitus kokeneiden ammattilaisten rinnalla'])}
+${list(['Et tiedä, mitä tarvitset: tekoäly selvittää tarpeen ja tekee suunnitelman', 'Tilaat tekijän, et lopputulosta: tilaat ratkaisun, ja me vastaamme siitä, että se toteutuu', 'Epävarmuus tekijän ammattitaidosta: varmennettu osaaminen ja tehtäväkohtaiset pätevyysvaatimukset', 'Vaihtuva henkilöstö: pysyvät tiimit ja tutut tekijät', 'Epätasainen työn laatu: yhteiset standardit, koulutus ja laadunvalvonta', 'Epäselvä hinnoittelu: läpinäkyvä ehdotus ennen työn aloittamista', 'Hidas tilaaminen: tekoälyavusteinen tilaus, joka etenee keskustelemalla', 'Asiakas joutuu johtamaan tekijöitä: Get to Work PRO vastaa työnjohdosta', 'Tekijä ei saavu paikalle: varahenkilöt ja keskitetty resurssienhallinta', 'Epäselvä vastuu ongelmatilanteissa: yksi vastuullinen sopimuskumppani PRO-palvelussa', 'Heikko sitoutuminen: oma työyhteisö, kulttuuri ja uramahdollisuudet', 'Kokemattoman vaikea päästä töihin: aloitus kokeneiden ammattilaisten rinnalla'])}
 
-<h2>Yksi kumppani. Kaikki tarvittavat tekijät.</h2>
-<p>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, millaisen ammattilaisen tarvitset tai miten työ pitäisi toteuttaa. Riittää, että kerrot, mitä pitää saada tehtyä. Me löydämme ratkaisun, kokoamme oikeat tekijät ja huolehdimme toteutuksesta.</p>
+<h2>Kerro ongelma. Saat ratkaisun.</h2>
+<p>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, mitä tarvitset. Kerro, mitä haluat saada ratkaistuksi, niin tekoäly laatii sinulle suunnitelman: mitä kannattaa tehdä ja missä järjestyksessä. Me tuomme siihen ammattilaiset, työkalut ja tekijät ja pidämme huolen, että asiat toteutuvat sovitusti.</p>
+<p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong></p>
 ${list(['Helppo tilata: yhtä vaivatonta kuin minkä tahansa digitaalisen palvelun ostaminen.', 'Vastuu lopputuloksesta: ammattimaisen palvelu- ja urakointiyrityksen ote.', 'Työyhteisö: tiimit, joihin ihmiset haluavat kuulua.'])}
-<p>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, kuten henkilöstöpalvelut ja erikoistuneet yritykset.</p>
+<p>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
 <h3>Kaksi tapaa saada työ tehtyä</h3>
 <p><strong lang="en">Get to Work:</strong> kevyt ja nopea malli yksinkertaisiin ja selkeästi määriteltäviin töihin. Saat sopivat tekijät nopeasti ja joustavasti.</p>
-<p><strong lang="en">Get to Work PRO:</strong> ostat sovitun lopputuloksen, et tekijöiden tunteja. Get to Work suunnittelee, johtaa ja valvoo työn laadun ja toimii yhtenä vastuullisena sopimuskumppanina.</p>
+<p><strong lang="en">Get to Work PRO:</strong> isommat kokonaisuudet ja ulkoistukset. Ostat sovitun lopputuloksen, et tekijöiden tunteja. Tekoäly laatii tarjouksen, ja kun otat yhteyttä, tiimimme näkee valmiin suunnitelman. Yksi kumppani suunnittelee, johtaa ja vastaa laadusta.</p>
+<h3>Palvelualueet</h3>
+<p>Nyt: siivous ja ylläpito, henkilöstö (vuokratyö, varasto ja logistiikka, tapahtuma-avustajat), web ja verkkokaupat, some ja markkinointi sekä video ja valokuvaus.</p>
+<p>Tulossa: kiinteistö ja korjaus, muutot ja tapahtumat, design ja sisältö, liiketoiminta (myynti, projektinhallinta, hallinto, kirjanpito) sekä IT ja teknologia.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
-<p>Kerro tarpeesi avustajallemme kirjoittamalla tai puhumalla. Saat selkeän ehdotuksen, jonka voit hyväksyä, muuttaa tai hylätä.</p>
+<p>Kerro avustajallemme, mitä haluat saada ratkaistuksi. Se selvittää, mitä oikeasti tarvitset, ja tekee suunnitelman, jonka voit hyväksyä, muuttaa tai hylätä.</p>
 <ol>
-<li><strong>Kerro tarpeesi.</strong> Omin sanoin, kirjoittamalla tai puhumalla. Tarpeen kertominen on maksutonta.</li>
-<li><strong>Tarkennetaan yhdessä.</strong> Avustaja kysyy olennaiset kysymykset ja pyytää tarvittaessa kuvia.</li>
-<li><strong>Saat selkeän ehdotuksen.</strong> Mitä tehdään, milloin, mihin lopputulokseen pyritään ja mitä työ maksaa.</li>
-<li><strong>Hyväksy, ja työ tehdään.</strong> Voit myös pyytää muutoksia tai hylätä ehdotuksen. Maksat vasta, kun olet hyväksynyt työn.</li>
+<li><strong>Kerro ongelmasi.</strong> Omin sanoin, kirjoittamalla tai puhumalla. Sinun ei tarvitse tietää, mitä tarvitset. Kertominen on maksutonta.</li>
+<li><strong>Tekoäly selvittää tarpeen.</strong> Avustaja kysyy olennaiset kysymykset, pyytää tarvittaessa kuvia ja päättelee, mitä ratkaisu vaatii.</li>
+<li><strong>Saat suunnitelman ja ehdotuksen.</strong> Suora lista siitä, mitä tehdään ja missä järjestyksessä, sekä tekijät, aikataulu ja hinta.</li>
+<li><strong>Hyväksy, ja työ alkaa sovitusti.</strong> Voit myös pyytää muutoksia tai hylätä ehdotuksen. Maksat vasta, kun olet hyväksynyt työn.</li>
 </ol>
 <p>Tekoäly toimii tiukoissa raameissa. Se ei lupaa töitä, hintoja tai aikatauluja, joita emme pysty toteuttamaan. Vaativat ja epäselvät työt siirtyvät aina asiantuntijalle.</p>
 <h3>Oikea tekijä työn vaativuuden mukaan</h3>
@@ -75,9 +79,9 @@ ${list(['Standard: selkeästi määriteltävä ja vakioitava työ.', 'Profession
 <p>Kokematonta tekijää ei lähetetä yksin työhön, joka vaatii ammattilaisen osaamista. Uudet tekijät aloittavat kokeneiden rinnalla.</p>
 
 <h2>Pienet tiimit. Iso vastuu.</h2>
-<p>Get to Work rakentuu pienistä, itsenäisistä ja ammattitaitoisista tiimeistä, joita kutsumme Creweiksi. Ne toimivat kuin pienten yritysten verkosto yhden yrityksen sisällä. Esimerkkejä: Cleaning Crew, Moving Crew, Maintenance Crew, Construction Crew, Event Crew ja Logistics Crew. Crewit ovat rakenteilla.</p>
+<p>Get to Work rakentuu pienistä, itsenäisistä ja ammattitaitoisista tiimeistä, joita kutsumme Creweiksi. Ne toimivat kuin pienten yritysten verkosto yhden yrityksen sisällä. Esimerkkejä: Cleaning Crew, Logistics Crew, Event Crew, Web Crew, Content Crew, Media Crew ja Marketing Crew. Crewit ovat rakenteilla.</p>
 <p>Get to Work tarjoaa tiimeille asiakashankinnan, teknologian, hallinnon, koulutuksen, laskutuksen ja laadunhallinnan. Oman Crewn voi perustaa ystävien tai entisten työkavereiden kanssa, kun osaaminen ja soveltuvuus on varmistettu. Yrittäjämäistä työtä ilman, että jokaisen tarvitsee perustaa oma yritys.</p>
-<p>Henkilöstöpalvelut ja erikoistuneet yritykset täydentävät Crewejä kumppaneina. <a href="mailto:${EMAIL}?subject=Kumppaniksi">Kumppaniksi</a></p>
+<p>Henkilöstöpalvelut ja erikoistuneet yritykset, kuten markkinointi- ja mediatoimistot, täydentävät Crewejä kumppaneina. <a href="mailto:${EMAIL}?subject=Kumppaniksi">Kumppaniksi</a></p>
 
 <h2>Paikka, jossa halutaan olla töissä.</h2>
 <p>Henkilöstövuokrauksessa moni tuntee olevansa vain lainassa. Get to Workissa kuulut yhteisöön, jolla on oma identiteetti, kulttuuri ja yhteiset tavoitteet.</p>
@@ -188,7 +192,7 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><last
 
 writeFileSync(new URL('llms.txt', dist), `# Get to Work
 
-> Get to Work (Gettowork Oy, Espoo) on tekoälyavusteinen palveluyritys. Asiakas kertoo, mitä pitää saada tehtyä, saa selkeän ehdotuksen hintoineen, ja työn tekevät Get to Workin Crew-tiimit ja vahvistetut kumppanit. Better ways to get work done. Better ways to get to work. Prompt to done.
+> Get to Work (Gettowork Oy, Espoo) on tekoälyavusteinen palveluyritys. Asiakas kertoo ongelman, tekoäly selvittää tarpeen ja tekee suunnitelman hintoineen, ja työn tekevät Get to Workin Crew-tiimit ja vahvistetut kumppanit. Asiakas ei tilaa ihmisiä vaan ratkaisun. Palvelualueet: siivous ja ylläpito, henkilöstö, web ja verkkokaupat, some ja markkinointi sekä video ja valokuvaus; lisää on tulossa. Better ways to get work done. Better ways to get to work. Prompt to done.
 
 Kaksi palvelumallia: Get to Work (kevyt malli selkeisiin töihin) ja Get to Work PRO (Get to Work vastaa suunnittelusta, työnjohdosta ja laadusta). Get to Work ei ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Crewit ja urapolku ovat rakenteilla.
 
