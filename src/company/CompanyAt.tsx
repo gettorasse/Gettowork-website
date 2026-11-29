@@ -255,9 +255,9 @@ function Why() {
 // --- Mitä teemme: mikä Get to Work on ja kaksi palvelumallia --------------------------------
 
 const PILLARS = [
-  { img: 'c04-vaalea', t: 'Helppo tilata', d: 'Yhtä vaivatonta kuin minkä tahansa digitaalisen palvelun ostaminen.' },
-  { img: 'c06-luumu', t: 'Vastuu lopputuloksesta', d: 'Ammattimaisen palvelu- ja urakointiyrityksen ote.' },
-  { img: 'c05-punakihara', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
+  { i: 'send', t: 'Helppo tilata', d: 'Yhtä vaivatonta kuin minkä tahansa digitaalisen palvelun ostaminen.' },
+  { i: 'ok', t: 'Vastuu lopputuloksesta', d: 'Ammattimaisen palvelu- ja urakointiyrityksen ote.' },
+  { i: 'users', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
 ];
 
 const MODELS = [
@@ -306,31 +306,52 @@ function Models() {
   </div>;
 }
 
-const AREAS = [
-  { k: 'Siivous ja ylläpito', i: 'drop', now: true, items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous', 'Ylläpitosiivous'] },
-  { k: 'Henkilöstö', i: 'users', now: true, items: ['Vuokratyö', 'Varasto ja logistiikka', 'Tapahtuma-avustajat'] },
-  { k: 'Web ja verkkokaupat', i: 'monitor', now: true, items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
-  { k: 'Some ja markkinointi', i: 'trend', now: true, items: ['Somesisällöt', 'Somemainonta', 'Kampanjat'] },
-  { k: 'Video ja valokuvaus', i: 'camera', now: true, items: ['Yritysvideot', 'Tuotekuvaus', 'Lyhytvideot'] },
-  { k: 'Kiinteistö ja korjaus', i: 'tool', now: false, items: ['Kiinteistöhuolto', 'Pienkorjaukset', 'Maalaus', 'Asennukset'] },
-  { k: 'Muutot ja tapahtumat', i: 'truck', now: false, items: ['Toimistomuutot', 'Messut ja tapahtumat', 'Kalusteiden kokoaminen'] },
-  { k: 'Design ja sisältö', i: 'layers', now: false, items: ['Graafinen suunnittelu', 'Tekstit', 'Käännökset'] },
-  { k: 'Liiketoiminta', i: 'doc', now: false, items: ['Myynti', 'Projektinhallinta', 'Hallinto', 'Kirjanpito'] },
-  { k: 'IT ja teknologia', i: 'zap', now: false, items: ['IT-tuki', 'Tekoälyratkaisut', 'Integraatiot'] },
+type Area = { k: string; d: string; i: string; items: string[]; img?: string; pos?: string };
+const AREAS_NOW: Area[] = [
+  { k: 'Siivous ja ylläpito', i: 'drop', img: 'c06-luumu', d: 'Puhtaat tilat ilman, että sinun tarvitsee johtaa siivousta.', items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous'] },
+  { k: 'Henkilöstö', i: 'users', img: 'c04-vaalea', d: 'Lisäkädet ruuhkiin ja poissaoloihin, muutamasta tunnista kuukausiin.', items: ['Vuokratyö', 'Sijaiset', 'Kausityöt'] },
+  { k: 'Varasto ja logistiikka', i: 'box', img: 'c07-pipo', d: 'Järjestys, inventaariot ja sesonkien piikit hallintaan.', items: ['Inventointi', 'Keräily', 'Palautukset'] },
+  { k: 'Tapahtumat', i: 'calendar', img: 'c08-pinkki', d: 'Osasto pystyyn, vieraat opastettuina ja purku samana iltana.', items: ['Tapahtuma-avustajat', 'Messut', 'Opastus'] },
+  { k: 'Web ja verkkokaupat', i: 'monitor', img: 'c02-lasit', d: 'Sivut ja verkkokaupat, jotka tuovat yhteydenottoja ja myyntiä.', items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
+  { k: 'Some', i: 'sparkle', img: 'c05-punakihara', d: 'Säännöllinen sisältö ja yhteisö, joka pysyy aktiivisena.', items: ['Somesisällöt', 'Yhteisönhallinta', 'Lyhytvideot'] },
+  { k: 'Mainonta ja kampanjat', i: 'trend', img: 'moment-sketch', pos: '70% 30%', d: 'Kampanjat, jotka tavoittavat oikeat ostajat.', items: ['Somemainonta', 'Kampanjat', 'Markkinoinnin ulkoistus'] },
+  { k: 'Video ja valokuvaus', i: 'camera', img: 'cover-table', pos: '50% 35%', d: 'Kuvat ja videot, joilla tuote tai palvelu näyttää siltä kuin pitää.', items: ['Yritysvideot', 'Tuotekuvaus', 'Tapahtumakuvaus'] },
+];
+const AREAS_SOON: Area[] = [
+  { k: 'Kiinteistö ja korjaus', i: 'tool', d: 'Huolto, pienkorjaukset ja asennukset.', items: ['Kiinteistöhuolto', 'Pienkorjaukset', 'Maalaus'] },
+  { k: 'Muutot', i: 'truck', d: 'Toimistomuutot alusta loppuun.', items: ['Toimistomuutot', 'Kalusteiden kokoaminen', 'Kierrätys'] },
+  { k: 'Design ja sisältö', i: 'layers', d: 'Ilme, tekstit ja käännökset.', items: ['Graafinen suunnittelu', 'Tekstit', 'Käännökset'] },
+  { k: 'Liiketoiminta', i: 'doc', d: 'Myynti ja hallinto avuksi kasvuun.', items: ['Myynti', 'Projektinhallinta', 'Kirjanpito'] },
+  { k: 'IT ja teknologia', i: 'zap', d: 'Tuki, integraatiot ja tekoälyratkaisut.', items: ['IT-tuki', 'Integraatiot', 'Tekoälyratkaisut'] },
 ];
 const FILTERS = [['all', 'Kaikki'], ['now', 'Nyt'], ['soon', 'Tulossa']] as const;
 const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
 
-/** Palvelualueet: haku ja suodatus, toimivat palvelut tilattavissa suoraan. */
+function AreaCard({ a, now, n }: { a: Area; now: boolean; n: number }) {
+  return <div className={`at-svccard${now ? '' : ' at-svccard--soon'}`} style={v('--i', n)}>
+    {now && a.img
+      ? <span className="at-svccard__img"><img src={`${IMG}/${a.img}.webp`} alt="" loading="lazy" style={a.pos ? { objectPosition: a.pos, height: '100%' } : undefined} /></span>
+      : <span className="at-svccard__ph" aria-hidden="true"><Icon n={a.i} /></span>}
+    <span className="at-svccard__body">
+      <span className="at-svccard__top"><b>{a.k}</b>{!now && <span className="at-svccard__tag">Tulossa</span>}</span>
+      <small>{a.d}</small>
+      <span className="at-svccard__items">
+        {a.items.map(x => now
+          ? <a key={x} href={orderHref(x)}>{x}<span aria-hidden="true">→</span></a>
+          : <span key={x}>{x}</span>)}
+      </span>
+    </span>
+  </div>;
+}
+
+/** Palvelualueet: haku ja suodatus. Toimivat palvelut tilattavissa suoraan, tulevat ilman henkilökuvia. */
 function Services() {
   const [q, setQ] = useState('');
   const [f, setF] = useState<'all' | 'now' | 'soon'>('all');
   const needle = q.trim().toLowerCase();
-  const groups = AREAS
-    .filter(a => f === 'all' || (f === 'now') === a.now)
-    .map(a => ({ ...a, hits: needle ? a.items.filter(x => x.toLowerCase().includes(needle) || a.k.toLowerCase().includes(needle)) : a.items }))
-    .filter(a => a.hits.length);
-  const total = groups.reduce((n, a) => n + a.hits.length, 0);
+  const match = (a: Area) => !needle || a.k.toLowerCase().includes(needle) || a.d.toLowerCase().includes(needle) || a.items.some(x => x.toLowerCase().includes(needle));
+  const now = f === 'soon' ? [] : AREAS_NOW.filter(match);
+  const soon = f === 'now' ? [] : AREAS_SOON.filter(match);
   return <div className="at-svc" data-reveal>
     <div className="at-svc__bar">
       <label className="at-svc__search">
@@ -342,21 +363,17 @@ function Services() {
         {FILTERS.map(([k, t]) => <button key={k} type="button" aria-pressed={f === k} className={`at-svc__f${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{t}</button>)}
       </div>
     </div>
-    <p className="at-svc__count" aria-live="polite">{total} palvelua</p>
-    {groups.length ? <div className="at-svc__grid">
-      {groups.map((a, n) => <div key={a.k} className={`at-area${a.now ? '' : ' at-area--soon'}`} style={v('--i', n)}>
-        <div className="at-area__head">
-          <span className="at-area__i"><Icon n={a.i} /></span>
-          <b>{a.k}</b>
-          <span className={`at-area__tag${a.now ? ' is-now' : ''}`}>{a.now ? 'Nyt' : 'Tulossa'}</span>
-        </div>
-        <div className="at-area__items">
-          {a.hits.map(x => a.now
-            ? <a key={x} href={orderHref(x)}>{x}<span aria-hidden="true">→</span></a>
-            : <span key={x}>{x}</span>)}
-        </div>
-      </div>)}
-    </div> : <div className="at-svc__empty">
+    <p className="at-svc__count" aria-live="polite">{now.length + soon.length} palvelualuetta</p>
+    {now.length > 0 && <div className="at-listbox at-svc__grid">
+      {now.map((a, n) => <AreaCard key={a.k} a={a} now n={n} />)}
+    </div>}
+    {soon.length > 0 && <>
+      <p className="at-svc__sub">Tulossa</p>
+      <div className="at-svc__grid at-svc__grid--soon">
+        {soon.map((a, n) => <AreaCard key={a.k} a={a} now={false} n={n} />)}
+      </div>
+    </>}
+    {!now.length && !soon.length && <div className="at-svc__empty">
       <p><b>Ei suoraa osumaa.</b> Kerro ongelmasi, niin tekoäly selvittää, mitä tarvitset.</p>
       <a className="at-btn at-btn--pri" href={ORDER_HREF}>Kerro ongelmasi</a>
     </div>}
@@ -371,10 +388,10 @@ function WhatWeDo() {
       <p className="at-lead" data-reveal>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, mitä tarvitset. Kerro, mitä haluat saada ratkaistuksi, niin tekoäly laatii sinulle suunnitelman: mitä kannattaa tehdä ja missä järjestyksessä. Me tuomme siihen ammattilaiset, työkalut ja tekijät ja pidämme huolen, että asiat toteutuvat sovitusti.</p>
       <p className="at-big" data-reveal>Et tilaa ihmisiä. <span>Tilaat ratkaisun.</span></p>
 
-      <div className="at-listbox" data-reveal>
-        {PILLARS.map(s => <div key={s.t} className="at-listcard">
-          <span className="at-listcard__img"><img src={`${IMG}/${s.img}.webp`} alt="" loading="lazy" /></span>
-          <span><b>{s.t}</b><small>{s.d}</small></span>
+      <div className="at-sol">
+        {PILLARS.map((s, n) => <div key={s.t} className="at-sol__card" data-reveal style={d(n)}>
+          <span className="at-sol__i"><Icon n={s.i} /></span>
+          <b>{s.t}</b><small>{s.d}</small>
         </div>)}
       </div>
       <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
