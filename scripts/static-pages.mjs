@@ -61,8 +61,8 @@ ${list(['Helppo tilata: yhtä vaivatonta kuin minkä tahansa digitaalisen palvel
 <h3>Kaksi tapaa saada työ tehtyä</h3>
 <p><strong lang="en">Get to Work:</strong> kevyt ja nopea malli yksinkertaisiin ja selkeästi määriteltäviin töihin. Saat sopivat tekijät nopeasti ja joustavasti.</p>
 <p><strong lang="en">Get to Work PRO:</strong> isommat kokonaisuudet ja ulkoistukset. Ostat sovitun lopputuloksen, et tekijöiden tunteja. Tekoäly laatii tarjouksen, ja kun otat yhteyttä, tiimimme näkee valmiin suunnitelman. Yksi kumppani suunnittelee, johtaa ja vastaa laadusta.</p>
-<h3>Palvelualueet</h3>
-<p>Nyt: siivous ja ylläpito, henkilöstö, varasto ja logistiikka, tapahtumat, web ja verkkokaupat, some, mainonta ja kampanjat sekä video ja valokuvaus.</p>
+<h3>Nämä ihmiset saavat sen tehtyä</h3>
+<p>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan: siivouksen ammattilainen, joustava tekijä, logistiikan osaaja, tapahtuma-avustaja, verkkosuunnittelija, somesisältöjen tekijä, markkinoinnin asiantuntija ja kuvaaja.</p>
 <p>Tulossa: kiinteistö ja korjaus, muutot, design ja sisältö, liiketoiminta (myynti, projektinhallinta, kirjanpito) sekä IT ja teknologia.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>

@@ -306,16 +306,16 @@ function Models() {
   </div>;
 }
 
-type Area = { k: string; d: string; i: string; items: string[]; img?: string; pos?: string };
+type Area = { k: string; d: string; i: string; items: string[]; img?: string; pos?: string; role?: string };
 const AREAS_NOW: Area[] = [
-  { k: 'Siivous ja ylläpito', i: 'drop', img: 'c06-luumu', d: 'Puhtaat tilat ilman, että sinun tarvitsee johtaa siivousta.', items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous'] },
-  { k: 'Henkilöstö', i: 'users', img: 'c04-vaalea', d: 'Lisäkädet ruuhkiin ja poissaoloihin, muutamasta tunnista kuukausiin.', items: ['Vuokratyö', 'Sijaiset', 'Kausityöt'] },
-  { k: 'Varasto ja logistiikka', i: 'box', img: 'c07-pipo', d: 'Järjestys, inventaariot ja sesonkien piikit hallintaan.', items: ['Inventointi', 'Keräily', 'Palautukset'] },
-  { k: 'Tapahtumat', i: 'calendar', img: 'c08-pinkki', d: 'Osasto pystyyn, vieraat opastettuina ja purku samana iltana.', items: ['Tapahtuma-avustajat', 'Messut', 'Opastus'] },
-  { k: 'Web ja verkkokaupat', i: 'monitor', img: 'c02-lasit', d: 'Sivut ja verkkokaupat, jotka tuovat yhteydenottoja ja myyntiä.', items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
-  { k: 'Some', i: 'sparkle', img: 'c05-punakihara', d: 'Säännöllinen sisältö ja yhteisö, joka pysyy aktiivisena.', items: ['Somesisällöt', 'Yhteisönhallinta', 'Lyhytvideot'] },
-  { k: 'Mainonta ja kampanjat', i: 'trend', img: 'moment-sketch', pos: '70% 30%', d: 'Kampanjat, jotka tavoittavat oikeat ostajat.', items: ['Somemainonta', 'Kampanjat', 'Markkinoinnin ulkoistus'] },
-  { k: 'Video ja valokuvaus', i: 'camera', img: 'cover-table', pos: '50% 35%', d: 'Kuvat ja videot, joilla tuote tai palvelu näyttää siltä kuin pitää.', items: ['Yritysvideot', 'Tuotekuvaus', 'Tapahtumakuvaus'] },
+  { k: 'Siivous ja ylläpito', role: 'Siivouksen ammattilainen', i: 'drop', img: 'c06-luumu', d: 'Pidän tilat puhtaina, ettei sinun tarvitse ajatella siivousta lainkaan.', items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous'] },
+  { k: 'Henkilöstö', role: 'Joustava tekijä', i: 'users', img: 'c04-vaalea', d: 'Hyppään mukaan, kun omat kädet eivät riitä, tunniksi tai kuukausiksi.', items: ['Vuokratyö', 'Sijaisuudet', 'Kausityöt'] },
+  { k: 'Varasto ja logistiikka', role: 'Logistiikan osaaja', i: 'box', img: 'c07-pipo', d: 'Saan varaston järjestykseen ja saldot täsmäämään ennen sesonkia.', items: ['Inventointi', 'Keräily', 'Palautukset'] },
+  { k: 'Tapahtumat', role: 'Tapahtuma-avustaja', i: 'calendar', img: 'c08-pinkki', d: 'Osasto pystyyn, vieraat oikeaan paikkaan ja purku samana iltana.', items: ['Tapahtuma-avustus', 'Messut', 'Opastus'] },
+  { k: 'Web ja verkkokaupat', role: 'Verkkosuunnittelija', i: 'monitor', img: 'c02-lasit', d: 'Teen sivut ja verkkokaupat, jotka tuovat yhteydenottoja ja myyntiä.', items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
+  { k: 'Some', role: 'Somesisältöjen tekijä', i: 'sparkle', img: 'c05-punakihara', d: 'Pidän somesi elävänä säännöllisesti ja teidän omalla äänellänne.', items: ['Somesisällöt', 'Yhteisönhallinta', 'Lyhytvideot'] },
+  { k: 'Mainonta ja kampanjat', role: 'Markkinoinnin asiantuntija', i: 'trend', img: 'moment-sketch', pos: '70% 30%', d: 'Suunnittelen kampanjat, jotka tavoittavat oikeat ostajat.', items: ['Somemainonta', 'Kampanjat', 'Markkinoinnin ulkoistus'] },
+  { k: 'Video ja valokuvaus', role: 'Kuvaaja', i: 'camera', img: 'cover-table', pos: '50% 35%', d: 'Kuvaan ja editoin, niin palvelusi näyttää siltä kuin sen pitää.', items: ['Yritysvideot', 'Tuotekuvaus', 'Tapahtumakuvaus'] },
 ];
 const AREAS_SOON: Area[] = [
   { k: 'Kiinteistö ja korjaus', i: 'tool', d: 'Huolto, pienkorjaukset ja asennukset.', items: ['Kiinteistöhuolto', 'Pienkorjaukset', 'Maalaus'] },
@@ -333,8 +333,14 @@ function AreaCard({ a, now, n }: { a: Area; now: boolean; n: number }) {
       ? <span className="at-svccard__img"><img src={`${IMG}/${a.img}.webp`} alt="" loading="lazy" style={a.pos ? { objectPosition: a.pos, height: '100%' } : undefined} /></span>
       : <span className="at-svccard__ph" aria-hidden="true"><Icon n={a.i} /></span>}
     <span className="at-svccard__body">
-      <span className="at-svccard__top"><b>{a.k}</b>{!now && <span className="at-svccard__tag">Tulossa</span>}</span>
-      <small>{a.d}</small>
+      <span className="at-svccard__k">{a.k}</span>
+      <span className="at-svccard__top">
+        {now && a.role
+          ? <a className="at-svccard__name" href={orderHref(a.role)}>{a.role}</a>
+          : <b>{now ? a.k : 'Uusia osaajia'}</b>}
+        {!now && <span className="at-svccard__tag">Tulossa</span>}
+      </span>
+      {now ? <q>{a.d}</q> : <small>{a.d}</small>}
       <span className="at-svccard__items">
         {a.items.map(x => now
           ? <a key={x} href={orderHref(x)}>{x}<span aria-hidden="true">→</span></a>
@@ -349,32 +355,32 @@ function Services() {
   const [q, setQ] = useState('');
   const [f, setF] = useState<'all' | 'now' | 'soon'>('all');
   const needle = q.trim().toLowerCase();
-  const match = (a: Area) => !needle || a.k.toLowerCase().includes(needle) || a.d.toLowerCase().includes(needle) || a.items.some(x => x.toLowerCase().includes(needle));
+  const match = (a: Area) => !needle || [a.k, a.d, a.role ?? '', ...a.items].some(x => x.toLowerCase().includes(needle));
   const now = f === 'soon' ? [] : AREAS_NOW.filter(match);
   const soon = f === 'now' ? [] : AREAS_SOON.filter(match);
   return <div className="at-svc" data-reveal>
     <div className="at-svc__bar">
       <label className="at-svc__search">
         <Icon n="search" />
-        <span className="at-sr">Hae palvelua</span>
-        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Hae palvelua, esim. video" />
+        <span className="at-sr">Hae osaajaa tai palvelua</span>
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Hae osaajaa tai palvelua, esim. kuvaaja" />
       </label>
-      <div className="at-svc__filters" role="group" aria-label="Suodata palvelualueita">
+      <div className="at-svc__filters" role="group" aria-label="Suodata osaajia">
         {FILTERS.map(([k, t]) => <button key={k} type="button" aria-pressed={f === k} className={`at-svc__f${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{t}</button>)}
       </div>
     </div>
-    <p className="at-svc__count" aria-live="polite">{now.length + soon.length} palvelualuetta</p>
+    <p className="at-svc__count" aria-live="polite">{now.length} osaajaa{soon.length ? `, ${soon.length} aluetta tulossa` : ''} · kuvitetut esimerkkiprofiilit</p>
     {now.length > 0 && <div className="at-listbox at-svc__grid">
       {now.map((a, n) => <AreaCard key={a.k} a={a} now n={n} />)}
     </div>}
     {soon.length > 0 && <>
-      <p className="at-svc__sub">Tulossa</p>
+      <p className="at-svc__sub">Tulossa: uusia osaajia</p>
       <div className="at-svc__grid at-svc__grid--soon">
         {soon.map((a, n) => <AreaCard key={a.k} a={a} now={false} n={n} />)}
       </div>
     </>}
     {!now.length && !soon.length && <div className="at-svc__empty">
-      <p><b>Ei suoraa osumaa.</b> Kerro ongelmasi, niin tekoäly selvittää, mitä tarvitset.</p>
+      <p><b>Ei suoraa osumaa.</b> Kerro ongelmasi, niin tekoäly selvittää, kuka sen ratkaisee.</p>
       <a className="at-btn at-btn--pri" href={ORDER_HREF}>Kerro ongelmasi</a>
     </div>}
   </div>;
@@ -399,8 +405,8 @@ function WhatWeDo() {
       <h3 className="at-h3 at-ink" data-reveal>Kaksi tapaa saada työ tehtyä</h3>
       <Models />
 
-      <h3 className="at-h3 at-ink" data-reveal>Palvelualueet</h3>
-      <p className="at-lead" data-reveal>Tiedätkö jo, mitä tarvitset? Valitse palvelu suoraan. Laajennamme palvelualueita jatkuvasti.</p>
+      <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
+      <p className="at-lead" data-reveal>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan. Valitse osaaja tai palvelu suoraan, tai kerro ongelmasi, niin tekoäly kokoaa sopivat tekijät. Uusia osaajia tulee koko ajan.</p>
       <Services />
     </div>
   </section>;

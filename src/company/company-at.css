@@ -479,3 +479,14 @@
   .at-tab { flex: none; }
   .at-hero__title { font-size: clamp(44px, 13vw, 60px); }
 }
+
+/* Osaajakortit: rooli, minä-muotoinen lause ja palvelut */
+.at-svccard__k { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+.at-svccard--soon .at-svccard__k { color: var(--muted); }
+.at-svccard__name { font-size: clamp(20px, 1.9vw, 23px); font-weight: 700; color: var(--ink); text-decoration: none; background: linear-gradient(var(--blue), var(--blue)) 0 100% / 0 2px no-repeat; transition: background-size 300ms, color 200ms; }
+.at-svccard__name::after { content: ' →'; color: var(--blue); opacity: 0; transition: opacity 200ms; }
+.at-svccard:hover .at-svccard__name { background-size: 100% 2px; }
+.at-svccard:hover .at-svccard__name::after { opacity: 1; }
+.at-svccard q { position: relative; margin-top: 2px; padding-left: 14px; border-left: 3px solid var(--lime); font-size: 15px; line-height: 1.45; color: var(--ink); quotes: '”' '”'; }
+.at-svccard:hover .at-svccard__img img { transform: scale(1.06); }
+.at-svccard__img img { transition: transform 400ms ease; }
