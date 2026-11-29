@@ -262,34 +262,34 @@ const PILLARS = [
   { i: 'users', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
 ];
 
-type Maker = { role: string; d: string; img: string; pos?: string };
+type Maker = { role: string; also?: string; d: string; img: string; pos?: string };
 /** Osaajat, joiden palvelut ovat tilattavissa nyt. Lyhyt rooli ja pieni selitys, kuten Airtaskerin listassa. */
 const PROS: Maker[] = [
-  { role: 'Siivouksen ammattilainen', d: 'Toimitilat, rakennus- ja muuttosiivous', img: 'c06-luumu' },
-  { role: 'Verkkosuunnittelija', d: 'Kotisivut ja verkkokaupat, jotka myyvät', img: 'c02-lasit' },
+  { role: 'Siivouksen ammattilainen', also: 'Tapahtuma-avustaja', d: 'Toimitilat, rakennus- ja muuttosiivous', img: 'c06-luumu' },
+  { role: 'Verkkosuunnittelija', also: 'Myyjä', d: 'Kotisivut ja verkkokaupat, jotka myyvät', img: 'c02-lasit' },
   { role: 'Joustava tekijä', d: 'Lisäkädet ruuhkiin ja poissaoloihin', img: 'c04-vaalea' },
-  { role: 'Somesisältöjen tekijä', d: 'Postaukset, lyhytvideot ja yhteisö', img: 'c05-punakihara' },
-  { role: 'Logistiikan osaaja', d: 'Inventaariot, keräily ja palautukset', img: 'c07-pipo' },
+  { role: 'Somesisältöjen tekijä', also: 'Asiakaspalvelija', d: 'Postaukset, lyhytvideot ja yhteisö', img: 'c05-punakihara' },
+  { role: 'Logistiikan osaaja', also: 'Kuljettaja', d: 'Inventaariot, keräily ja palautukset', img: 'c07-pipo' },
   { role: 'Markkinoinnin asiantuntija', d: 'Kampanjat ja somemainonta', img: 'moment-sketch', pos: '70% 30%' },
-  { role: 'Tapahtuma-avustaja', d: 'Messut, opastus, pystytys ja purku', img: 'c08-pinkki' },
-  { role: 'Kuvaaja', d: 'Yritysvideot ja tuotekuvat', img: 'cover-table', pos: '50% 35%' },
-  { role: 'Kuljettaja', d: 'Kuljetukset ja kuriirityöt', img: 'moment-doorway', pos: '78% 22%' },
-  { role: 'Graafinen suunnittelija', d: 'Logot, ilme ja painotuotteet', img: 'cover-writer', pos: '40% 25%' },
+  { role: 'Tapahtuma-avustaja', also: 'Kokki', d: 'Messut, opastus, pystytys ja purku', img: 'c08-pinkki' },
+  { role: 'Kuvaaja', also: 'Ikkunanpesijä', d: 'Yritysvideot ja tuotekuvat', img: 'cover-table', pos: '50% 35%' },
+  { role: 'Muuttoavustaja', also: 'Kuljettaja', d: 'Muutot, kuljetukset ja kuriirityöt', img: 'moment-doorway', pos: '78% 22%' },
+  { role: 'Graafinen suunnittelija', also: 'Videoeditoija', d: 'Logot, ilme ja painotuotteet', img: 'cover-writer', pos: '40% 25%' },
   { role: 'Ikkunanpesijä', d: 'Ikkunat ja lasipinnat', img: 'c07-pipo' },
   { role: 'Sisällöntuottaja', d: 'Tekstit, blogit ja uutiskirjeet', img: 'cover-newcomer', pos: '50% 15%' },
   { role: 'Myyjä', d: 'Liidit, myynti ja asiakastapaamiset', img: 'moment-doorway', pos: '28% 22%' },
   { role: 'Videoeditoija', d: 'Leikkaus ja somevideot', img: 'scene-camera', pos: '72% 30%' },
   { role: 'Asiakaspalvelija', d: 'Puhelin, chat ja sähköposti', img: 'c08-pinkki' },
-  { role: 'Projektipäällikkö', d: 'Projektit alusta loppuun', img: 'c02-lasit' },
+  { role: 'Projektipäällikkö', also: 'Myyjä', d: 'Projektit alusta loppuun', img: 'c02-lasit' },
   { role: 'Tekoälyasiantuntija', d: 'Tekoälyratkaisut ja automaatiot', img: 'workspace', pos: '50% 30%' },
   { role: 'IT-tukihenkilö', d: 'Laitteet, ohjelmistot ja käyttäjätuki', img: 'c04-vaalea' },
 ];
 const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
 
 function ProCard({ p, hidden }: { p: Maker; hidden?: boolean }) {
-  return <a className="at-proc" href={orderHref(p.role)} tabIndex={hidden ? -1 : undefined}>
+  return <a className="at-proc" href={orderHref(p.also ? `${p.role} / ${p.also}` : p.role)} tabIndex={hidden ? -1 : undefined}>
     <span className="at-proc__img"><img src={`${IMG}/${p.img}.webp`} alt="" loading="lazy" style={p.pos ? { objectPosition: p.pos, height: '100%' } : undefined} /></span>
-    <span className="at-proc__t"><b>{p.role}</b><small>{p.d}</small></span>
+    <span className="at-proc__t"><b>{p.role}{p.also && <span className="at-proc__also"> · {p.also}</span>}</b><small>{p.d}</small></span>
   </a>;
 }
 
@@ -322,7 +322,7 @@ function WhatWeDo() {
       <div className="at-people">
         <div>
           <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
-          <p className="at-lead" data-reveal>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan. Valitse osaaja suoraan, tai kerro ongelmasi, niin tekoäly kokoaa sopivat tekijät.</p>
+          <p className="at-lead" data-reveal>Meillä ihmiset ovat lahjakkaita, ja moni osaa enemmän kuin yhden asian: kuvaaja voi pestä ikkunat ja verkkosuunnittelija olla loistava myyjä. Valitse osaaja suoraan, tai kerro ongelmasi, niin kokoamme siihen oikeat ihmiset.</p>
           <a className="at-btn at-btn--pri at-people__btn" href={ORDER_HREF} data-reveal>Kerro ongelmasi</a>
           <p className="at-small" data-reveal>Kuvitetut esimerkkiprofiilit. Uusia osaajia tulee koko ajan.</p>
         </div>
@@ -793,7 +793,7 @@ function About() {
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Meistä</p>
       <h2 id="at-about-title" className="at-h2 at-ink" data-reveal>Enemmän kuin keikkojen välitys.</h2>
-      <p className="at-lead" data-reveal>Oman työn tai yrityksen luominen on nykyään vaikeaa. Keikkatyössä tekijä jää usein yksin: pitäisi löytää asiakkaat, hoitaa markkinointi ja todistaa osaamisensa. Get to Work on väliporras. Crewin kautta voit tarjota omaa osaamistasi palveluna turvallisesti, ja työllä on isompi merkitys.</p>
+      <p className="at-lead" data-reveal>Oman työn tai yrityksen luominen on nykyään vaikeaa. Keikkatyössä tekijä jää usein yksin: pitäisi löytää asiakkaat, hoitaa markkinointi ja todistaa osaamisensa. Get to Work on väliporras ja paikka lahjakkaille ihmisille, myös niille, jotka osaavat monta asiaa. Crewin kautta voit tarjota osaamistasi palveluna turvallisesti, ja työllä on isompi merkitys.</p>
       <div className="at-sol at-sol--white">
         {MEANING.map((m, n) => <div key={m.t} className="at-sol__card" data-reveal style={d(n)}>
           <span className="at-sol__i"><Icon n={m.i} /></span>
@@ -808,6 +808,7 @@ function About() {
         <div className="at-mv__card" data-reveal><p className="at-kicker at-kicker--blue">Missio</p><p>Tehdä oman osaamisen tarjoamisesta turvallista ja töiden teettämisestä helppoa.</p></div>
         <div className="at-mv__card at-mv__card--blue" data-reveal style={d(1)}><p className="at-kicker">Visio</p><p>Paikka, jossa asiat saadaan tehtyä ja oikeat ihmiset pääsevät tekemään oikeita asioita.</p></div>
       </div>
+      <p className="at-promise" data-reveal>Homma hoidetaan. <span>Se on lupauksemme.</span></p>
       <p className="at-tagline at-tagline--center" data-reveal>Tekoäly on mahdollistaja. Ihmiset ovat pääosassa.</p>
     </div>
   </section>;
