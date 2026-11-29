@@ -523,3 +523,27 @@
 .at-pro .at-btn--white { margin-top: 40px; color: var(--ink); }
 @media (max-width: 900px) { .at-pro__card { position: relative; top: 0; } }
 @media (prefers-reduced-motion: reduce) { .at-pro__bar span, .at-pro__report { transform: none !important; opacity: 1 !important; } }
+
+/* Osaajat liukuvat laatikossa (Airtaskerin palvelulista) */
+.at-people { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+@media (max-width: 900px) { .at-people { grid-template-columns: 1fr; } }
+.at-people__btn { margin-top: 28px; }
+.at-marq { position: relative; height: 520px; padding: 0 16px; border-radius: 28px; background: var(--tint); overflow: hidden; }
+.at-marq::before, .at-marq::after { content: ''; position: absolute; left: 0; right: 0; z-index: 1; height: 56px; pointer-events: none; }
+.at-marq::before { top: 0; background: linear-gradient(var(--tint), rgb(238 244 255 / 0)); }
+.at-marq::after { bottom: 0; background: linear-gradient(rgb(238 244 255 / 0), var(--tint)); }
+.at-marq__track { animation: at-marq calc(var(--n) * 3.2s) linear infinite; }
+.at-marq:hover .at-marq__track, .at-marq:focus-within .at-marq__track { animation-play-state: paused; }
+@keyframes at-marq { to { transform: translateY(-50%); } }
+.at-marq__list { list-style: none; margin: 0; padding: 12px 0 0; display: grid; gap: 12px; }
+.at-proc { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; background: #fff; color: var(--ink); text-decoration: none; transition: box-shadow 200ms, transform 200ms; }
+.at-proc:hover { box-shadow: 0 10px 24px rgb(11 20 80 / 0.12); transform: translateX(4px); }
+.at-proc__img { flex: none; width: 68px; height: 68px; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, #dbe9ff, #f5f9ff); }
+.at-proc__img img { width: 100%; height: 150%; object-fit: cover; object-position: top; }
+.at-proc__t { min-width: 0; }
+.at-proc b { display: block; font-size: 18px; font-weight: 600; }
+.at-proc small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .at-marq { height: 440px; padding: 0 12px; } .at-proc b { font-size: 16px; } .at-proc small { font-size: 13px; } .at-proc__img { width: 56px; height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .at-marq { overflow-y: auto; } .at-marq__list[aria-hidden] { display: none; } }
+.at-people { margin-top: clamp(64px, 8vw, 96px); }
+.at-people .at-h3 { margin-top: 0 !important; }

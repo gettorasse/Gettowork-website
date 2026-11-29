@@ -262,83 +262,34 @@ const PILLARS = [
   { i: 'users', t: 'Työyhteisö', d: 'Tiimit, joihin ihmiset haluavat kuulua.' },
 ];
 
-type Area = { k: string; d: string; i: string; items: string[]; img?: string; pos?: string; role?: string };
-const AREAS_NOW: Area[] = [
-  { k: 'Siivous ja ylläpito', role: 'Siivouksen ammattilainen', i: 'drop', img: 'c06-luumu', d: 'Pidän tilat puhtaina, ettei sinun tarvitse ajatella siivousta lainkaan.', items: ['Toimitilasiivous', 'Rakennussiivous', 'Muuttosiivous'] },
-  { k: 'Henkilöstö', role: 'Joustava tekijä', i: 'users', img: 'c04-vaalea', d: 'Hyppään mukaan, kun omat kädet eivät riitä, tunniksi tai kuukausiksi.', items: ['Vuokratyö', 'Sijaisuudet', 'Kausityöt'] },
-  { k: 'Varasto ja logistiikka', role: 'Logistiikan osaaja', i: 'box', img: 'c07-pipo', d: 'Saan varaston järjestykseen ja saldot täsmäämään ennen sesonkia.', items: ['Inventointi', 'Keräily', 'Palautukset'] },
-  { k: 'Tapahtumat', role: 'Tapahtuma-avustaja', i: 'calendar', img: 'c08-pinkki', d: 'Osasto pystyyn, vieraat oikeaan paikkaan ja purku samana iltana.', items: ['Tapahtuma-avustus', 'Messut', 'Opastus'] },
-  { k: 'Web ja verkkokaupat', role: 'Verkkosuunnittelija', i: 'monitor', img: 'c02-lasit', d: 'Teen sivut ja verkkokaupat, jotka tuovat yhteydenottoja ja myyntiä.', items: ['Kotisivut', 'Verkkokaupat', 'Laskeutumissivut'] },
-  { k: 'Some', role: 'Somesisältöjen tekijä', i: 'sparkle', img: 'c05-punakihara', d: 'Pidän somesi elävänä säännöllisesti ja teidän omalla äänellänne.', items: ['Somesisällöt', 'Yhteisönhallinta', 'Lyhytvideot'] },
-  { k: 'Mainonta ja kampanjat', role: 'Markkinoinnin asiantuntija', i: 'trend', img: 'moment-sketch', pos: '70% 30%', d: 'Suunnittelen kampanjat, jotka tavoittavat oikeat ostajat.', items: ['Somemainonta', 'Kampanjat', 'Markkinoinnin ulkoistus'] },
-  { k: 'Video ja valokuvaus', role: 'Kuvaaja', i: 'camera', img: 'cover-table', pos: '50% 35%', d: 'Kuvaan ja editoin, niin palvelusi näyttää siltä kuin sen pitää.', items: ['Yritysvideot', 'Tuotekuvaus', 'Tapahtumakuvaus'] },
+type Pro = { role: string; d: string; img: string; pos?: string };
+/** Osaajat, joiden palvelut ovat tilattavissa nyt. Lyhyt rooli ja pieni selitys, kuten Airtaskerin listassa. */
+const PROS: Pro[] = [
+  { role: 'Siivouksen ammattilainen', d: 'Toimitilat, rakennus- ja muuttosiivous', img: 'c06-luumu' },
+  { role: 'Joustava tekijä', d: 'Lisäkädet ruuhkiin ja poissaoloihin', img: 'c04-vaalea' },
+  { role: 'Logistiikan osaaja', d: 'Inventaariot, keräily ja palautukset', img: 'c07-pipo' },
+  { role: 'Tapahtuma-avustaja', d: 'Messut, opastus, pystytys ja purku', img: 'c08-pinkki' },
+  { role: 'Verkkosuunnittelija', d: 'Kotisivut ja verkkokaupat, jotka myyvät', img: 'c02-lasit' },
+  { role: 'Somesisältöjen tekijä', d: 'Postaukset, lyhytvideot ja yhteisö', img: 'c05-punakihara' },
+  { role: 'Markkinoinnin asiantuntija', d: 'Kampanjat ja somemainonta', img: 'moment-sketch', pos: '70% 30%' },
+  { role: 'Kuvaaja', d: 'Yritysvideot ja tuotekuvat', img: 'cover-table', pos: '50% 35%' },
 ];
-const AREAS_SOON: Area[] = [
-  { k: 'Kiinteistö ja korjaus', i: 'tool', d: 'Huolto, pienkorjaukset ja asennukset.', items: ['Kiinteistöhuolto', 'Pienkorjaukset', 'Maalaus'] },
-  { k: 'Muutot', i: 'truck', d: 'Toimistomuutot alusta loppuun.', items: ['Toimistomuutot', 'Kalusteiden kokoaminen', 'Kierrätys'] },
-  { k: 'Design ja sisältö', i: 'layers', d: 'Ilme, tekstit ja käännökset.', items: ['Graafinen suunnittelu', 'Tekstit', 'Käännökset'] },
-  { k: 'Liiketoiminta', i: 'doc', d: 'Myynti ja hallinto avuksi kasvuun.', items: ['Myynti', 'Projektinhallinta', 'Kirjanpito'] },
-  { k: 'IT ja teknologia', i: 'zap', d: 'Tuki, integraatiot ja tekoälyratkaisut.', items: ['IT-tuki', 'Integraatiot', 'Tekoälyratkaisut'] },
-];
-const FILTERS = [['all', 'Kaikki'], ['now', 'Nyt'], ['soon', 'Tulossa']] as const;
 const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
 
-function AreaCard({ a, now, n }: { a: Area; now: boolean; n: number }) {
-  return <div className={`at-svccard${now ? '' : ' at-svccard--soon'}`} style={v('--i', n)}>
-    {now && a.img
-      ? <span className="at-svccard__img"><img src={`${IMG}/${a.img}.webp`} alt="" loading="lazy" style={a.pos ? { objectPosition: a.pos, height: '100%' } : undefined} /></span>
-      : <span className="at-svccard__ph" aria-hidden="true"><Icon n={a.i} /></span>}
-    <span className="at-svccard__body">
-      <span className="at-svccard__k">{a.k}</span>
-      <span className="at-svccard__top">
-        {now && a.role
-          ? <a className="at-svccard__name" href={orderHref(a.role)}>{a.role}</a>
-          : <b>{now ? a.k : 'Uusia osaajia'}</b>}
-        {!now && <span className="at-svccard__tag">Tulossa</span>}
-      </span>
-      {now ? <q>{a.d}</q> : <small>{a.d}</small>}
-      <span className="at-svccard__items">
-        {a.items.map(x => now
-          ? <a key={x} href={orderHref(x)}>{x}<span aria-hidden="true">→</span></a>
-          : <span key={x}>{x}</span>)}
-      </span>
-    </span>
-  </div>;
+function ProCard({ p, hidden }: { p: Pro; hidden?: boolean }) {
+  return <a className="at-proc" href={orderHref(p.role)} tabIndex={hidden ? -1 : undefined}>
+    <span className="at-proc__img"><img src={`${IMG}/${p.img}.webp`} alt="" loading="lazy" style={p.pos ? { objectPosition: p.pos, height: '100%' } : undefined} /></span>
+    <span className="at-proc__t"><b>{p.role}</b><small>{p.d}</small></span>
+  </a>;
 }
 
-/** Palvelualueet: haku ja suodatus. Toimivat palvelut tilattavissa suoraan, tulevat ilman henkilökuvia. */
-function Services() {
-  const [q, setQ] = useState('');
-  const [f, setF] = useState<'all' | 'now' | 'soon'>('all');
-  const needle = q.trim().toLowerCase();
-  const match = (a: Area) => !needle || [a.k, a.d, a.role ?? '', ...a.items].some(x => x.toLowerCase().includes(needle));
-  const now = f === 'soon' ? [] : AREAS_NOW.filter(match);
-  const soon = f === 'now' ? [] : AREAS_SOON.filter(match);
-  return <div className="at-svc" data-reveal>
-    <div className="at-svc__bar">
-      <label className="at-svc__search">
-        <Icon n="search" />
-        <span className="at-sr">Hae osaajaa tai palvelua</span>
-        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Hae osaajaa tai palvelua, esim. kuvaaja" />
-      </label>
-      <div className="at-svc__filters" role="group" aria-label="Suodata osaajia">
-        {FILTERS.map(([k, t]) => <button key={k} type="button" aria-pressed={f === k} className={`at-svc__f${f === k ? ' is-on' : ''}`} onClick={() => setF(k)}>{t}</button>)}
-      </div>
+/** Osaajat liukuvat hitaasti ylöspäin rajatun laatikon sisällä (Airtaskerin tapaan); hiiri tai kosketus pysäyttää. */
+function Pros() {
+  return <div className="at-marq" data-reveal>
+    <div className="at-marq__track" style={v('--n', PROS.length)}>
+      <ul className="at-marq__list">{PROS.map(p => <li key={p.role}><ProCard p={p} /></li>)}</ul>
+      <ul className="at-marq__list" aria-hidden="true">{PROS.map(p => <li key={p.role}><ProCard p={p} hidden /></li>)}</ul>
     </div>
-    <p className="at-svc__count" aria-live="polite">{now.length} osaajaa{soon.length ? `, ${soon.length} aluetta tulossa` : ''} · kuvitetut esimerkkiprofiilit</p>
-    {now.length > 0 && <div className="at-listbox at-svc__grid">
-      {now.map((a, n) => <AreaCard key={a.k} a={a} now n={n} />)}
-    </div>}
-    {soon.length > 0 && <>
-      <p className="at-svc__sub">Tulossa: uusia osaajia</p>
-      <div className="at-svc__grid at-svc__grid--soon">
-        {soon.map((a, n) => <AreaCard key={a.k} a={a} now={false} n={n} />)}
-      </div>
-    </>}
-    {!now.length && !soon.length && <div className="at-svc__empty">
-      <p><b>Ei suoraa osumaa.</b> Kerro ongelmasi, niin tekoäly selvittää, kuka sen ratkaisee.</p>
-      <a className="at-btn at-btn--pri" href={ORDER_HREF}>Kerro ongelmasi</a>
-    </div>}
   </div>;
 }
 
@@ -358,9 +309,15 @@ function WhatWeDo() {
       </div>
       <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
 
-      <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
-      <p className="at-lead" data-reveal>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan. Valitse osaaja tai palvelu suoraan, tai kerro ongelmasi, niin tekoäly kokoaa sopivat tekijät. Uusia osaajia tulee koko ajan.</p>
-      <Services />
+      <div className="at-people">
+        <div>
+          <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
+          <p className="at-lead" data-reveal>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan. Valitse osaaja suoraan, tai kerro ongelmasi, niin tekoäly kokoaa sopivat tekijät.</p>
+          <a className="at-btn at-btn--pri at-people__btn" href={ORDER_HREF} data-reveal>Kerro ongelmasi</a>
+          <p className="at-small" data-reveal>Kuvitetut esimerkkiprofiilit. Uusia osaajia tulee koko ajan.</p>
+        </div>
+        <Pros />
+      </div>
     </div>
   </section>;
 }

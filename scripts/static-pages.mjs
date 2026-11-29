@@ -60,7 +60,6 @@ ${list(['Helppo tilata: yhtä vaivatonta kuin minkä tahansa digitaalisen palvel
 <p>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
 <h3>Nämä ihmiset saavat sen tehtyä</h3>
 <p>Get to Workin tekijät osaavat asiansa ja tuovat ratkaisun mukanaan: siivouksen ammattilainen, joustava tekijä, logistiikan osaaja, tapahtuma-avustaja, verkkosuunnittelija, somesisältöjen tekijä, markkinoinnin asiantuntija ja kuvaaja.</p>
-<p>Tulossa: kiinteistö ja korjaus, muutot, design ja sisältö, liiketoiminta (myynti, projektinhallinta, kirjanpito) sekä IT ja teknologia.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
 <p>Kerro avustajallemme, mitä haluat saada ratkaistuksi. Se selvittää, mitä oikeasti tarvitset, ja tekee suunnitelman, jonka voit hyväksyä, muuttaa tai hylätä.</p>
@@ -194,7 +193,7 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><last
 
 writeFileSync(new URL('llms.txt', dist), `# Get to Work
 
-> Get to Work (Gettowork Oy, Espoo) on tekoälyavusteinen palveluyritys. Asiakas kertoo ongelman, tekoäly selvittää tarpeen ja tekee suunnitelman hintoineen, ja työn tekevät Get to Workin Crew-tiimit ja vahvistetut kumppanit. Asiakas ei tilaa ihmisiä vaan ratkaisun. Palvelualueet: siivous ja ylläpito, henkilöstö, web ja verkkokaupat, some ja markkinointi sekä video ja valokuvaus; lisää on tulossa. Better ways to get work done. Better ways to get to work. Prompt to done.
+> Get to Work (Gettowork Oy, Espoo) on tekoälyavusteinen palveluyritys. Asiakas kertoo ongelman, tekoäly selvittää tarpeen ja tekee suunnitelman hintoineen, ja työn tekevät Get to Workin Crew-tiimit ja vahvistetut kumppanit. Asiakas ei tilaa ihmisiä vaan ratkaisun. Osaajat: siivous, henkilöstö, logistiikka, tapahtumat, verkkosivut, some, markkinointi sekä video ja valokuvaus. Better ways to get work done. Better ways to get to work. Prompt to done.
 
 Get to Work PRO on laajempaa, jatkuvaa yhteistyötä jäsenyyden tapaan: oma vastuuhenkilö, työnjohto, useampi Crew ja raportointi. Get to Work ei ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Crewit ja urapolku ovat rakenteilla.
 
