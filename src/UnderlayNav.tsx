@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { COMPANY_PATH, HOME_PATH, PRIVACY_PATH, interceptClick, type Route } from './router.ts';
+import { BUSINESS_PATH, COMPANY_PATH, HOME_PATH, PRIVACY_PATH, WORKERS_PATH, interceptClick, isCompanyRoute, type Route } from './router.ts';
 import './UnderlayNav.css';
 
 // Osmo Supply "Fixed Underlay Navigation" Reactiin sovitettuna. Valikko on kiinteästi
@@ -179,7 +179,7 @@ export function UnderlayNav({ route }: { route: Route }) {
   const toHome = go(HOME_PATH, { rs: { view: 'intro', step: 0 } });
   const closeAfter = () => setState(false);
 
-  return <div className={`underlay-nav${route === 'company' ? ' underlay-nav--light' : ''}`} lang="fi">
+  return <div className={`underlay-nav${isCompanyRoute(route) ? ' underlay-nav--light' : ''}`} lang="fi">
     <header className="underlay-nav__header">
       <div className="underlay-nav__bar">
         <div className="underlay-nav__container">
@@ -211,6 +211,14 @@ export function UnderlayNav({ route }: { route: Route }) {
           <li data-reveal-l>
             <a href={COMPANY_PATH} onClick={go(COMPANY_PATH)} aria-current={route === 'company' ? 'page' : undefined}
               className={`underlay-nav__link-large${route === 'company' ? ' w--current' : ''}`}><span className="underlay-nav__link-label">Tietoa yrityksestä</span></a>
+          </li>
+          <li data-reveal-l>
+            <a href={BUSINESS_PATH} onClick={go(BUSINESS_PATH)} aria-current={route === 'business' ? 'page' : undefined}
+              className={`underlay-nav__link-large${route === 'business' ? ' w--current' : ''}`}><span className="underlay-nav__link-label">Yrityksille</span></a>
+          </li>
+          <li data-reveal-l>
+            <a href={WORKERS_PATH} onClick={go(WORKERS_PATH)} aria-current={route === 'workers' ? 'page' : undefined}
+              className={`underlay-nav__link-large${route === 'workers' ? ' w--current' : ''}`}><span className="underlay-nav__link-label">Tekijöille</span></a>
           </li>
           <li data-reveal-l>
             <a href={IDEA_HREF} onClick={closeAfter} className="underlay-nav__link-large"><span className="underlay-nav__link-label">Kerro ideastasi</span></a>

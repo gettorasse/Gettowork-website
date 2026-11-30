@@ -41,6 +41,36 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
   {
     path: '/tietoa',
     title: 'Tietoa yrityksestä · Get to Work',
+    description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarve: Get to Work kokoaa siihen yhden tekijän tai kokonaisen Crew\'n.',
+    body: `<p>Get to Work</p>
+<h1>Mitä pitäisi saada tehtyä?</h1>
+<p>Kerro tarve. Get to Work pilkkoo työn osiin ja kokoaa siihen oikeat ihmiset: yhden tekijän tai kokonaisen Crew'n.</p>
+<p><a href="/yrityksille">Yrityksille</a> · <a href="/tekijoille">Tekijöille</a></p>
+<p lang="en">Better ways to get work done. Better ways to get to work.</p>
+
+<h2>Get to Work PRO (kehitteillä): kumppani, ei vain tekijöitä.</h2>
+<p>Oma vastuuhenkilö, useampi Crew ja kuukausiraportti yhdellä sopimuksella.</p>
+
+<h2>Kerro tarpeesi sekunneissa</h2>
+<ol><li>Kerro, mitä pitää saada tehtyä</li><li>Saat suunnitelman ja hinnan</li><li>Yksi tekijä tai Crew hoitaa homman</li></ol>
+<p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi</a></p>
+
+<h2>Katso, mitä Get to Workissa saadaan tehtyä</h2>
+<p>Esimerkkejä: toimiston loppusiivous, 30 000 ruuvin lajittelu, messuosaston pystytys, uudet kotisivut, somemainoskampanja ja yritysvideo.</p>
+
+<h2>Turvaa ja reiluutta molemmille</h2>
+${list(['Maksu turvassa: maksu vapautuu, kun työ on kuitattu.', 'Varmennetut tekijät ja arviot.', 'Reilu hinta ja vakuutus.'])}
+
+<h2>Ala tienata Get to Workissa</h2>
+<p>Aloita yksittäisistä tehtävistä ja kasva Crew'n jäseneksi. Hyvät tiimit syntyvät tehdystä työstä, ja asiakas voi tilata ne uudelleen. <a href="/tekijoille">Tekijöille</a></p>
+
+<h2>Get to Workin visio</h2>
+${list(['Kerro ongelma. Saat ratkaisun.', 'Ei tehdä mitään yksin.', 'Enemmän kuin keikkojen välitys.'])}
+<p>Prompt to done.</p>`,
+  },
+  {
+    path: '/yrityksille',
+    title: 'Yrityksille · Get to Work',
     description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarpeesi tekoälylle: se pilkkoo työn ja kokoaa siihen yhden tekijän tai kokonaisen Crew\'n.',
     body: `<p>Get to Work</p>
 <h1>Mitä pitäisi saada tehtyä?</h1>
@@ -94,6 +124,22 @@ ${list(['Reilun hinnan pohja', 'Maksu turvassa', 'Vakuutus mukana', 'Varmennettu
 <h2>Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ala tienata Get to Workissa</a></p>
 <p>Prompt to done.</p>`,
+  },
+  {
+    path: '/tekijoille',
+    title: 'Tekijöille · Get to Work',
+    description: 'Ala tienata Get to Workissa: aloita yksittäisistä tehtävistä, kasva Crew\'n jäseneksi. Me hoidetaan paperit, sinä hoidat homman.',
+    body: `<p>Tekijöille</p>
+<h1>Ala tienata Get to Workissa.</h1>
+<p>Aloita yksittäisistä tehtävistä, kasva Crew'n jäseneksi. Me hoidetaan paperit, sinä hoidat homman.</p>
+<p><a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ilmoittaudu tekijäksi</a></p>
+<p>Kokoamme parhaillaan ensimmäisiä tekijöitä ja Crewejä.</p>
+${list(['Ala tienata heti, ilman omaa yritystä', 'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde', 'Reilun hinnan pohja: ei kilpailua halvimmasta', 'Maksu turvassa ja vakuutus mukana', 'Profiili näyttää kaikki taitosi', 'Tutut tiimit, joiden kanssa olet onnistunut', 'Polku vastuuseen: Crew Leaderiksi asti'])}
+<h2>Jokainen projekti jättää jälkeensä porukan.</h2>
+<p>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, ja tekoäly antaa sille nimen. Jos yhteistyö toimii, asiakas voi tilata saman porukan uudelleen.</p>
+<h2>Enemmän kuin keikkojen välitys.</h2>
+<p>Oman työn tai yrityksen luominen on nykyään vaikeaa. Get to Work on väliporras ja paikka lahjakkaille ihmisille. Me varmistamme laadun ja tuomme näkyvyyden.</p>
+<p><strong>Homma hoidetaan. Se on lupauksemme.</strong> Ei tehdä mitään yksin.</p>`,
   },
   {
     path: '/kysely',
