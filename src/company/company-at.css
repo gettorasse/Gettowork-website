@@ -11,7 +11,7 @@
   --tint: #eef4ff;
   --lime: #e2f59a;
   --glow: 0 10px 28px rgb(20 128 255 / 0.28);
-  --at-head: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --at-head: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --at-body: 'Manrope', var(--font-body);
   position: relative; z-index: 1; min-height: 100vh; overflow: hidden;
   background: #fff; color: var(--ink); font-family: var(--at-body); font-size: 18px; line-height: 1.5;
@@ -646,3 +646,18 @@
   .at-end__panel { margin: -48px 12px 0; width: auto; }
   .at-end { padding-bottom: 32px; }
 }
+
+/* Otsikot Schibsted Grotesk: lihava groteski, normaali kirjainkoko, hieman pienempi kuin kapea Anton */
+.at-h2, .at-h3, .at-hero__title, .at-big, .at-promise, .at-end__title, .at-tagline, .at-mv__card p + p, .at-fix__s,
+.at-levels__d, .at-crew__name, .at-float__row b, .at-share__big, .at-model__name, .at-profile__name, .at-path__name,
+.at-pathcard b, .at-dual, .at-close__title {
+  font-weight: 700; letter-spacing: -0.025em; text-transform: none; }
+.at-h2 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.12; max-width: 20ch; }
+.at-h3 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.15; }
+.at-hero__title { font-weight: 800; font-size: clamp(42px, 6.2vw, 80px); line-height: 1; letter-spacing: -0.035em; }
+.at-big, .at-promise { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.08; }
+.at-end__title { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.1; }
+.at-tagline { font-size: 24px; }
+.at-mv__card p + p, .at-levels__d, .at-fix__s { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.15; }
+.at-crew__name { font-size: clamp(28px, 3.2vw, 42px); }
+.at-propill__badge { font-weight: 800; font-size: 18px; letter-spacing: 0; }

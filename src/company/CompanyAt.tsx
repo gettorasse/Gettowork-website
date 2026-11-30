@@ -17,8 +17,8 @@ const PARTNER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kumppaniksi'
 const WORK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Tekijäksi Get to Workiin')}`;
 const IMG = '/img/tietoa';
 
-/** Otsikko- ja leipätekstifontit (Anton Formulan tilalla, Manrope kuten Airtaskerilla). */
-const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&display=swap';
+/** Otsikko- ja leipätekstifontit (Schibsted Grotesk ja Manrope). */
+const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap';
 function useFonts() {
   useEffect(() => {
     if (document.querySelector(`link[href="${FONTS_HREF}"]`)) return;

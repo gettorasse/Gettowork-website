@@ -60,10 +60,8 @@
 /* Ylävalikko Tietoa-sivuilla: ei liukuväriä. Alas vieritettäessä palkki piiloutuu, ylös vieritettäessä
    se liukuu takaisin himmeällä lasitaustalla. */
 .underlay-nav--light .underlay-nav__bar { position: relative; transition: transform 380ms cubic-bezier(.2,.8,.2,1); }
-.underlay-nav--light .underlay-nav__bar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: rgb(255 255 255 / 0.72); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid rgb(11 20 80 / 0.08); box-shadow: 0 6px 24px rgb(11 20 80 / 0.06); transition: opacity 300ms ease; }
-.underlay-nav--glass .underlay-nav__bar::before { opacity: 1; }
+.underlay-nav--light .underlay-nav__bar::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: #fff; border-bottom: 1px solid #e9edf4; }
 .underlay-nav--hide .underlay-nav__bar { transform: translateY(-110%); }
 .underlay-nav--light .underlay-nav__container { padding-top: 1em; padding-bottom: 1em; }
 @media (prefers-reduced-motion: reduce) { .underlay-nav--light .underlay-nav__bar, .underlay-nav--light .underlay-nav__bar::before { transition: none; } }
