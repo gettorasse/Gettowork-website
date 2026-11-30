@@ -48,24 +48,18 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
 <p><a href="/yrityksille">Yrityksille</a> · <a href="/tekijoille">Tekijöille</a></p>
 <p lang="en">Better ways to get work done. Better ways to get to work.</p>
 
-<h2>Get to Work PRO (kehitteillä): kumppani, ei vain tekijöitä.</h2>
-<p>Oma vastuuhenkilö, useampi Crew ja kuukausiraportti yhdellä sopimuksella.</p>
+<h2>Työtä on. Tekijöitä on. Ne eivät vain löydä toisiaan.</h2>
+<p>Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun.</p>
 
-<h2>Kerro tarpeesi sekunneissa</h2>
-<ol><li>Kerro, mitä pitää saada tehtyä</li><li>Saat suunnitelman ja hinnan</li><li>Yksi tekijä tai Crew hoitaa homman</li></ol>
-<p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi</a></p>
+<h2>Kerro ongelma. Saat ratkaisun.</h2>
+<p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong> Ei tehdä mitään yksin: pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n.</p>
 
-<h2>Katso, mitä Get to Workissa saadaan tehtyä</h2>
-<p>Esimerkkejä: toimiston loppusiivous, 30 000 ruuvin lajittelu, messuosaston pystytys, uudet kotisivut, somemainoskampanja ja yritysvideo.</p>
+<h2 lang="en">Prompt. Plan. Done.</h2>
+<ol><li>Kerro tarve</li><li>Tekoäly analysoi ja pilkkoo</li><li>Yksi tekijä tai Crew</li><li>Toteutus livenä</li></ol>
+<p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a></p>
 
-<h2>Turvaa ja reiluutta molemmille</h2>
-${list(['Maksu turvassa: maksu vapautuu, kun työ on kuitattu.', 'Varmennetut tekijät ja arviot.', 'Reilu hinta ja vakuutus.'])}
-
-<h2>Ala tienata Get to Workissa</h2>
-<p>Aloita yksittäisistä tehtävistä ja kasva Crew'n jäseneksi. Hyvät tiimit syntyvät tehdystä työstä, ja asiakas voi tilata ne uudelleen. <a href="/tekijoille">Tekijöille</a></p>
-
-<h2>Get to Workin visio</h2>
-${list(['Kerro ongelma. Saat ratkaisun.', 'Ei tehdä mitään yksin.', 'Enemmän kuin keikkojen välitys.'])}
+<h2>Yhtä hyvä teettäjille ja tekijöille.</h2>
+<p><a href="/yrityksille">Yrityksille</a>: kerro ongelma, me ratkaisemme sen. <a href="/tekijoille">Tekijöille</a>: ala tienata Get to Workissa.</p>
 <p>Prompt to done.</p>`,
   },
   {

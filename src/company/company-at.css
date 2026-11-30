@@ -557,116 +557,50 @@
 .at-hero__beta { max-width: 520px; margin: 18px auto 0 !important; font-size: 14px; color: rgb(255 255 255 / 0.75); }
 .at-soon { display: inline-block; padding: 4px 12px; border-radius: 9999px; background: #e3edff; margin-bottom: 4px !important; }
 
-/* ===== v5: Airtaskerin etusivun rakenne (kapeampi kontti, banneri, vierivät rivit) ===== */
-.at-c { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-@media (min-width: 768px) { .at-c { padding: 0 32px; } }
-.at-wrap { max-width: 1040px; }
-.at-hero__card { max-width: 1040px; min-height: min(72vh, 600px); }
-.at-h2 { font-size: clamp(36px, 4.6vw, 58px); }
-.at-h3 { font-size: clamp(28px, 3.4vw, 44px); }
-.at-hero__title { font-size: clamp(50px, 8.4vw, 116px); }
-.at-hero__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 24px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 600; color: rgb(255 255 255 / 0.85); }
-.at-hero__chips li { display: inline-flex; align-items: center; gap: 8px; }
-.at-hero__chips .at-icon { width: 16px; height: 16px; color: var(--lime); }
-.at-btn--ink { background: var(--ink); color: #fff; }
-.at-btn--mt { margin-top: 28px; }
+/* ===== v6: ilmavampi rytmi, maltillisemmat otsikot, vain merkitykselliset animaatiot ===== */
+.at { font-size: 18px; }
+.at-band { padding: clamp(5rem, 9vw, 8rem) 0; }
+.at-band + .at-band--tint, .at-band--tint + .at-band { padding-top: clamp(5rem, 10vw, 10rem); }
+.at-h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; max-width: 18ch; }
+.at-h3 { font-size: clamp(26px, 2.6vw, 34px); margin-top: clamp(4rem, 7vw, 6rem) !important; }
+.at-hero__title { font-size: clamp(46px, 7vw, 88px); line-height: 0.98; }
+.at-hero__sub { max-width: 560px; margin-left: auto !important; margin-right: auto !important; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; }
+.at-lead { font-size: 18px; line-height: 1.6; }
+.at-kicker--blue { margin-bottom: 18px !important; }
+.at-big { font-size: clamp(32px, 4.2vw, 56px); margin-top: clamp(3rem, 6vw, 5rem) !important; }
+.at-promise { font-size: clamp(32px, 4.4vw, 56px); }
+.at-dual { font-size: clamp(30px, 4.4vw, 56px); }
+.at-fix__s { font-size: clamp(26px, 2.8vw, 36px); }
+.at-levels__d, .at-path__name, .at-crew__name { font-size: clamp(24px, 2.4vw, 32px); }
+.at-split { gap: clamp(40px, 6vw, 96px); }
+.at-sol { margin-top: clamp(2.5rem, 5vw, 4rem); gap: 20px; }
+.at-people { margin-top: clamp(5rem, 9vw, 8rem); }
+.at-people .at-h3 { margin-top: 0 !important; }
+.at-tiles, .at-mv, .at-edge { margin-top: clamp(2.5rem, 5vw, 4rem); }
 
-/* PRO-banneri */
-.at-banner-wrap { padding-top: 8px; }
-.at-banner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; padding: clamp(24px, 4vw, 44px); border-radius: 24px; background: #f7f2ea; overflow: hidden; }
-@media (max-width: 760px) { .at-banner { grid-template-columns: 1fr; } }
-.at-banner__k { font-size: 14px; font-weight: 700; color: var(--blue); }
-.at-banner__t { margin-top: 6px !important; font-family: var(--at-head); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; color: var(--ink); }
-.at-banner__d { margin-top: 10px !important; font-size: 16px; color: var(--muted); }
-.at-banner__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-.at-banner__btns .at-btn { min-height: 48px; padding: 0 22px; font-size: 16px; }
-.at-banner__cards { position: relative; height: 180px; }
-.at-mcard { position: absolute; right: 8%; top: 30px; width: 250px; height: 150px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(135deg, #1480ff, #0b1450); color: #fff; box-shadow: 0 18px 36px rgb(11 20 80 / 0.3); transform: rotate(-8deg); display: flex; flex-direction: column; animation: at-bob 7s ease-in-out infinite; }
-.at-mcard span { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
-.at-mcard b { margin-top: auto; font-family: var(--at-head); font-weight: 400; font-size: 40px; line-height: 1; color: var(--lime); }
-.at-mcard i { font-style: normal; font-size: 12px; opacity: 0.8; margin-top: 4px; }
-.at-mcard--back { right: 22%; top: 6px; transform: rotate(-16deg); opacity: 0.55; animation-delay: -3s; }
-@media (max-width: 760px) { .at-banner__cards { height: 150px; } .at-mcard { width: 200px; height: 120px; } }
-
-/* Kerro tarve sekunneissa */
-.at-post { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px); align-items: center; padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(48px, 6vw, 72px); }
-@media (max-width: 900px) { .at-post { grid-template-columns: 1fr; } }
-.at-steps--small { gap: 14px; margin-top: 26px !important; margin-bottom: 28px !important; }
-.at-steps--small .at-steps__n { width: 34px; height: 34px; font-size: 15px; }
-.at-steps--small b { padding-top: 5px; font-size: 17px; font-weight: 500; }
-.at-post__box { padding: 0; }
-.at-marq--grid { height: 470px; }
-.at-marq--grid .at-marq__list { grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 10px; }
-.at-marq--grid .at-proc { gap: 12px; padding: 10px; }
-.at-marq--grid .at-proc__img { width: 52px; height: 52px; }
-.at-marq--grid .at-proc b { font-size: 15px; }
-.at-marq--grid .at-proc small { font-size: 12.5px; }
-.at-marq--grid .at-proc__also { display: block; font-size: 13px; }
-@media (max-width: 560px) { .at-marq--grid .at-marq__list { grid-template-columns: 1fr; } }
-.at-post__more { display: block; margin-top: 18px; text-align: center; font-weight: 700; color: var(--ink); text-decoration: none; }
-.at-post__more:hover { color: var(--blue); }
-
-/* Mitä tehdään: vierivä rivi */
-.at-jobsec { padding: clamp(48px, 6vw, 72px) 0 clamp(72px, 9vw, 112px); }
-.at-jobsec .at-tabs { margin-top: 24px; }
-.at-rail { display: flex; gap: 14px; overflow-x: auto; padding: 24px max(20px, calc((100vw - 1040px) / 2 + 32px)) 28px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.at-rail::-webkit-scrollbar { display: none; }
-.at-rcard { flex: none; width: 270px; min-height: 150px; display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 18px; background: #f5f9ff; border: 1px solid #dbe6fb; scroll-snap-align: start; animation: at-card 420ms ease both; animation-delay: calc(var(--i) * 60ms); }
-.at-rcard__k { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.at-rcard b { font-size: 18px; font-weight: 600; line-height: 1.3; }
-.at-rcard__f { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
-.at-rcard__tag { padding: 5px 12px; border-radius: 9999px; background: #fff; font-size: 13px; font-weight: 700; color: var(--blue); }
-.at-rcard__ex { font-size: 12px; color: var(--muted); }
-
-/* Turva */
-.at-trustov { padding-top: clamp(48px, 6vw, 72px); padding-bottom: clamp(72px, 9vw, 112px); }
-
-/* Sininen tekijäosio */
-.at-earn { margin: 0 12px; padding: clamp(72px, 9vw, 112px) 0 clamp(56px, 7vw, 80px); border-radius: 32px; background: var(--blue); color: #fff; overflow: hidden; }
-@media (min-width: 768px) { .at-earn { margin: 0 24px; } }
-.at-earn .at-h3 { margin-top: clamp(64px, 8vw, 96px) !important; }
-.at-crail { display: flex; gap: 16px; overflow-x: auto; padding: 32px max(20px, calc((100vw - 1040px) / 2 + 20px)) 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.at-crail::-webkit-scrollbar { display: none; }
-.at-ccard { flex: none; display: grid; grid-template-columns: 170px 1fr; gap: 18px; width: min(86vw, 460px); padding: 16px; border-radius: 22px; background: #fff; color: var(--ink); scroll-snap-align: start; }
-@media (max-width: 480px) { .at-ccard { grid-template-columns: 1fr; } }
-.at-ccard__img { border-radius: 14px; overflow: hidden; min-height: 200px; }
-.at-ccard__img img { width: 100%; height: 100%; object-fit: cover; }
-.at-ccard__name { font-family: var(--at-head); font-size: 30px; line-height: 1.05; text-transform: uppercase; }
-.at-ccard__spec { margin-top: 4px !important; font-size: 13px; font-weight: 700; color: var(--blue); }
-.at-ccard__faces { display: flex; margin-top: 12px; }
-.at-ccard__faces .at-face { width: 40px; height: 40px; border-width: 2px; }
-.at-ccard__faces .at-face + .at-face { margin-left: -10px; }
-.at-ccard__k { margin-top: 14px !important; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.at-ccard__skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.at-ccard__skills span { padding: 5px 10px; border-radius: 9999px; background: var(--tint); font-size: 13px; font-weight: 600; }
-
-/* Visio: tarinakortit */
-.at-stories { padding-top: clamp(72px, 9vw, 112px); padding-bottom: clamp(48px, 6vw, 72px); }
-.at-stories__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
-@media (max-width: 860px) { .at-stories__grid { grid-template-columns: 1fr; } }
-.at-story { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 20px; border-radius: 20px; border: 1px solid #e3e9f3; background: #fff; color: var(--ink); text-decoration: none; transition: transform 200ms, box-shadow 200ms; }
-.at-story:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgb(11 20 80 / 0.1); }
-.at-story__img { display: block; margin-bottom: 8px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; }
-.at-story__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms; }
-.at-story:hover .at-story__img img { transform: scale(1.05); }
-.at-story b { padding: 0 6px; font-size: 19px; font-weight: 700; line-height: 1.3; }
-.at-story small { padding: 0 6px; font-size: 15px; color: var(--muted); }
-.at-story__l { margin-top: auto; padding: 8px 6px 0; font-size: 15px; font-weight: 700; color: var(--blue); }
+/* Koristeanimaatiot pois: kortit ja merkit pysyvät paikallaan */
+.at-float, .at-pill, .at-path__me { animation: none !important; }
+.at-sol__i .at-icon { stroke-dasharray: none; stroke-dashoffset: 0; }
+.at-sol__card.is-in .at-sol__i, .at-sol__card.is-in .at-sol__i .at-icon { animation: none !important; }
+.at-crew__face, .at-crew__plus, .at-crew__jobs span, .at-edge__card.is-in .at-edge__i { animation: none !important; }
+.at-tile__chips span { opacity: 1; transform: none; transition: none; }
+.at-profile:not(.is-in) .at-badges span { opacity: 1; }
+.at-profile.is-in .at-badges span { animation: none; }
 
 /* Kaksi polkua */
-.at-paths-wrap { padding-bottom: 32px; }
-.at-paths { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 32px; padding: clamp(24px, 4vw, 44px); border-radius: 26px; border: 1px solid #e3e9f3; box-shadow: 0 14px 36px rgb(11 20 80 / 0.06); }
-@media (max-width: 760px) { .at-paths { grid-template-columns: 1fr; } }
-.at-paths__intro img { height: 120px; width: auto; }
-.at-paths__t { margin-top: 8px !important; font-family: var(--at-head); font-weight: 400; font-size: 40px; line-height: 1.05; color: var(--ink); }
-.at-paths__intro p { margin-top: 8px !important; font-size: 15px; color: var(--muted); }
-.at-paths__h { display: inline-block; font-size: 20px; font-weight: 700; color: var(--blue); text-decoration: none; }
-.at-paths__col ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; }
-.at-paths__col li { color: var(--ink); }
-.at-hero__card, .at-close__card { max-width: 976px; }
-.at-marq--grid .at-marq__list > li, .at-marq--grid .at-proc { min-width: 0; }
-.at-rail { scroll-padding-inline: max(20px, calc((100vw - 1040px) / 2 + 32px)); }
-.at-crail { scroll-padding-inline: max(20px, calc((100vw - 1040px) / 2 + 20px)); }
-@media (min-width: 768px) { .at-crail { padding-left: max(32px, calc((100vw - 1040px) / 2 + 8px)); scroll-padding-inline: max(32px, calc((100vw - 1040px) / 2 + 8px)); } }
-.at-band--blue { margin: 0 12px; border-radius: 32px; }
-@media (min-width: 768px) { .at-band--blue { margin: 0 24px; } }
+.at-pathcards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(2.5rem, 5vw, 4rem); }
+@media (max-width: 860px) { .at-pathcards { grid-template-columns: 1fr; } }
+.at-pathcard { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: #fff; border: 1px solid #e3e9f3; color: var(--ink); text-decoration: none; transition: transform 250ms, box-shadow 250ms; }
+.at-pathcard:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgb(11 20 80 / 0.12); }
+.at-pathcard__img { display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.at-pathcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms; }
+.at-pathcard:hover .at-pathcard__img img { transform: scale(1.04); }
+.at-pathcard__body { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 3vw, 36px); }
+.at-pathcard__k { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.at-pathcard b { font-family: var(--at-head); font-weight: 400; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.1; }
+.at-pathcard ul { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; gap: 10px; font-size: 17px; }
+.at-pathcard li { display: flex; align-items: center; gap: 10px; }
+.at-pathcard li svg { width: 20px; height: 20px; padding: 3px; border-radius: 50%; background: var(--tint); stroke: var(--blue); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.at-pathcard .at-btn { align-self: flex-start; }
+.at-close__title { font-size: clamp(38px, 5.4vw, 72px); }
+.at-fix__card { min-height: 300px; }

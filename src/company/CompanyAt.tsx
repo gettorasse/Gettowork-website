@@ -129,16 +129,13 @@ const Face = ({ c, className = '' }: { c: string; className?: string }) =>
   <span className={`at-face ${className}`}><img src={`${IMG}/${c}.webp`} alt="" loading="lazy" /></span>;
 
 const DOCK_OVERVIEW: DockItem[] = [
-  { id: 'tarve', label: 'Kerro tarve' },
-  { id: 'tehdyt', label: 'Mitä tehdään' },
-  { id: 'turva', label: 'Turva' },
-  { id: 'tienaa', label: 'Tekijöille' },
-  { id: 'visio', label: 'Visio' },
-];
-const DOCK_BUSINESS: DockItem[] = [
   { id: 'miksi', label: 'Miksi' },
   { id: 'mita-teemme', label: 'Mitä teemme' },
   { id: 'nain-se-toimii', label: 'Näin se toimii' },
+  { id: 'polut', label: 'Polut' },
+];
+const DOCK_BUSINESS: DockItem[] = [
+  { id: 'tavat', label: 'Tilaustavat' },
   { id: 'laatu', label: 'Laatu' },
   { id: 'pro', label: 'PRO' },
 ];
@@ -164,19 +161,16 @@ function Shell({ dock, children }: { dock: DockItem[]; children: (ref: React.Ref
   </main>;
 }
 
-/** Yleinen etusivu: Get to Workin visio Airtaskerin etusivun rakenteella. */
+/** Yleinen etusivu: Get to Workin visio tiiviisti, yksityiskohdat alasivuilla. */
 export function Company() {
   return <Shell dock={DOCK_OVERVIEW}>{ref => <>
     <Hero headingRef={ref} t1="Mitä pitäisi" t2="saada tehtyä?"
-      sub="Kerro tarve. Get to Work pilkkoo työn osiin ja kokoaa siihen oikeat ihmiset: yhden tekijän tai kokonaisen Crew'n."
-      primary={{ label: 'Yrityksille', to: BUSINESS_PATH }} secondary={{ label: 'Tekijöille', to: WORKERS_PATH }}
-      chips={['Tekoäly etuovena', 'Yksi tekijä tai Crew', 'Homma hoidetaan']} />
-    <ProBanner />
-    <PostNeed />
-    <JobsRail />
-    <TrustOverview />
-    <EarnBand />
-    <Stories />
+      sub="Kerro tarpeesi tekoälylle. Se pilkkoo työn osiin ja kokoaa siihen oikeat ihmiset: yhden tekijän tai kokonaisen Crew'n."
+      primary={{ label: 'Kerro tarpeesi ilmaiseksi', href: ORDER_HREF }} secondary={{ label: 'Ala tienata Get to Workissa', to: WORKERS_PATH }}
+      note="Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa." />
+    <Why />
+    <WhatWeDo />
+    <HowItWorks />
     <Paths />
     <Closing />
   </>}</Shell>;
@@ -189,9 +183,7 @@ export function ForBusiness() {
       sub="Tekoäly tekee tarpeestasi suunnitelman ja hinnan, ja kokoaa siihen yhden tekijän tai kokonaisen Crew'n."
       primary={{ label: 'Kerro tarpeesi ilmaiseksi', href: ORDER_HREF }} secondary={{ label: 'Kysy PRO:sta', href: '#pro' }}
       note="Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa." />
-    <Why />
-    <WhatWeDo />
-    <HowItWorks />
+    <Ways />
     <Quality />
     <Pro />
     <Closing />
@@ -256,189 +248,28 @@ function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, second
   </section>;
 }
 
-// --- Yleinen etusivu: Airtaskerin etusivun rakenne ---------------------------------------
+// --- Kaksi polkua -------------------------------------------------------------------------
 
-/** PRO-banneri (Airtaskerin Membership-nauhan paikalla). */
-function ProBanner() {
-  return <section className="at-c at-banner-wrap" aria-labelledby="at-banner-title">
-    <div className="at-banner" data-reveal>
-      <div>
-        <p className="at-banner__k"><span lang="en">Get to Work PRO</span> · kehitteillä</p>
-        <h2 id="at-banner-title" className="at-banner__t">Kumppani, ei vain tekijöitä.</h2>
-        <p className="at-banner__d">Oma vastuuhenkilö, useampi Crew ja kuukausiraportti yhdellä sopimuksella.</p>
-        <div className="at-banner__btns">
-          <Go to={BUSINESS_PATH} className="at-btn at-btn--ink">Yrityksille <span aria-hidden="true">→</span></Go>
-        </div>
-      </div>
-      <div className="at-banner__cards" aria-hidden="true">
-        <div className="at-mcard at-mcard--back"><span lang="en">Get to Work</span><b>PRO</b></div>
-        <div className="at-mcard"><span lang="en">Get to Work</span><b>PRO</b><i>Crew Manager · Asiakas Oy</i></div>
-      </div>
-    </div>
-  </section>;
-}
-
-/** Kerro tarve sekunneissa: vasemmalla askeleet, oikealla osaajat liukuvat kahdessa sarakkeessa. */
-function PostNeed() {
-  return <section id="tarve" className="at-c at-post" aria-labelledby="at-post-title">
-    <div className="at-post__text">
-      <h2 id="at-post-title" className="at-h2 at-ink" data-reveal>Kerro tarpeesi sekunneissa</h2>
-      <p className="at-lead" data-reveal>Puhu tai kirjoita omin sanoin. Tekoäly tekee siitä suunnitelman ja kokoaa siihen oikeat ihmiset.</p>
-      <ol className="at-steps at-steps--small" data-reveal>
-        {['Kerro, mitä pitää saada tehtyä', 'Saat suunnitelman ja hinnan', 'Yksi tekijä tai Crew hoitaa homman'].map((t, i) =>
-          <li key={t}><span className="at-steps__n">{i + 1}</span><span><b>{t}</b></span></li>)}
-      </ol>
-      <a className="at-btn at-btn--pri" href={ORDER_HREF} data-reveal>Kerro tarpeesi</a>
-    </div>
-    <div className="at-post__box" data-reveal>
-      <div className="at-marq at-marq--grid">
-        <div className="at-marq__track" style={v('--n', PROS.length / 2)}>
-          <ul className="at-marq__list">{PROS.map(p => <li key={p.role}><ProCard p={p} /></li>)}</ul>
-          <ul className="at-marq__list" aria-hidden="true">{PROS.map(p => <li key={p.role}><ProCard p={p} hidden /></li>)}</ul>
-        </div>
-      </div>
-      <Go to={BUSINESS_PATH} className="at-post__more">Katso, miten Get to Work toimii <span aria-hidden="true">→</span></Go>
-    </div>
-  </section>;
-}
-
-const JOB_TABS = [
-  { k: 'Siivous', i: 'drop', jobs: [['Toimiston loppusiivous', 'Crew'], ['Rakennussiivous remontin jälkeen', 'Crew'], ['Ikkunanpesu kahvilaan', '1 tekijä'], ['Viikkosiivous studiolle', '1 tekijä'], ['Muuttosiivous toimistolle', 'Crew'], ['Tapahtumapaikan siivous', 'Crew']] },
-  { k: 'Logistiikka', i: 'box', jobs: [['30 000 ruuvin lajittelu', 'Crew'], ['Varaston inventointi', 'Crew'], ['Palautusten käsittely', '1 tekijä'], ['Kampanjan hyllytys', '1 tekijä'], ['Lähetysten pakkaus', '1 tekijä'], ['Toimistomuutto', 'Crew']] },
-  { k: 'Tapahtumat', i: 'calendar', jobs: [['Messuosaston pystytys', 'Crew'], ['Avajaisten avustajat', 'Crew'], ['Opastus seminaarissa', '1 tekijä'], ['Purku samana iltana', 'Crew'], ['Kahvitarjoilu', '1 tekijä'], ['Pop-up-myymälän avaus', 'Crew']] },
-  { k: 'Web', i: 'monitor', jobs: [['Uudet kotisivut', 'Crew'], ['Verkkokaupan kassan selkeytys', '1 tekijä'], ['Laskeutumissivu kampanjalle', '1 tekijä'], ['Tuotekuvien vaihto verkkokauppaan', '1 tekijä'], ['Ajanvaraus sivuille', '1 tekijä'], ['Sivuston uudistus', 'Crew']] },
-  { k: 'Some ja markkinointi', i: 'trend', jobs: [['Kuukauden somesisällöt', '1 tekijä'], ['Somemainoskampanja', '1 tekijä'], ['Lyhytvideot avajaisista', 'Crew'], ['Uutiskirje asiakkaille', '1 tekijä'], ['Markkinoinnin ulkoistus', 'Crew'], ['Myyjä soittamaan liidit', '1 tekijä']] },
-  { k: 'Video ja kuva', i: 'camera', jobs: [['Yritysvideo', 'Crew'], ['Tuotekuvaus', '1 tekijä'], ['Henkilökuvat sivuille', '1 tekijä'], ['Tapahtuman kuvaus', '1 tekijä'], ['Rekryvideo', 'Crew'], ['Somevideot kuukaudeksi', 'Crew']] },
-] as const;
-
-/** Katso, mitä muut saavat tehtyä: välilehdet ja reunasta reunaan vierivät esimerkkityöt. */
-function JobsRail() {
-  const [t, setT] = useState(0);
-  const tab = JOB_TABS[t];
-  return <section id="tehdyt" className="at-jobsec" aria-labelledby="at-jobs-title">
-    <div className="at-c">
-      <h2 id="at-jobs-title" className="at-h2 at-ink" data-reveal>Katso, mitä Get to Workissa saadaan tehtyä</h2>
-      <div className="at-tabs" role="tablist" aria-label="Työtyypit" data-reveal>
-        {JOB_TABS.map((x, n) => <button key={x.k} type="button" role="tab" aria-selected={t === n}
-          className={`at-tab${t === n ? ' is-on' : ''}`} onClick={() => setT(n)}><Icon n={x.i} />{x.k}</button>)}
-      </div>
-    </div>
-    <div key={t} className="at-rail" role="tabpanel">
-      {tab.jobs.map(([title, mode], n) => <div key={title} className="at-rcard" style={v('--i', n)}>
-        <span className="at-rcard__k">{tab.k}</span>
-        <b>{title}</b>
-        <span className="at-rcard__f"><span className="at-rcard__tag">{mode}</span><span className="at-rcard__ex">Esimerkki</span></span>
-      </div>)}
-    </div>
-    <div className="at-c"><a className="at-btn at-btn--pri" href={ORDER_HREF} data-reveal>Kerro tarpeesi ilmaiseksi</a></div>
-  </section>;
-}
-
-/** Turva ja reiluus: kuva vasemmalla, kolme lupausta oikealla. */
-function TrustOverview() {
-  const items = [
-    { i: 'euro', t: 'Maksu turvassa', d: 'Maksu vapautuu vasta, kun työ on kuitattu valmiiksi.' },
-    { i: 'star', t: 'Varmennetut tekijät ja arviot', d: 'Valitse tekijä profiilin, aiempien töiden ja arvioiden perusteella.' },
-    { i: 'shield', t: 'Reilu hinta ja vakuutus', d: 'Ei kilpailua halvimmasta, ja vastuuvakuutus kulkee mukana.' },
-  ];
-  return <section id="turva" className="at-c at-split at-trustov" aria-labelledby="at-trustov-title">
-    <div className="at-media at-media--tall" data-reveal>
-      <img className="at-media__img" src={`${IMG}/cover-writer.webp`} alt="Tekijä kirjaa työn tietoja muistiin." loading="lazy" />
-      <Pill className="at-pill--soft at-pill--b1" icon="thumb" t="Työ kuitattu" s="2 min sitten" />
-      <Pill className="at-pill--soft at-pill--b2" icon="euro" t="Maksu vapautettu" />
-    </div>
-    <div>
-      <h2 id="at-trustov-title" className="at-h2 at-ink" data-reveal>Turvaa ja reiluutta molemmille</h2>
-      <ul className="at-trust">
-        {items.map((t, i) => <li key={t.t} data-reveal style={d(i)}>
-          <span className="at-trust__i"><Icon n={t.i} /></span>
-          <span><b>{t.t}</b><small>{t.d}</small></span>
-        </li>)}
-      </ul>
-      <Go to={BUSINESS_PATH} className="at-btn at-btn--pri at-btn--mt">Lue lisää yrityksille</Go>
-    </div>
-  </section>;
-}
-
-const CREW_CARDS = [
-  { k: 'Strawberry Crew', spec: 'Siivous', img: 'workspace', pos: '50% 40%', faces: ['c04-vaalea', 'c06-luumu', 'c05-punakihara'], skills: ['Toimitilasiivous', 'Rakennussiivous', 'Ikkunat'] },
-  { k: 'Boxer Crew', spec: 'Logistiikka', img: 'moment-doorway', pos: '50% 30%', faces: ['c07-pipo', 'c05-punakihara', 'c04-vaalea'], skills: ['Inventointi', 'Keräily', 'Muutot'] },
-  { k: 'Shutter Crew', spec: 'Video ja kuva', img: 'cover-table', pos: '50% 35%', faces: ['c06-luumu', 'c02-lasit', 'c08-pinkki'], skills: ['Yritysvideot', 'Tuotekuvaus', 'Some'] },
-  { k: 'Pixel Crew', spec: 'Web', img: 'moment-sketch', pos: '60% 30%', faces: ['c02-lasit', 'c08-pinkki', 'c04-vaalea'], skills: ['Kotisivut', 'Verkkokaupat', 'Myynti'] },
-  { k: 'Confetti Crew', spec: 'Tapahtumat', img: 'scene-camera', pos: '60% 30%', faces: ['c08-pinkki', 'c07-pipo', 'c06-luumu'], skills: ['Messut', 'Opastus', 'Tarjoilu'] },
+const PATHS = [
+  { to: BUSINESS_PATH, img: 'workspace', k: 'Yrityksille', t: 'Kerro ongelma. Me ratkaisemme sen.', items: ['Tehtävä, Crew tai PRO', 'Kiinteä hinta ja eteneminen livenä', 'Reilut säännöt ja maksusuoja'], cta: 'Yrityksille' },
+  { to: WORKERS_PATH, img: 'street', k: 'Tekijöille', t: 'Ala tienata Get to Workissa.', items: ['Aloita yksittäisistä tehtävistä', 'Me hoidetaan paperit', 'Kasva Crew\'n jäseneksi'], cta: 'Tekijöille' },
 ];
 
-/** Sininen tekijäosio ja Crew-kortit vierivänä rivinä (Airtaskerin "Be your own boss" -osion paikalla). */
-function EarnBand() {
-  return <section id="tienaa" className="at-earn" aria-labelledby="at-earn-title">
-    <div className="at-c at-split">
-      <div>
-        <h2 id="at-earn-title" className="at-h2" data-reveal>Ala tienata Get to Workissa</h2>
-        <p className="at-lead at-lead--on-blue" data-reveal>Osaatko kuvata, siivota, myydä tai tehdä verkkosivuja? Aloita yksittäisistä tehtävistä ja kasva Crew'n jäseneksi.</p>
-        <ul className="at-ticks" data-reveal>
-          {['Ala tienata heti, ilman omaa yritystä', 'Me hoidetaan paperit', 'Reilun hinnan pohja', 'Tutut tiimit, jotka tuntuvat työpaikalta'].map(p => <li key={p}><Check />{p}</li>)}
-        </ul>
-        <Go to={WORKERS_PATH} className="at-btn at-btn--white">Tekijöille <span aria-hidden="true">→</span></Go>
-      </div>
-      <div className="at-media" data-reveal>
-        <img className="at-media__img" src={`${IMG}/scene-camera.webp`} alt="Get to Workin tekijä valmistelee työtä." loading="lazy" />
-        <Float className="at-float--tr" k="Maksu vastaanotettu" v="Tuotekuvaus" big="420 €" />
-        <Pill className="at-pill--lime at-pill--ml" icon="bell" t="Uusi Crew-keikka!" />
-      </div>
-    </div>
-    <div className="at-c">
-      <h3 className="at-h3" data-reveal>Hyvät tiimit syntyvät tehdystä työstä</h3>
-      <p className="at-lead at-lead--on-blue" data-reveal>Kun ihmiset onnistuvat yhdessä, heistä tulee Crew, jonka asiakas voi tilata uudelleen. Kortit ovat esimerkkejä.</p>
-    </div>
-    <div className="at-crail">
-      {CREW_CARDS.map(c => <div key={c.k} className="at-ccard">
-        <span className="at-ccard__img"><img src={`${IMG}/${c.img}.webp`} alt="" loading="lazy" style={{ objectPosition: c.pos }} /></span>
-        <div className="at-ccard__body">
-          <p className="at-ccard__name" lang="en">{c.k}</p>
-          <p className="at-ccard__spec">{c.spec} · esimerkki</p>
-          <div className="at-ccard__faces" aria-hidden="true">{c.faces.map(f => <Face key={f} c={f} />)}</div>
-          <p className="at-ccard__k">Osaaminen</p>
-          <div className="at-ccard__skills">{c.skills.map(s => <span key={s}>{s}</span>)}</div>
-        </div>
-      </div>)}
-    </div>
-  </section>;
-}
-
-/** Visio kolmena tarinakorttina (Airtaskerin artikkelirivin paikalla). */
-function Stories() {
-  const items = [
-    { img: 'storefront', t: 'Kerro ongelma. Saat ratkaisun.', d: 'Et tilaa ihmisiä, tilaat ratkaisun. Tekoäly tekee suunnitelman, me kokoamme tekijät.', to: BUSINESS_PATH, l: 'Yrityksille' },
-    { img: 'workspace', t: 'Ei tehdä mitään yksin', d: 'Hyvä työ on ryhmätyötä. Jokainen projekti jättää jälkeensä porukan.', to: WORKERS_PATH, l: 'Crewit' },
-    { img: 'street', t: 'Enemmän kuin keikkojen välitys', d: 'Väliporras omaan palveluun: me varmistamme laadun ja tuomme näkyvyyden.', to: WORKERS_PATH, l: 'Tekijöille' },
-  ];
-  return <section id="visio" className="at-c at-stories" aria-labelledby="at-stories-title">
-    <h2 id="at-stories-title" className="at-h2 at-ink" data-reveal>Get to Workin visio</h2>
-    <div className="at-stories__grid">
-      {items.map((s, n) => <Go key={s.t} to={s.to} className="at-story">
-        <span className="at-story__img" style={d(n)}><img src={`${IMG}/${s.img}.webp`} alt="" loading="lazy" /></span>
-        <b>{s.t}</b><small>{s.d}</small><span className="at-story__l">{s.l} <span aria-hidden="true">→</span></span>
-      </Go>)}
-    </div>
-  </section>;
-}
-
-/** Kaksi polkua (Airtaskerin kategorialaatikon paikalla). */
 function Paths() {
-  return <section className="at-c at-paths-wrap" aria-labelledby="at-paths-title">
-    <div className="at-paths" data-reveal>
-      <div className="at-paths__intro">
-        <img src={`${IMG}/c07-pipo.webp`} alt="" loading="lazy" />
-        <h2 id="at-paths-title" className="at-paths__t">Valitse polkusi</h2>
-        <p>Get to Work palvelee yhtä hyvin töiden teettäjiä kuin tekijöitä.</p>
-      </div>
-      <div className="at-paths__col">
-        <Go to={BUSINESS_PATH} className="at-paths__h">Yrityksille <span aria-hidden="true">→</span></Go>
-        <ul><li>Kerro ongelma, saat ratkaisun</li><li>Tehtävä, Crew tai PRO</li><li>Eteneminen livenä</li><li>Reilut säännöt ja maksusuoja</li></ul>
-      </div>
-      <div className="at-paths__col">
-        <Go to={WORKERS_PATH} className="at-paths__h">Tekijöille <span aria-hidden="true">→</span></Go>
-        <ul><li>Ala tienata heti</li><li>Me hoidetaan paperit</li><li>Crewit ja yhteisö</li><li>Polku Crew Leaderiksi</li></ul>
+  return <section id="polut" className="at-band" aria-labelledby="at-paths-title">
+    <div className="at-wrap">
+      <p className="at-kicker at-kicker--blue" data-reveal>Valitse polkusi</p>
+      <h2 id="at-paths-title" className="at-h2 at-ink" data-reveal>Yhtä hyvä teettäjille ja tekijöille.</h2>
+      <div className="at-pathcards">
+        {PATHS.map((p, n) => <Go key={p.to} to={p.to} className="at-pathcard">
+          <span className="at-pathcard__img" style={d(n)}><img src={`${IMG}/${p.img}.webp`} alt="" loading="lazy" /></span>
+          <span className="at-pathcard__body">
+            <span className="at-pathcard__k">{p.k}</span>
+            <b>{p.t}</b>
+            <ul>{p.items.map(i => <li key={i}><Check />{i}</li>)}</ul>
+            <span className="at-btn at-btn--pri">{p.cta} <span aria-hidden="true">→</span></span>
+          </span>
+        </Go>)}
       </div>
     </div>
   </section>;
@@ -449,16 +280,10 @@ function Paths() {
 const FIXES = [
   ['Et tiedä, mitä tarvitset', 'Tekoäly selvittää tarpeen ja tekee suunnitelman: mitä tehdään ja missä järjestyksessä'],
   ['Tilaat tekijän, et lopputulosta', 'Tilaat ratkaisun, ja me vastaamme siitä, että se toteutuu'],
-  ['Epävarmuus tekijän ammattitaidosta', 'Varmennettu osaaminen ja tehtäväkohtaiset pätevyysvaatimukset'],
-  ['Vaihtuva henkilöstö', 'Pysyvät tiimit ja tutut tekijät'],
-  ['Epätasainen työn laatu', 'Yhteiset standardit, koulutus ja laadunvalvonta'],
-  ['Epäselvä hinnoittelu', 'Läpinäkyvä ehdotus ennen työn aloittamista'],
-  ['Hidas tilaaminen', 'Tekoälyavusteinen tilaus, joka etenee keskustelemalla'],
-  ['Asiakas joutuu johtamaan tekijöitä', 'Get to Work PRO vastaa työnjohdosta'],
+  ['Epävarmuus tekijän ammattitaidosta', 'Varmennettu osaaminen, profiilit ja arviot'],
+  ['Epäselvä hinnoittelu', 'Läpinäkyvä tarjous ennen työn aloittamista'],
   ['Tekijä ei saavu paikalle', 'Varahenkilöt ja keskitetty resurssienhallinta'],
-  ['Epäselvä vastuu ongelmatilanteissa', 'Yksi vastuullinen sopimuskumppani PRO-palvelussa'],
-  ['Heikko sitoutuminen', 'Oma työyhteisö, kulttuuri ja uramahdollisuudet'],
-  ['Kokemattoman vaikea päästä töihin', 'Aloitus kokeneiden ammattilaisten rinnalla'],
+  ['Heikko sitoutuminen', 'Crewit, joissa tutut tekijät pysyvät yhdessä'],
 ] as const;
 
 function Fixes() {
@@ -789,8 +614,17 @@ function HowItWorks() {
         <span className="at-trust__i"><Icon n="shield" /></span>
         <p><b>Sisäinen pro-tiimi valvoo jokaista työtä.</b> Se tarkistaa tarjoukset, hyväksyy kokoonpanot ja auttaa läpiviennissä. Sitova tarjous lähtee vasta, kun tekijät ja hinta on varmistettu. Tekoälyavustajaa kehitetään parhaillaan, ja siihen asti tarpeesi lukee ihminen.</p>
       </div>
+    </div>
+  </section>;
+}
 
-      <h3 className="at-h3 at-ink" data-reveal>Kolme tapaa saada työ tehtyä</h3>
+/** Yrityksille: kolme tapaa saada työ tehtyä. */
+function Ways() {
+  return <section id="tavat" className="at-band at-band--tint" aria-labelledby="at-ways-title">
+    <div className="at-wrap">
+      <p className="at-kicker at-kicker--blue" data-reveal>Tilaaminen</p>
+      <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Kolme tapaa saada työ tehtyä</h2>
+      <p className="at-lead" data-reveal>Pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Jatkuvaan yhteistyöhön on PRO.</p>
       <Levels />
       <p className="at-note" data-reveal><b>Tekoäly ehdottaa, ihminen päättää.</b> Pro-tiimi hyväksyy aina, ketkä työhön valitaan, eikä kokematonta tekijää lähetetä yksin vaativaan työhön.</p>
     </div>
@@ -872,9 +706,7 @@ function Crews() {
 const PERKS = [
   'Ala tienata heti, ilman omaa yritystä',
   'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde',
-  'Reilun hinnan pohja: ei kilpailua halvimmasta',
-  'Maksu turvassa ja vakuutus mukana',
-  'Profiili näyttää kaikki taitosi, ei vain yhtä titteliä',
+  'Reilun hinnan pohja, maksusuoja ja vakuutus',
   'Tutut tiimit, joiden kanssa olet onnistunut',
   'Polku vastuuseen: Crew Leaderiksi asti',
 ];
