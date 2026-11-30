@@ -502,7 +502,7 @@ function ChatDemo() {
 
 const LEVELS = [
   { k: 'Tehtävä', fill: 1, d: 'Yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.', ex: 'Tekijä kolmeksi tunniksi varastolle, kuvaaja tapahtumaan', who: [['c07-pipo', 'Tekijä']] },
-  { k: 'Crew', fill: 2, d: 'Kokonainen tiimi isompaan työhön. Me kokoamme sen puolestasi.', ex: 'Ruuvivaraston lajittelu, toimistomuutto, messut', who: [['c06-luumu', 'Crew Leader'], ['c04-vaalea', 'Tekijä'], ['c08-pinkki', 'Tekijä']] },
+  { k: 'Urakka', fill: 2, d: 'Isompi työ urakkana. Kokoamme siihen oman Crew’n puolestasi.', ex: 'Ruuvivaraston lajittelu, toimistomuutto, messut', who: [['c06-luumu', 'Crew Leader'], ['c04-vaalea', 'Tekijä'], ['c08-pinkki', 'Tekijä']] },
   { k: 'PRO', fill: 3, d: 'Jatkuva yhteistyö, jossa olemme mukana suunnittelusta laatuun.', ex: 'Useampi Crew, oma vastuuhenkilö ja kuukausiraportti', who: [['c02-lasit', 'Vastuuhenkilö'], ['c05-punakihara', 'Crew'], ['c07-pipo', 'Crew']] },
 ] as const;
 
@@ -565,7 +565,7 @@ function Ways() {
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Tilaaminen</p>
       <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Kolme tapaa saada työ tehtyä</h2>
-      <p className="at-lead" data-reveal>Pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Jatkuvaan yhteistyöhön on PRO.</p>
+      <p className="at-lead" data-reveal>Pieni tarve saa yhden tekijän, isompi työ tehdään urakkana omalla Crew'lla. Jatkuvaan yhteistyöhön on PRO.</p>
       <Levels />
       <p className="at-note" data-reveal><b>Tekoäly ehdottaa, ihminen päättää.</b> Pro-tiimi hyväksyy aina, ketkä työhön valitaan, eikä kokematonta tekijää lähetetä yksin vaativaan työhön.</p>
       <div id="pro" className="at-propill" data-reveal>

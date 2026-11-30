@@ -59,7 +59,7 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
 <p>Sisäinen pro-tiimi valvoo jokaista työtä. Tekoälyavustajaa kehitetään parhaillaan.</p>
 
 <h2>Kolme tapaa saada työ tehtyä</h2>
-${list(['Tehtävä: yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.', 'Crew: kokonainen tiimi isompaan työhön.', 'PRO: jatkuva yhteistyö suunnittelusta laatuun.'])}
+${list(['Tehtävä: yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.', 'Urakka: isompi työ urakkana, kokoamme siihen oman Crew’n.', 'PRO: jatkuva yhteistyö suunnittelusta laatuun.'])}
 
 <h2>Jokainen projekti jättää jälkeensä porukan.</h2>
 <p>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, jonka asiakas voi tilata uudelleen. Crewit ovat kehitteillä.</p>
