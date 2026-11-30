@@ -661,3 +661,9 @@
 .at-mv__card p + p, .at-levels__d, .at-fix__s { font-size: clamp(22px, 2.3vw, 30px); line-height: 1.15; }
 .at-crew__name { font-size: clamp(28px, 3.2vw, 42px); }
 .at-propill__badge { font-weight: 800; font-size: 18px; letter-spacing: 0; }
+
+/* Tilaustavat on valkoisella taustalla: kortit vaalean sinisiksi, jotta ne erottuvat */
+#tavat .at-levels__tab, #tavat .at-levels__panel { background: var(--tint); }
+#tavat .at-levels__tab.is-on { background: #fff; }
+#tavat .at-levels__meter i { background: rgb(11 20 80 / 0.1); }
+#tavat .at-levels__meter i.is-f { background: var(--blue); }
