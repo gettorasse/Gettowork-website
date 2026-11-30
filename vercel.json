@@ -35,22 +35,6 @@
     {
       "source": "/tietoa/",
       "destination": "/tietoa/index.html"
-    },
-    {
-      "source": "/yrityksille",
-      "destination": "/yrityksille/index.html"
-    },
-    {
-      "source": "/yrityksille/",
-      "destination": "/yrityksille/index.html"
-    },
-    {
-      "source": "/tekijoille",
-      "destination": "/tekijoille/index.html"
-    },
-    {
-      "source": "/tekijoille/",
-      "destination": "/tekijoille/index.html"
     }
   ]
 }

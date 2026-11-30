@@ -10,7 +10,7 @@ import { initLogoStackLoader } from './logoLoader.ts';
 import { HOME_PATH, isCompanyRoute, isLegacyPath, routeFromPath, type Route } from './router.ts';
 import { About } from './restart-score/About.tsx';
 import { Privacy } from './restart-score/Privacy.tsx';
-import { Company, ForBusiness, ForWorkers } from './company/CompanyAt.tsx';
+import { Company } from './company/CompanyAt.tsx';
 import { RestartScore } from './restart-score/RestartScore.tsx';
 import { useRestartScore } from './restart-score/useRestartScore.ts';
 
@@ -39,7 +39,7 @@ function App() {
 
   useEffect(() => {
     // Samat otsikot kuin scripts/static-pages.mjs:n tekstiversioissa.
-    document.title = route === 'about' ? 'Tietoa testistä · Get to Work' : route === 'privacy' ? 'Tietosuojaseloste · Get to Work' : route === 'company' ? 'Tietoa yrityksestä · Get to Work' : route === 'business' ? 'Yrityksille · Get to Work' : route === 'workers' ? 'Tekijöille · Get to Work' : 'Yrittäjätesti: Pyöritätkö sinä yritystä vai pyörittääkö se sinua? · Get to Work';
+    document.title = route === 'about' ? 'Tietoa testistä · Get to Work' : route === 'privacy' ? 'Tietosuojaseloste · Get to Work' : route === 'company' ? 'Tietoa yrityksestä · Get to Work' : 'Yrittäjätesti: Pyöritätkö sinä yritystä vai pyörittääkö se sinua? · Get to Work';
     window.scrollTo(0, 0);
   }, [route]);
 
@@ -70,7 +70,7 @@ function App() {
       <VideoToggle paused={videoPaused} onToggle={toggleVideo} visible={videoMode === 'loop'} />
       <CharacterSwitch value={character} onChange={chooseCharacter} visible={route === 'home' && view === 'intro'} />
     </div>
-    {route === 'about' ? <About onStart={startFromAbout} /> : route === 'privacy' ? <Privacy /> : route === 'company' ? <Company /> : route === 'business' ? <ForBusiness /> : route === 'workers' ? <ForWorkers /> : <RestartScore rs={rs} />}
+    {route === 'about' ? <About onStart={startFromAbout} /> : route === 'privacy' ? <Privacy /> : route === 'company' ? <Company /> : <RestartScore rs={rs} />}
     </div>
     <CookieBanner />
   </>;
