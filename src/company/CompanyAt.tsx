@@ -305,9 +305,9 @@ const PROS: Maker[] = [
 const orderHref = (item: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Työtilaus: ${item}`)}`;
 
 function ProCard({ p, hidden }: { p: Maker; hidden?: boolean }) {
-  return <a className="at-proc" href={orderHref(p.also ? `${p.role} / ${p.also}` : p.role)} tabIndex={hidden ? -1 : undefined}>
+  return <a className="at-proc" href={orderHref(p.role)} tabIndex={hidden ? -1 : undefined}>
     <span className="at-proc__img"><img src={`${IMG}/${p.img}.webp`} alt="" loading="lazy" style={p.pos ? { objectPosition: p.pos, height: '100%' } : undefined} /></span>
-    <span className="at-proc__t"><b>{p.role}{p.also && <span className="at-proc__also"> · {p.also}</span>}</b><small>{p.d}</small></span>
+    <span className="at-proc__t"><b>{p.role}</b><small>{p.d}</small></span>
   </a>;
 }
 
