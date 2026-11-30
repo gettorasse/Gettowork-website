@@ -41,10 +41,10 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
   {
     path: '/tietoa',
     title: 'Tietoa yrityksestä · Get to Work',
-    description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarve: tekoäly pilkkoo työn ja kokoaa siihen yhden tekijän tai kokonaisen Crew\'n.',
+    description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarve: me pilkomme työn ja kokoamme siihen yhden tekijän tai kokonaisen Crew\'n.',
     body: `<p>Get to Work</p>
 <h1>Mitä pitäisi saada tehtyä?</h1>
-<p>Kerro tarpeesi tekoälylle. Se pilkkoo työn osiin ja kokoaa siihen oikeat ihmiset: yhden tekijän tai kokonaisen Crew'n.</p>
+<p>Kerro tarpeesi. Me pilkomme työn osiin, kokoamme siihen oikeat ihmiset ja hoidamme sen maaliin.</p>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ala tienata Get to Workissa</a></p>
 <p>Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa.</p>
 
@@ -55,7 +55,7 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
 <p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong> Ei tehdä mitään yksin: pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Meillä ihmiset ovat lahjakkaita, ja moni osaa enemmän kuin yhden asian.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
-<ol><li>Kerro tarve omin sanoin.</li><li>Tekoäly analysoi ja pilkkoo työn tehtäviksi.</li><li>Yksi tekijä tai Crew.</li><li>Toteutus livenä.</li></ol>
+<ol><li>Kerro tarve omin sanoin.</li><li>Me suunnittelemme ja pilkomme työn tehtäviksi.</li><li>Yksi tekijä tai Crew.</li><li>Toteutus livenä.</li></ol>
 <p>Sisäinen pro-tiimi valvoo jokaista työtä. Tekoälyavustajaa kehitetään parhaillaan.</p>
 
 <h2>Kolme tapaa saada työ tehtyä</h2>
@@ -169,7 +169,7 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><last
 
 writeFileSync(new URL('llms.txt', dist), `# Get to Work
 
-> Get to Work (Gettowork Oy, Espoo) yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Asiakas kertoo tarpeen tekoälylle, joka pilkkoo työn ja kokoaa siihen yhden tekijän tai Crew'n; sisäinen pro-tiimi valvoo. Palvelua kehitetään parhaillaan. Better ways to get work done. Better ways to get to work. Prompt to done.
+> Get to Work (Gettowork Oy, Espoo) yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Asiakas kertoo tarpeen, ja Get to Work pilkkoo työn ja kokoaa siihen yhden tekijän tai Crew'n; sisäinen pro-tiimi valvoo. Palvelua kehitetään parhaillaan. Better ways to get work done. Better ways to get to work. Prompt to done.
 
 Get to Work PRO on laajempaa, jatkuvaa yhteistyötä jäsenyyden tapaan: oma vastuuhenkilö, työnjohto, useampi Crew ja raportointi. Get to Work ei ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta. Crewit ja urapolku ovat rakenteilla.
 

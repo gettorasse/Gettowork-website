@@ -159,7 +159,7 @@ function Shell({ dock, children }: { dock: DockItem[]; children: (ref: React.Ref
 export function Company() {
   return <Shell dock={DOCK}>{ref => <>
     <Hero headingRef={ref} t1="Mitä pitäisi" t2="saada tehtyä?"
-      sub="Kerro tarpeesi tekoälylle. Se pilkkoo työn osiin ja kokoaa siihen oikeat ihmiset: yhden tekijän tai kokonaisen Crew'n."
+      sub="Kerro tarpeesi. Me pilkomme työn osiin, kokoamme siihen oikeat ihmiset ja hoidamme sen maaliin."
       primary={{ label: 'Kerro tarpeesi ilmaiseksi', href: ORDER_HREF }} secondary={{ label: 'Ala tienata Get to Workissa', href: '#tyontekijoille' }}
       note="Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa." />
     <Why />
@@ -191,7 +191,7 @@ const BtnLink = ({ b, cls }: { b: Btn; cls: string }) => b.to
   ? <Go to={b.to} className={cls}>{b.label} <span aria-hidden="true">→</span></Go>
   : <a className={cls} href={b.href}>{b.label}</a>;
 
-function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, secondary, note, chips, figs = ['c07-pipo', 'c02-lasit'] }: {
+function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, secondary, note, chips, figs = ['up-pipo', 'up-lasit'] }: {
   headingRef: React.RefObject<HTMLHeadingElement | null>; kicker?: string; t1: string; t2: string; sub: string;
   primary: Btn; secondary: Btn; note?: string; chips?: string[]; figs?: string[];
 }) {
@@ -220,7 +220,7 @@ function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, second
 // --- Miksi (sininen osio): ongelma kääntyy ratkaisuksi ------------------------------------
 
 const FIXES = [
-  ['Et tiedä, mitä tarvitset', 'Tekoäly selvittää tarpeen ja tekee suunnitelman: mitä tehdään ja missä järjestyksessä'],
+  ['Et tiedä, mitä tarvitset', 'Selvitämme tarpeen ja teemme suunnitelman: mitä tehdään ja missä järjestyksessä'],
   ['Tilaat tekijän, et lopputulosta', 'Tilaat ratkaisun, ja me vastaamme siitä, että se toteutuu'],
   ['Epävarmuus tekijän ammattitaidosta', 'Varmennettu osaaminen, profiilit ja arviot'],
   ['Epäselvä hinnoittelu', 'Läpinäkyvä tarjous ennen työn aloittamista'],
@@ -275,7 +275,7 @@ function Why() {
 // --- Mitä teemme: mikä Get to Work on ja kaksi palvelumallia --------------------------------
 
 const PILLARS = [
-  { i: 'send', t: 'Helppo kuin keikka-alusta', d: 'Kerro tarve, tekoäly hoitaa loput. Tekijälle yhtä helppo tapa alkaa tienata.' },
+  { i: 'send', t: 'Helppo kuin keikka-alusta', d: 'Kerro tarve, me hoidamme loput. Tekijälle yhtä helppo tapa alkaa tienata.' },
   { i: 'users', t: 'Pooli kuin henkilöstöpalvelu', d: 'Osaajat yrityksistä, henkilöstöpalveluista ja freelancereista samassa joukossa.' },
   { i: 'ok', t: 'Vastuu kuin urakoitsijalla', d: 'Kiinteä hinta, eteneminen livenä ja homma hoidetaan loppuun.' },
 ];
@@ -326,7 +326,7 @@ function WhatWeDo() {
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Mikä Get to Work on</p>
       <h2 id="at-what-title" className="at-h2 at-ink" data-reveal>Kerro ongelma. Saat ratkaisun.</h2>
-      <p className="at-lead" data-reveal>Get to Work on tekoälyavusteinen palveluyritys. Sinun ei tarvitse tietää, mitä tarvitset. Kerro, mitä haluat saada ratkaistuksi, niin tekoäly laatii sinulle suunnitelman: mitä kannattaa tehdä ja missä järjestyksessä. Me tuomme siihen ammattilaiset, työkalut ja tekijät ja pidämme huolen, että asiat toteutuvat sovitusti.</p>
+      <p className="at-lead" data-reveal>Get to Work on palveluyritys, joka vie asiat maaliin. Sinun ei tarvitse tietää, mitä tarvitset. Kerro, mitä haluat saada ratkaistuksi, niin laadimme sinulle suunnitelman: mitä kannattaa tehdä ja missä järjestyksessä. Me tuomme siihen ammattilaiset, työkalut ja tekijät ja pidämme huolen, että asiat toteutuvat sovitusti.</p>
       <p className="at-big" data-reveal>Et tilaa ihmisiä. <span>Tilaat ratkaisun.</span></p>
 
       <div className="at-sol">
@@ -354,7 +354,7 @@ function WhatWeDo() {
 
 const STEPS = [
   { t: 'Kerro tarve', d: 'Puhu tai kirjoita omin sanoin. Sinun ei tarvitse tietää, mitä tarvitset. Kertominen on maksutonta.' },
-  { t: 'Tekoäly analysoi ja pilkkoo', d: 'Se kysyy tarkennukset, katsoo kuvat ja pilkkoo työn tehtäviksi ja vuoroiksi.' },
+  { t: 'Me suunnittelemme', d: 'Kysymme tarkennukset, katsomme kuvat ja pilkomme työn tehtäviksi ja vuoroiksi.' },
   { t: 'Yksi tekijä tai Crew', d: 'Pieni tarve menee tehtävälistalle, josta tekijät tarjoavat. Isompi kokonaisuus saa oman Crew\'n.' },
   { t: 'Toteutus livenä', d: 'Näet, kuka on paikalla ja mitä on tehty.' },
 ];
@@ -540,7 +540,7 @@ function HowItWorks() {
       <h2 id="at-how-title" className="at-h2 at-ink" lang="en" data-reveal>Prompt. Plan. Done.</h2>
       <div className="at-how">
         <div>
-          <p className="at-lead" data-reveal>Get to Workin etuovi on tekoäly, jolle voit puhua. Se tekee tarpeestasi suunnitelman ja kokoaa siihen oikeat ihmiset.</p>
+          <p className="at-lead" data-reveal>Kerro meille omin sanoin, mitä pitäisi saada tehtyä. Teemme siitä suunnitelman ja kokoamme siihen oikeat ihmiset.</p>
           <ol className="at-steps">
             {STEPS.map((s, i) => <li key={s.t} data-reveal style={d(i)}>
               <span className="at-steps__n">{i + 1}</span>
@@ -553,7 +553,7 @@ function HowItWorks() {
       </div>
       <div className="at-guard" data-reveal>
         <span className="at-trust__i"><Icon n="shield" /></span>
-        <p><b>Sisäinen pro-tiimi valvoo jokaista työtä.</b> Se tarkistaa tarjoukset, hyväksyy kokoonpanot ja auttaa läpiviennissä. Sitova tarjous lähtee vasta, kun tekijät ja hinta on varmistettu. Tekoälyavustajaa kehitetään parhaillaan, ja siihen asti tarpeesi lukee ihminen.</p>
+        <p><b>Sisäinen pro-tiimi valvoo jokaista työtä.</b> Se tarkistaa tarjoukset, hyväksyy kokoonpanot ja auttaa läpiviennissä. Sitova tarjous lähtee vasta, kun tekijät ja hinta on varmistettu. Taustalla toimivaa tekoälyavustajaa kehitetään parhaillaan, ja siihen asti tarpeesi lukee ihminen.</p>
       </div>
     </div>
   </section>;
@@ -567,7 +567,7 @@ function Ways() {
       <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Kolme tapaa saada työ tehtyä</h2>
       <p className="at-lead" data-reveal>Pieni tarve saa yhden tekijän, isompi työ tehdään urakkana omalla Crew'lla. Jatkuvaan yhteistyöhön on PRO.</p>
       <Levels />
-      <p className="at-note" data-reveal><b>Tekoäly ehdottaa, ihminen päättää.</b> Pro-tiimi hyväksyy aina, ketkä työhön valitaan, eikä kokematonta tekijää lähetetä yksin vaativaan työhön.</p>
+      <p className="at-note" data-reveal><b>Ihminen päättää aina.</b> Pro-tiimi hyväksyy, ketkä työhön valitaan, eikä kokematonta tekijää lähetetä yksin vaativaan työhön.</p>
       <div id="pro" className="at-propill" data-reveal>
         <span className="at-propill__badge" lang="en">PRO</span>
         <div className="at-propill__text">
@@ -603,7 +603,7 @@ function Crews() {
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal><span lang="en">Our Crews</span> · Kehitteillä</p>
       <h2 id="at-crews-title" className="at-h2 at-ink" data-reveal>Jokainen projekti jättää jälkeensä porukan.</h2>
-      <p className="at-lead" data-reveal>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, ja tekoäly antaa sille nimen. Jos yhteistyö toimii, asiakas voi tilata saman porukan uudelleen. Usein tilattu Crew vakiintuu, ja sen vetäjäksi nousee se, joka saa parhaat arviot. Kenenkään ei tarvitse perustaa Crewiä etukäteen.</p>
+      <p className="at-lead" data-reveal>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, ja se saa oman nimen. Jos yhteistyö toimii, asiakas voi tilata saman porukan uudelleen. Usein tilattu Crew vakiintuu, ja sen vetäjäksi nousee se, joka saa parhaat arviot. Kenenkään ei tarvitse perustaa Crewiä etukäteen.</p>
 
       <div ref={ref} data-reveal>
         <div className="at-tabs" role="tablist" aria-label="Crewit">
@@ -704,7 +704,7 @@ function Workers() {
 
 const TRUST = [
   { i: 'star', t: 'Varmennettu profiili', d: 'Henkilöllisyys, kortit ja pätevyydet tarkistetaan, ja arviot näkyvät.' },
-  { i: 'users', t: 'Ihminen päättää', d: 'Tekoäly ehdottaa, mutta pro-tiimi hyväksyy, ketkä työhön valitaan.' },
+  { i: 'users', t: 'Ihminen päättää', d: 'Pro-tiimi hyväksyy aina, ketkä työhön valitaan.' },
 ];
 
 const SKILLS = [['Rakennussiivous', 92], ['Ylläpitosiivous', 80], ['Perehdyttäminen', 64]] as const;
@@ -729,7 +729,7 @@ function Profile() {
 }
 
 const EDGE = [
-  { i: 'zap', t: 'Tekoäly etuovena', d: 'Tarpeesta suunnitelma ja hinta heti.' },
+  { i: 'zap', t: 'Kerro, me hoidamme', d: 'Tarpeesta suunnitelma ja hinta nopeasti.' },
   { i: 'users', t: 'Yhteinen pooli', d: 'Osaajat yli yritysrajojen samassa joukossa.' },
   { i: 'heart', t: 'Automaattiset Crewit', d: 'Hyvät tiimit syntyvät työstä ja jäävät elämään.' },
   { i: 'shield', t: 'Urakoitsijan vastuu', d: 'Kiinteä hinta ja eteneminen livenä.' },
@@ -776,7 +776,7 @@ function Dual() {
 const MEANING = [
   { i: 'star', t: 'Sinä tuot osaamisen', d: 'Teet sitä, missä olet hyvä, omassa Crewissäsi ja ilman omaa yritystä.' },
   { i: 'shield', t: 'Me varmistamme laadun', d: 'Get to Work huolehtii, että palvelu vastaa sitä, mitä luvattiin.' },
-  { i: 'trend', t: 'Me tuomme näkyvyyden', d: 'Markkinointi, asiakkaat ja tekoäly toimivat taustalla puolestasi.' },
+  { i: 'trend', t: 'Me tuomme näkyvyyden', d: 'Markkinointi, asiakkaat ja työkalut hoituvat taustalla puolestasi.' },
 ];
 
 function About() {

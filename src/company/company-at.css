@@ -691,3 +691,9 @@
   .at-end__crowd li { margin: 0 -14px; }
 }
 @media (prefers-reduced-motion: reduce) { .at-end__crowd img { transform: none; transition: none; } }
+
+/* Heron hahmot isompina vyötäröstä ylös, leikkautuvat kortin reunoista */
+.at-hero__fig { bottom: 0; height: 78%; filter: drop-shadow(0 20px 40px rgb(0 0 0 / 0.4)); }
+.at-hero__fig--l { left: -9%; }
+.at-hero__fig--r { right: -8%; }
+@media (max-width: 1080px) { .at-hero__fig { height: 50%; } .at-hero__fig--l { left: -16%; } .at-hero__fig--r { right: -16%; } }
