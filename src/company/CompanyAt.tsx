@@ -137,7 +137,6 @@ const DOCK: DockItem[] = [
   { id: 'tyontekijoille', label: 'Tekijöille' },
   { id: 'laatu', label: 'Laatu' },
   { id: 'meista', label: 'Meistä' },
-  { id: 'pro', label: 'PRO' },
 ];
 
 /** Sisäinen linkki toiselle sivulle (sovelluksen sisällä, uusi välilehti toimii normaalisti). */
@@ -171,7 +170,6 @@ export function Company() {
     <Workers />
     <Quality />
     <About />
-    <Pro />
     <Closing />
   </>}</Shell>;
 }
@@ -341,7 +339,7 @@ function WhatWeDo() {
 
       <div className="at-people">
         <div>
-          <h3 className="at-h3 at-ink" data-reveal>Nämä ihmiset saavat sen tehtyä</h3>
+          <h3 className="at-h3 at-ink" data-reveal>Hyvät tyypit saavat sen tehtyä</h3>
           <p className="at-lead" data-reveal>Meillä ihmiset ovat lahjakkaita, ja moni osaa enemmän kuin yhden asian: kuvaaja voi pestä ikkunat ja verkkosuunnittelija olla loistava myyjä. Valitse osaaja suoraan, tai kerro ongelmasi, niin kokoamme siihen oikeat ihmiset.</p>
           <a className="at-btn at-btn--pri at-people__btn" href={ORDER_HREF} data-reveal>Kerro ongelmasi</a>
           <p className="at-small" data-reveal>Kuvitetut esimerkkiprofiilit. Uusia osaajia tulee koko ajan.</p>
@@ -537,7 +535,7 @@ function Levels() {
 }
 
 function HowItWorks() {
-  return <section id="nain-se-toimii" className="at-band at-band--tint" aria-labelledby="at-how-title">
+  return <section id="nain-se-toimii" className="at-band at-band--navy" aria-labelledby="at-how-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" lang="en" data-reveal>Get work done</p>
       <h2 id="at-how-title" className="at-h2 at-ink" lang="en" data-reveal>Prompt. Plan. Done.</h2>
@@ -571,6 +569,14 @@ function Ways() {
       <p className="at-lead" data-reveal>Pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Jatkuvaan yhteistyöhön on PRO.</p>
       <Levels />
       <p className="at-note" data-reveal><b>Tekoäly ehdottaa, ihminen päättää.</b> Pro-tiimi hyväksyy aina, ketkä työhön valitaan, eikä kokematonta tekijää lähetetä yksin vaativaan työhön.</p>
+      <div id="pro" className="at-propill" data-reveal>
+        <span className="at-propill__badge" lang="en">PRO</span>
+        <div className="at-propill__text">
+          <p className="at-propill__t">Tarvitsetko enemmän? <span lang="en">Get to Work PRO</span></p>
+          <p className="at-propill__d">Jatkuva yhteistyö: oma vastuuhenkilö, useampi Crew ja yksi sopimus. Kehitteillä.</p>
+        </div>
+        <a className="at-btn at-btn--pri at-propill__btn" href={PRO_HREF}>Kysy PRO:sta</a>
+      </div>
     </div>
   </section>;
 }
@@ -805,63 +811,16 @@ function About() {
 
 const PRO_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Get to Work PRO')}`;
 
-const PRO_ITEMS = [
-  { i: 'users', t: 'Oma vastuuhenkilö', d: 'Yksi yhteyshenkilö koko kokonaisuudelle.' },
-  { i: 'layers', t: 'Useampi Crew', d: 'Esimerkiksi siivous, logistiikka ja markkinointi samassa kokonaisuudessa.' },
-  { i: 'star', t: 'Laatu ja raportointi', d: 'Säännöllinen raportti tehdystä ja seuraavista askelista.' },
-  { i: 'euro', t: 'Yksi sopimus, yksi lasku', d: 'Selkeä kokonaisuus ilman erillisiä tilauksia.' },
-];
-
-const PRO_CREWS = [
-  { k: 'Cleaning Crew', s: 'Käynnissä', w: 100 },
-  { k: 'Logistics Crew', s: 'Ensi viikolla', w: 55 },
-  { k: 'Marketing Crew', s: 'Kuukausisuunnitelma', w: 75 },
-];
-
-function Pro() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  return <section id="pro" className="at-band at-pro" aria-labelledby="at-pro-title">
-    <div className="at-wrap">
-      <p className="at-kicker" data-reveal><span lang="en">Get to Work PRO</span> · Kehitteillä</p>
-      <h2 id="at-pro-title" className="at-h2" data-reveal>Kun tarvitset kumppanin, et vain tekijöitä.</h2>
-      <p className="at-lead at-lead--on-blue" data-reveal>Crew kantaa jo ison vastuun yksittäisestä työstä. PRO on laajempaa ja jatkuvaa yhteistyötä: olemme mukana suunnittelussa, työnjohdossa ja laadussa, ja tekoäly pitää kokonaisuuden koossa. Vähän kuin jäsenyys, jolla Get to Work toimii tiiminne jatkeena.</p>
-      <div className="at-pro__grid">
-        <ul className="at-pro__list">
-          {PRO_ITEMS.map((x, n) => <li key={x.t} data-reveal style={d(n % 4)}>
-            <span className="at-pro__i"><Icon n={x.i} /></span>
-            <span><b>{x.t}</b><small>{x.d}</small></span>
-          </li>)}
-        </ul>
-        <div ref={ref} className={`at-pro__card${inView ? ' is-in' : ''}`} data-reveal aria-hidden="true">
-          <div className="at-pro__head"><b>Asiakas Oy</b><span lang="en">PRO</span></div>
-          <p className="at-pro__k">Vastuuhenkilö</p>
-          <div className="at-pro__lead"><Face c="c02-lasit" /><span><b lang="en">Crew Manager</b><small>Vastaa koko kokonaisuudesta</small></span></div>
-          <p className="at-pro__k">Crewit</p>
-          {PRO_CREWS.map((c, n) => <div key={c.k} className="at-pro__crew" style={v('--i', n)}>
-            <span><b lang="en">{c.k}</b><small>{c.s}</small></span>
-            <span className="at-pro__bar"><span style={v('--w', `${c.w}%`)} /></span>
-          </div>)}
-          <div className="at-pro__report"><Icon n="doc" />Kuukausiraportti valmis<span className="at-pro__ok"><Check /></span></div>
-          <p className="at-pro__src">Esimerkki</p>
-        </div>
-      </div>
-      <a className="at-btn at-btn--white" href={PRO_HREF} data-reveal>Kiinnostaako? Kerro meille <span aria-hidden="true">→</span></a>
-    </div>
-  </section>;
-}
-
 function Closing() {
-  return <section className="at-close" data-section-dock-hide aria-labelledby="at-close-title">
-    <div className="at-close__card">
-      <img className="at-close__img" src={`${IMG}/storefront.webp`} alt="" loading="lazy" />
-      <div className="at-close__inner">
-        <h2 id="at-close-title" className="at-close__title">Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
-        <div className="at-hero__btns">
-          <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
-          <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ala tienata Get to Workissa</a>
-        </div>
-        <p className="at-hero__foot"><span lang="en">Prompt to done.</span> Kehitämme Get to Workia parhaillaan.</p>
+  return <section className="at-end" data-section-dock-hide aria-labelledby="at-close-title">
+    <img className="at-end__img" src={`${IMG}/storefront.webp`} alt="Get to Workin liiketila kadun varrella." loading="lazy" />
+    <div className="at-end__panel">
+      <h2 id="at-close-title" className="at-end__title">Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
+      <div className="at-hero__btns">
+        <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
+        <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ala tienata Get to Workissa</a>
       </div>
+      <p className="at-end__foot"><span lang="en">Prompt to done.</span> Kehitämme Get to Workia parhaillaan.</p>
     </div>
   </section>;
 }
