@@ -42,7 +42,7 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
     path: '/tietoa',
     title: 'Tietoa yrityksestä · Get to Work',
     description: 'Get to Work on tekoälyavusteinen palveluyritys. Kerro ongelma, saat ratkaisun: tekoäly tekee suunnitelman, ja Crew-tiimimme ja kumppanimme toteuttavat sen. Better ways to get work done. Better ways to get to work.',
-    body: `<p>Get to Work · Beta</p>
+    body: `<p>Beta</p>
 <h1>Mitä pitäisi saada tehtyä?</h1>
 <p>Kerro, mitä haluat saada ratkaistuksi. Me laadimme suunnitelman, kokoamme tekijät ja huolehdimme toteutuksesta.</p>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin%20(beta)">Ansaitse Get to Workissa</a></p>

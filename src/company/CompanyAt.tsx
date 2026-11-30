@@ -178,7 +178,7 @@ function Hero({ headingRef }: { headingRef: React.RefObject<HTMLHeadingElement |
       <img className="at-hero__fig at-hero__fig--l" src={`${IMG}/c07-pipo.webp`} alt="" />
       <img className="at-hero__fig at-hero__fig--r" src={`${IMG}/c02-lasit.webp`} alt="" />
       <div className="at-hero__inner">
-        <p className="at-kicker">Get to Work <span className="at-beta">Beta</span></p>
+        <p className="at-kicker"><span className="at-beta">Beta</span></p>
         <h1 id="at-hero-title" ref={headingRef} tabIndex={-1} className="at-hero__title">
           <span>Mitä pitäisi</span> <span className="at-hero__accent">saada tehtyä?</span>
         </h1>
