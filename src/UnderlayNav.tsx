@@ -132,6 +132,11 @@ export function UnderlayNav({ route }: { route: Route }) {
       // Painikkeen väri palaa CSS:n hallintaan (vaalealla sivulla valikko on tumma).
       .set(toggleBtn, { clearProps: 'color' });
 
+    // Jos avaus perutaan kesken (aikajana kelataan taaksepäin), väri ja siirrot palautetaan CSS:lle.
+    tl.eventCallback('onReverseComplete', () => {
+      gsap.set(toggleBtn, { clearProps: 'color' });
+      gsap.set(movingTargets(), { clearProps: 'transform' });
+    });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) tl.timeScale(4);
     tlRef.current = tl;
     return tl;
@@ -163,6 +168,15 @@ export function UnderlayNav({ route }: { route: Route }) {
   }, [buildTimeline]);
 
   const toggle = useCallback(() => setState(!openRef.current), [setState]);
+
+  // Sivua vaihdettaessa (esim. Tietoa → testi) valikkopainikkeen väri palaa aina sivun CSS:n hallintaan,
+  // ettei edellisen sivun tumma väri jää inline-tyyliksi.
+  useEffect(() => {
+    const clear = () => { if (!openRef.current) toggleRef.current?.style.removeProperty('color'); };
+    clear();
+    const t = window.setTimeout(clear, 1200);
+    return () => window.clearTimeout(t);
+  }, [route]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
