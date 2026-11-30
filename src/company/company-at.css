@@ -697,3 +697,7 @@
 .at-hero__fig--l { left: -9%; }
 .at-hero__fig--r { right: -8%; }
 @media (max-width: 1080px) { .at-hero__fig { height: 50%; } .at-hero__fig--l { left: -16%; } .at-hero__fig--r { right: -16%; } }
+
+/* Heron otsikko suoraan, tiiviimpi riviväli Schibsted Groteskille */
+.at-hero__title { transform: none; line-height: 0.92; }
+.at-hero__sub { line-height: 1.45; }
