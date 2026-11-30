@@ -469,6 +469,9 @@ function ChatDemo() {
       <b>Get to Work -avustaja</b>
       <span className="at-chat__tag">Esimerkki</span>
     </div>
+    <div className="co-prompt__chips at-chat__chips" role="group" aria-label="Esimerkkitarpeet">
+      {CHATS.map((c, i) => <button key={c.chip} type="button" className={`co-chip${i === ex ? ' is-on' : ''}`} aria-pressed={i === ex} onClick={() => choose(i)}>{c.chip}</button>)}
+    </div>
     <div ref={box} className="at-chat__body" aria-label="Esimerkkikeskustelu">
       {chat.msgs.slice(0, shown).map((m, k) => <div key={`${run}-${k}`} className={`at-msg${m.me ? ' at-msg--me' : ''}`}>
         {m.photo
@@ -494,10 +497,6 @@ function ChatDemo() {
       <span>Kirjoita tai puhu…</span>
       <Icon n="mic" /><span className="at-chat__send"><Icon n="send" /></span>
     </div>
-    <div className="co-prompt__chips at-chat__chips" role="group" aria-label="Esimerkkitarpeet">
-      {CHATS.map((c, i) => <button key={c.chip} type="button" className={`co-chip${i === ex ? ' is-on' : ''}`} aria-pressed={i === ex} onClick={() => choose(i)}>{c.chip}</button>)}
-    </div>
-    <p className="at-chat__src">Esimerkkikeskustelu. Hinnat ja aikataulut ovat havainnollistavia.</p>
   </div>;
 }
 

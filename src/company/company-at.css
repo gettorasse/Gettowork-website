@@ -667,3 +667,18 @@
 #tavat .at-levels__tab.is-on { background: #fff; }
 #tavat .at-levels__meter i { background: rgb(11 20 80 / 0.1); }
 #tavat .at-levels__meter i.is-f { background: var(--blue); }
+
+/* Chat-demo: esimerkkivalinnat ylös, matala alaosa (pelkkä kenttä), kortti linjassa vasemman sarakkeen kanssa */
+.at-chat { display: flex; flex-direction: column; }
+.at-chat__chips { margin: 0 !important; padding: 12px 16px; border-bottom: 1px solid var(--line); gap: 8px; }
+.at-chat__chips .co-chip { min-height: 34px; padding: 0 14px; font-size: 13px; }
+.at-chat__input { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 12px 12px 20px; background: #fff; }
+@media (min-width: 961px) {
+  .at-how { align-items: stretch; }
+  .at-how > div:first-child { display: flex; flex-direction: column; }
+  .at-how .at-btn--block { margin-top: auto; }
+  .at-how .at-steps { margin-bottom: 32px !important; }
+  .at-chat { margin-top: 0; }
+  .at-chat__body { flex: 1 1 0; height: auto; min-height: 380px; }
+}
+.at-band--navy .at-chat { color: var(--ink); }
