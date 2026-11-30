@@ -807,16 +807,21 @@ function About() {
 
 const PRO_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Get to Work PRO')}`;
 
+const CROWD = [['pipo', 0.7], ['kihara', 0.8], ['lasit', 0.9], ['luumu', 1], ['tweed', 1], ['turkoosi', 0.9], ['vaalea', 0.8], ['pinkki', 0.7]] as const;
+
 function Closing() {
   return <section className="at-end" data-section-dock-hide aria-labelledby="at-close-title">
-    <img className="at-end__img" src={`${IMG}/storefront.webp`} alt="Get to Workin liiketila kadun varrella." loading="lazy" />
-    <div className="at-end__panel">
-      <h2 id="at-close-title" className="at-end__title">Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
-      <div className="at-hero__btns">
-        <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
-        <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ala tienata Get to Workissa</a>
+    <div className="at-end__in">
+      <img className="at-end__logo" src="/group-2.svg" alt="Get to Work" width="500" height="176" loading="lazy" />
+      <h2 id="at-close-title" className="at-end__title" data-reveal>Selitä tarpeesi. <span>Hyvät tyypit saavat sen tehtyä.</span></h2>
+      <div className="at-end__btns" data-reveal>
+        <a className="at-btn at-end__btn" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
+        <a className="at-btn at-end__btn at-end__btn--ghost" href={WORK_HREF}>Ala tienata Get to Workissa</a>
       </div>
       <p className="at-end__foot"><span lang="en">Prompt to done.</span> Kehitämme Get to Workia parhaillaan.</p>
     </div>
+    <ul className="at-end__crowd" aria-hidden="true" data-reveal>
+      {CROWD.map(([n, sc], i) => <li key={n} style={{ ...v('--s', sc), ...v('--i', Math.abs(i - 3.5)) }}><img src={`${IMG}/up-${n}.webp`} alt="" loading="lazy" /></li>)}
+    </ul>
   </section>;
 }
