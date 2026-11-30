@@ -43,7 +43,7 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
     title: 'Tietoa yrityksestä · Get to Work',
     description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarve: me pilkomme työn ja kokoamme siihen yhden tekijän tai kokonaisen Crew\'n.',
     body: `<p>Get to Work</p>
-<h1>Mitä pitäisi saada tehtyä?</h1>
+<h1>Oli tehtävä mikä tahansa, me löydämme sille tekijät.</h1>
 <p>Kerro tarpeesi. Me pilkomme työn osiin, kokoamme siihen oikeat ihmiset ja hoidamme sen maaliin.</p>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ala tienata Get to Workissa</a></p>
 <p>Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa.</p>

@@ -158,7 +158,7 @@ function Shell({ dock, children }: { dock: DockItem[]; children: (ref: React.Ref
 /** Tietoa yrityksestä: koko Get to Workin malli yhdellä sivulla, jokaisesta osiosta vain tärkein. */
 export function Company() {
   return <Shell dock={DOCK}>{ref => <>
-    <Hero headingRef={ref} t1="Mitä pitäisi" t2="saada tehtyä?"
+    <Hero headingRef={ref} t1="Oli tehtävä mikä tahansa," t2="me löydämme sille tekijät."
       sub="Kerro tarpeesi. Me pilkomme työn osiin, kokoamme siihen oikeat ihmiset ja hoidamme sen maaliin."
       primary={{ label: 'Kerro tarpeesi ilmaiseksi', href: ORDER_HREF }} secondary={{ label: 'Ala tienata Get to Workissa', href: '#tyontekijoille' }}
       note="Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa." />
