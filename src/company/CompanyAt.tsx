@@ -356,7 +356,7 @@ const STEPS = [
   { t: 'Kerro tarve', d: 'Puhu tai kirjoita omin sanoin. Sinun ei tarvitse tietää, mitä tarvitset. Kertominen on maksutonta.' },
   { t: 'Tekoäly analysoi ja pilkkoo', d: 'Se kysyy tarkennukset, katsoo kuvat ja pilkkoo työn tehtäviksi ja vuoroiksi.' },
   { t: 'Yksi tekijä tai Crew', d: 'Pieni tarve menee tehtävälistalle, josta tekijät tarjoavat. Isompi kokonaisuus saa oman Crew\'n.' },
-  { t: 'Toteutus livenä', d: 'Näet, kuka on paikalla ja mitä on tehty. Maksu vapautuu, kun työ on kuitattu.' },
+  { t: 'Toteutus livenä', d: 'Näet, kuka on paikalla ja mitä on tehty.' },
 ];
 
 type Msg = { me?: boolean; t?: string; photo?: string };
@@ -639,7 +639,6 @@ function Crews() {
 const PERKS = [
   'Ala tienata heti, ilman omaa yritystä',
   'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde',
-  'Reilun hinnan pohja, maksusuoja ja vakuutus',
   'Tutut tiimit, joiden kanssa olet onnistunut',
   'Polku vastuuseen: Crew Leaderiksi asti',
 ];
@@ -705,8 +704,6 @@ function Workers() {
 // --- Laatu ja luottamus ------------------------------------------------------------------------
 
 const TRUST = [
-  { i: 'euro', t: 'Reilun hinnan pohja', d: 'Tarjous ei voi alittaa alan palkkatasoon perustuvaa minimiä.' },
-  { i: 'doc', t: 'Maksu turvassa, vakuutus mukana', d: 'Maksu vapautuu, kun työ on kuitattu, ja vastuuvakuutus kattaa vahingot.' },
   { i: 'star', t: 'Varmennettu profiili', d: 'Henkilöllisyys, kortit ja pätevyydet tarkistetaan, ja arviot näkyvät.' },
   { i: 'users', t: 'Ihminen päättää', d: 'Tekoäly ehdottaa, mutta pro-tiimi hyväksyy, ketkä työhön valitaan.' },
 ];

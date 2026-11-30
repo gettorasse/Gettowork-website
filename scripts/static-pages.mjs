@@ -55,7 +55,7 @@ ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraava
 <p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong> Ei tehdä mitään yksin: pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Meillä ihmiset ovat lahjakkaita, ja moni osaa enemmän kuin yhden asian.</p>
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
-<ol><li>Kerro tarve omin sanoin.</li><li>Tekoäly analysoi ja pilkkoo työn tehtäviksi.</li><li>Yksi tekijä tai Crew.</li><li>Toteutus livenä, maksu vapautuu kuittauksen jälkeen.</li></ol>
+<ol><li>Kerro tarve omin sanoin.</li><li>Tekoäly analysoi ja pilkkoo työn tehtäviksi.</li><li>Yksi tekijä tai Crew.</li><li>Toteutus livenä.</li></ol>
 <p>Sisäinen pro-tiimi valvoo jokaista työtä. Tekoälyavustajaa kehitetään parhaillaan.</p>
 
 <h2>Kolme tapaa saada työ tehtyä</h2>
@@ -65,11 +65,11 @@ ${list(['Tehtävä: yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.',
 <p>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, jonka asiakas voi tilata uudelleen. Crewit ovat kehitteillä.</p>
 
 <h2>Ala tienata Get to Workissa.</h2>
-${list(['Ala tienata heti, ilman omaa yritystä', 'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde', 'Reilun hinnan pohja, maksusuoja ja vakuutus', 'Tutut tiimit', 'Polku Crew Leaderiksi'])}
+${list(['Ala tienata heti, ilman omaa yritystä', 'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde', 'Tutut tiimit', 'Polku Crew Leaderiksi'])}
 <p><a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ilmoittaudu tekijäksi</a></p>
 
 <h2>Oikea ihminen oikeaan tehtävään.</h2>
-${list(['Reilun hinnan pohja', 'Maksu turvassa', 'Vakuutus mukana', 'Varmennettu profiili', 'Ihminen päättää', 'Lupaus pidetään'])}
+${list(['Varmennettu profiili', 'Ihminen päättää', 'Lupaus pidetään'])}
 
 <h2>Enemmän kuin keikkojen välitys.</h2>
 <p>Get to Work on väliporras omaan palveluun ja paikka lahjakkaille ihmisille. <strong>Homma hoidetaan. Se on lupauksemme.</strong></p>
