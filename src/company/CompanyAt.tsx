@@ -13,7 +13,7 @@ import './company-at.css';
 const EMAIL = 'rasmus@gettowork.fi';
 const ORDER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Työtilaus')}&body=${encodeURIComponent('Mitä pitää saada tehdyksi:\n\nMissä:\n\nMilloin:\n')}`;
 const PARTNER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kumppaniksi')}`;
-const WORK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Töihin Get to Workiin')}`;
+const WORK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Tekijäksi Get to Workiin (beta)')}`;
 const IMG = '/img/tietoa';
 
 /** Otsikko- ja leipätekstifontit (Anton Formulan tilalla, Manrope kuten Airtaskerilla). */
@@ -178,7 +178,7 @@ function Hero({ headingRef }: { headingRef: React.RefObject<HTMLHeadingElement |
       <img className="at-hero__fig at-hero__fig--l" src={`${IMG}/c07-pipo.webp`} alt="" />
       <img className="at-hero__fig at-hero__fig--r" src={`${IMG}/c02-lasit.webp`} alt="" />
       <div className="at-hero__inner">
-        <p className="at-kicker">Get to Work</p>
+        <p className="at-kicker">Get to Work <span className="at-beta">Beta</span></p>
         <h1 id="at-hero-title" ref={headingRef} tabIndex={-1} className="at-hero__title">
           <span>Mitä pitäisi</span> <span className="at-hero__accent">saada tehtyä?</span>
         </h1>
@@ -187,6 +187,7 @@ function Hero({ headingRef }: { headingRef: React.RefObject<HTMLHeadingElement |
           <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
           <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ansaitse Get to Workissa</a>
         </div>
+        <p className="at-hero__beta">Rakennamme Get to Workia. Betan aikana tilaukset toteuttavat vakiintuneet kumppaniyrityksemme.</p>
         <p className="at-hero__foot" lang="en">Better ways to get work done.<br />Better ways to get to work.</p>
       </div>
     </div>
@@ -225,7 +226,7 @@ function Fixes() {
         <p className="at-fix__k">Ongelma</p>
         <p className="at-fix__p">{FIXES[i][0]}</p>
         <span className="at-fix__arrow" aria-hidden="true"><Icon n="arrow" /></span>
-        <p className="at-fix__k at-fix__k--blue">Get to Workissa</p>
+        <p className="at-fix__k at-fix__k--blue">Tavoitteemme</p>
         <p className="at-fix__s">{FIXES[i][1]}</p>
       </div>
       <span className="at-fix__bar" aria-hidden="true"><span key={i} /></span>
@@ -248,7 +249,7 @@ function Why() {
       </div>
     </div>
     <div className="at-wrap">
-      <h3 className="at-h3" data-reveal>Näin ratkaisemme alan tutut ongelmat</h3>
+      <h3 className="at-h3" data-reveal>Tätä ratkaisemme</h3>
       <Fixes />
     </div>
   </section>;
@@ -317,7 +318,7 @@ function WhatWeDo() {
           <b>{s.t}</b><small>{s.d}</small>
         </div>)}
       </div>
-      <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Työt tekevät omat Crew-tiimimme ja vahvistetut kumppanit, siivouksesta ja henkilöstöpalveluista verkkosivuihin, someen ja videoon.</p>
+      <p className="at-note" data-reveal><b>Emme ole perinteinen henkilöstövuokraus, rekrytointipalvelu tai avoin keikka-alusta.</b> Betan aikana työt toteuttavat vakiintuneet kumppaniyrityksemme: käytännön työt siivouksesta tapahtumiin sekä verkkosivut, some ja video.</p>
 
       <div className="at-people">
         <div>
@@ -338,7 +339,7 @@ const STEPS = [
   { t: 'Kerro ongelmasi', d: 'Omin sanoin, kirjoittamalla tai puhumalla. Sinun ei tarvitse tietää, mitä tarvitset. Kertominen on maksutonta.' },
   { t: 'Tekoäly selvittää tarpeen', d: 'Avustaja kysyy olennaiset kysymykset, pyytää tarvittaessa kuvia ja päättelee, mitä ratkaisu vaatii.' },
   { t: 'Saat suunnitelman ja ehdotuksen', d: 'Suora lista siitä, mitä tehdään ja missä järjestyksessä, sekä tekijät, aikataulu ja hinta.' },
-  { t: 'Hyväksy, ja työ alkaa sovitusti', d: 'Voit myös pyytää muutoksia tai hylätä ehdotuksen. Maksat vasta, kun olet hyväksynyt työn.' },
+  { t: 'Hyväksy, ja työ alkaa sovitusti', d: 'Voit myös pyytää muutoksia tai hylätä ehdotuksen. Kumppanimme toteuttaa työn sovitusti.' },
 ];
 
 type Msg = { me?: boolean; t?: string; photo?: string };
@@ -536,7 +537,7 @@ function HowItWorks() {
       </div>
       <div className="at-guard" data-reveal>
         <span className="at-trust__i"><Icon n="shield" /></span>
-        <p><b>Tekoäly toimii tiukoissa raameissa.</b> Se ei lupaa töitä, hintoja tai aikatauluja, joita emme pysty toteuttamaan. Vaativat ja epäselvät työt siirtyvät aina asiantuntijalle.</p>
+        <p><b>Betassa tarpeesi lukee ihminen.</b> Teemme suunnitelman ja tarjouksen tekoälyn avulla ja vastaamme sinulle henkilökohtaisesti. Avustaja, joka keskustelee kanssasi suoraan, on rakenteilla. Se ei tule lupaamaan töitä, hintoja tai aikatauluja, joita emme pysty toteuttamaan.</p>
       </div>
 
       <h3 className="at-h3 at-ink" data-reveal>Oikea tekijä työn vaativuuden mukaan</h3>
@@ -567,7 +568,7 @@ function Crews() {
   const [sRef, sIn] = useInView<HTMLDivElement>(0.5);
   return <section id="crews" className="at-band" aria-labelledby="at-crews-title">
     <div className="at-wrap">
-      <p className="at-kicker at-kicker--blue" lang="en" data-reveal>Our Crews</p>
+      <p className="at-kicker at-kicker--blue" data-reveal><span lang="en">Our Crews</span> · Tätä rakennamme</p>
       <h2 id="at-crews-title" className="at-h2 at-ink" data-reveal>Pienet tiimit. Iso vastuu.</h2>
       <p className="at-lead" data-reveal>Get to Work rakentuu pienistä, itsenäisistä ja ammattitaitoisista tiimeistä, joita kutsumme Creweiksi. Ne toimivat kuin pienten yritysten verkosto yhden yrityksen sisällä: omat nimet, vastuuhenkilöt, erikoisosaaminen ja tavoitteet. Siivouksesta ja logistiikasta verkkosivuihin, someen ja videoon.</p>
 
@@ -603,12 +604,12 @@ function Crews() {
           <div className="at-tile__chips">{SUPPORT.map((s, n) => <span key={s} style={v('--i', n)}><Check />{s}</span>)}</div>
         </div>
         <div className="at-tile" data-reveal style={d(1)}>
-          <p className="at-tile__k">Perusta oma Crew</p>
-          <p className="at-tile__t">Ystävien tai entisten työkavereiden kanssa, kun osaaminen ja soveltuvuus on varmistettu.</p>
+          <p className="at-tile__k">Esimerkiksi: Snow Crew</p>
+          <p className="at-tile__t">Kolme lukiolaista perustaa oman lumijengin ja hoitaa talven pihat omalla nimellään.</p>
         </div>
         <div className="at-tile at-tile--blue" data-reveal style={d(2)}>
-          <p className="at-tile__k">Yrittäjämäistä työtä</p>
-          <p className="at-tile__t">Ilman, että jokaisen tarvitsee perustaa oma yritys.</p>
+          <p className="at-tile__k">Esimerkiksi: palkanlaskija</p>
+          <p className="at-tile__t">Ison yrityksen palkanlaskija tarjoaa päivän kuukaudessa palvelua pienelle yritykselle, jolla omaa ei ole.</p>
         </div>
       </div>
       <p className="at-note" data-reveal>Henkilöstöpalvelut ja erikoistuneet yritykset, kuten markkinointi- ja mediatoimistot, täydentävät Crewejä kumppaneina. <a className="at-link" href={PARTNER_HREF}>Kumppaniksi <span aria-hidden="true">→</span></a></p>
@@ -674,14 +675,14 @@ function Workers() {
         <Pill className="at-pill--lime at-pill--br" icon="grad" t="Koulutus suoritettu!" />
       </div>
       <div>
-        <p className="at-kicker" lang="en" data-reveal>Get to Work</p>
+        <p className="at-kicker" data-reveal><span lang="en">Get to Work</span> · Tätä rakennamme</p>
         <h2 id="at-workers-title" className="at-h2" data-reveal>Paikka, jossa halutaan olla töissä.</h2>
         <p className="at-lead at-lead--on-blue" data-reveal>Henkilöstövuokrauksessa moni tuntee olevansa vain lainassa. Get to Workissa kuulut yhteisöön, jolla on oma identiteetti, kulttuuri ja yhteiset tavoitteet.</p>
         <ul className="at-ticks" data-reveal>
           {PERKS.map(p => <li key={p}><Check />{p}</li>)}
         </ul>
-        <p className="at-lead at-lead--on-blue" data-reveal>Get to Work on paikka myös kokeneille ammattilaisille, ei vain ensimmäistä työpaikkaa etsiville.</p>
-        <a className="at-btn at-btn--white" href={WORK_HREF} data-reveal>Ansaitse Get to Workissa <span aria-hidden="true">→</span></a>
+        <p className="at-lead at-lead--on-blue" data-reveal>Betassa kokoamme ensimmäisiä tekijöitä ja Crewejä, myös kokeneita ammattilaisia. Jätä yhteystietosi, niin kerromme, kun pääset mukaan.</p>
+        <a className="at-btn at-btn--white" href={WORK_HREF} data-reveal>Ilmoittaudu tekijäksi <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div className="at-wrap">
@@ -695,11 +696,11 @@ function Workers() {
 // --- Laatu ja luottamus ------------------------------------------------------------------------
 
 const TRUST = [
-  { i: 'euro', t: 'Hinta ennen aloitusta', d: 'Saat läpinäkyvän ehdotuksen ennen työtä, ja maksat vasta, kun olet hyväksynyt työn.' },
-  { i: 'shield', t: 'Varmennettu osaaminen', d: 'Tehtäväkohtaiset pätevyysvaatimukset sekä tarvittavat luvat ja vakuutukset.' },
-  { i: 'star', t: 'Yhteiset standardit', d: 'Koulutus, laadunvalvonta ja arviot jokaisesta työstä.' },
-  { i: 'users', t: 'Tutut tekijät ja varahenkilöt', d: 'Pysyvät tiimit, ja jos joku estyy, tilalle tulee varahenkilö.' },
-  { i: 'doc', t: 'Yksi vastuullinen kumppani', d: 'PRO-palvelussa Get to Work vastaa työnjohdosta ja lopputuloksesta. Vastuut sovitaan ennen aloitusta.' },
+  { i: 'euro', t: 'Hinta ennen aloitusta', d: 'Saat tarjouksen ennen kuin mitään tehdään.' },
+  { i: 'shield', t: 'Vakiintuneet kumppanit', d: 'Työt tekevät yritykset, joilla on tarvittavat luvat ja vakuutukset.' },
+  { i: 'star', t: 'Palaute jokaisesta työstä', d: 'Kysymme jokaisen työn jälkeen, miten onnistuimme.' },
+  { i: 'users', t: 'Tutut tiimit', d: 'Kumppaniemme vakiintuneet tiimit, ei satunnaisia tekijöitä.' },
+  { i: 'doc', t: 'Yksi yhteyshenkilö', d: 'Get to Work pitää langat käsissä koko tilauksen ajan.' },
   { i: 'ok', t: 'Ihminen vastaa', d: 'Tekoäly auttaa päätöksissä, mutta ihmiset vastaavat ammattitaidosta, turvallisuudesta ja laadusta.' },
 ];
 
@@ -710,7 +711,7 @@ function Profile() {
   return <div ref={ref} className={`at-profile${inView ? ' is-in' : ''}`} data-reveal>
     <img className="at-profile__img" src={`${IMG}/cover-newcomer.webp`} alt="" loading="lazy" />
     <div>
-      <p className="at-profile__tag">Osaamisprofiili · esimerkki</p>
+      <p className="at-profile__tag">Tätä rakennamme · osaamisprofiili</p>
       <p className="at-profile__name">Aino K.</p>
       <p className="at-profile__spec"><span lang="en">Professional · Cleaning Crew</span></p>
       <div className="at-skills">
@@ -841,7 +842,7 @@ function Pro() {
   const [ref, inView] = useInView<HTMLDivElement>(0.3);
   return <section id="pro" className="at-band at-pro" aria-labelledby="at-pro-title">
     <div className="at-wrap">
-      <p className="at-kicker" lang="en" data-reveal>Get to Work PRO</p>
+      <p className="at-kicker" data-reveal><span lang="en">Get to Work PRO</span> · Tulossa</p>
       <h2 id="at-pro-title" className="at-h2" data-reveal>Kun tarvitset kumppanin, et vain tekijöitä.</h2>
       <p className="at-lead at-lead--on-blue" data-reveal>Crew kantaa jo ison vastuun yksittäisestä työstä. PRO on laajempaa ja jatkuvaa yhteistyötä: olemme mukana suunnittelussa, työnjohdossa ja laadussa, ja tekoäly pitää kokonaisuuden koossa. Vähän kuin jäsenyys, jolla Get to Work toimii tiiminne jatkeena.</p>
       <div className="at-pro__grid">
@@ -864,7 +865,7 @@ function Pro() {
           <p className="at-pro__src">Esimerkki</p>
         </div>
       </div>
-      <a className="at-btn at-btn--white" href={PRO_HREF} data-reveal>Kysy PRO:sta <span aria-hidden="true">→</span></a>
+      <a className="at-btn at-btn--white" href={PRO_HREF} data-reveal>Kiinnostaako? Kerro meille <span aria-hidden="true">→</span></a>
     </div>
   </section>;
 }
@@ -879,7 +880,7 @@ function Closing() {
           <a className="at-btn at-btn--pri at-btn--wide" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
           <a className="at-btn at-btn--soft at-btn--wide" href={WORK_HREF}>Ansaitse Get to Workissa</a>
         </div>
-        <p className="at-hero__foot" lang="en">Prompt to done.</p>
+        <p className="at-hero__foot"><span lang="en">Prompt to done.</span> Beta: tilaukset toteuttavat kumppanimme.</p>
       </div>
     </div>
   </section>;
