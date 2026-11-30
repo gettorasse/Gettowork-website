@@ -191,7 +191,7 @@ const BtnLink = ({ b, cls }: { b: Btn; cls: string }) => b.to
   ? <Go to={b.to} className={cls}>{b.label} <span aria-hidden="true">→</span></Go>
   : <a className={cls} href={b.href}>{b.label}</a>;
 
-function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, secondary, note, chips, figs = ['up-pipo', 'up-lasit'] }: {
+function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, secondary, note, chips, figs = ['up-pipo', 'up-lasit-r'] }: {
   headingRef: React.RefObject<HTMLHeadingElement | null>; kicker?: string; t1: string; t2: string; sub: string;
   primary: Btn; secondary: Btn; note?: string; chips?: string[]; figs?: string[];
 }) {
