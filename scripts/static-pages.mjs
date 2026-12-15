@@ -36,50 +36,55 @@ const PAGES = [
 <p>Testaa, minkälainen yrittäjä sinä olet. Löydät syyt, miksi kiire ei lopu, ja näet, mitä sinun kannattaa parantaa ja mihin keskittyä.</p>
 ${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraavat asiakkaat?', 'Mihin aikani oikeasti menee?'])}
 <p>Yrittäjätestissä on 72 lyhyttä väittämää 12 osa-alueelta. Testi vie noin 10 minuuttia, ja tuloksen näet heti: pisteet, tasosi ja yrittäjätyyppisi. <a href="/kysely">Lue lisää testistä</a>.</p>
-<p>Get to Work tekee työn tekemisestä helpompaa. <a href="/tietoa">Tietoa yrityksestä</a>.</p>`,
+<p>Get to Work auttaa yrittäjiä ratkaisemaan liiketoimintansa haasteita. <a href="/tietoa">Tietoa yrityksestä</a>.</p>`,
   },
   {
     path: '/tietoa',
     title: 'Tietoa yrityksestä · Get to Work',
-    description: 'Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun. Kerro tarve: me pilkomme työn ja kokoamme siihen yhden tekijän tai kokonaisen Crew\'n.',
+    description: 'Get to Work auttaa yrittäjiä saavuttamaan tavoitteensa yhdistämällä nykyaikaiset toimintamallit, tekoälyn ja oikean osaamisen.',
     body: `<p>Get to Work</p>
-<h1>Mitä pitäisi saada tehtyä?</h1>
-<p>Kerro tarpeesi. Me pilkomme työn osiin, kokoamme siihen oikeat ihmiset ja hoidamme sen maaliin.</p>
-<p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ala tienata Get to Workissa</a></p>
+<h1>Mitä haluaisit saada aikaan?</h1>
+<p>Kerro tavoitteesi tai haasteesi. Autamme löytämään ratkaisun – oikeilla toimintamalleilla, teknologialla ja osaamisella.</p>
+<p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Tee osaamisestasi työtä</a></p>
 <p>Kehitämme Get to Workia parhaillaan. Ensimmäiset työt toteutamme yhdessä kumppaniyritystemme kanssa.</p>
 
-<h2>Työtä on. Tekijöitä on. Ne eivät vain löydä toisiaan.</h2>
-<p>Keikka-alustalla tekijä jää yksin, henkilöstöfirma myy tunteja ja urakoitsija on hidas. Get to Work yhdistää keikka-alustan helppouden, henkilöstöpalvelun poolin ja urakoitsijan vastuun.</p>
+<h2>Ongelmia on. Osaamista on. Yhdistetään ne.</h2>
+<p>Yrittäjillä on tavoitteita, mutta aika, resurssit tai oikea osaaminen eivät aina riitä. Get to Work yhdistää yritysten tarpeet, nykyaikaiset työkalut ja ongelmanratkaisukykyiset ihmiset.</p>
 
 <h2>Kerro ongelma. Saat ratkaisun.</h2>
-<p><strong>Et tilaa ihmisiä. Tilaat ratkaisun.</strong> Ei tehdä mitään yksin: pieni tarve saa yhden tekijän, isompi kokonaisen Crew'n. Meillä ihmiset ovat lahjakkaita, ja moni osaa enemmän kuin yhden asian.</p>
+<p>Autamme yrittäjiä saavuttamaan tavoitteensa ja ratkaisemaan liiketoimintansa haasteita. <strong>Älä aloita palvelusta. Aloita tavoitteesta.</strong></p>
+${list(['Toimintamallit', 'Oikea osaaminen', 'Teknologia ja tekoäly'])}
 
 <h2 lang="en">Prompt. Plan. Done.</h2>
-<ol><li>Kerro tarve omin sanoin.</li><li>Me suunnittelemme ja pilkomme työn tehtäviksi.</li><li>Yksi tekijä tai Crew.</li><li>Toteutus livenä.</li></ol>
-<p>Sisäinen pro-tiimi valvoo jokaista työtä. Tekoälyavustajaa kehitetään parhaillaan.</p>
+<ol><li>Kerro tavoite.</li><li>Tunnistetaan este.</li><li>Löydetään ratkaisu.</li><li>Get to Work: sovitaan seuraava askel ja autetaan toteutuksessa.</li></ol>
+<p>Tekoälyavustajaa kehitetään parhaillaan. Alkuvaiheessa ihminen käy tarpeesi läpi, ja mahdollisesta toteutuksesta sovitaan erikseen.</p>
 
-<h2>Kolme tapaa saada työ tehtyä</h2>
-${list(['Tehtävä: yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.', 'Urakka: isompi työ urakkana, kokoamme siihen oman Crew’n.', 'PRO: jatkuva yhteistyö suunnittelusta laatuun.'])}
+<h2>Monta tapaa ratkaista ongelma.</h2>
+<p>Ratkaisu voi olla yksittäinen työkalu, toimintamalli tai toteutus osaajan kanssa. Kehitämme myös laajempia yhteistyömalleja.</p>
 
-<h2>Jokainen projekti jättää jälkeensä porukan.</h2>
-<p>Kun ihmiset tekevät projektin yhdessä, heistä syntyy Crew, jonka asiakas voi tilata uudelleen. Crewit ovat kehitteillä.</p>
+<h2>Yhdessä voi saada enemmän aikaan.</h2>
+<p>Kun ratkaisu vaatii erilaista osaamista, tekijöistä voi muodostua tiimi eli Crew. Crewit ovat kehitteillä.</p>
 
-<h2>Ala tienata Get to Workissa.</h2>
-${list(['Ala tienata heti, ilman omaa yritystä', 'Me hoidetaan paperit: Y-tunnus, laskutuspalvelu tai työsuhde', 'Tutut tiimit', 'Polku Crew Leaderiksi'])}
+<h2>Tee osaamisestasi työtä.</h2>
+<p>Haluamme yhdistää ongelmanratkaisukykyiset ihmiset yrityksiin, jotka tarvitsevat juuri heidän osaamistaan.</p>
+${list(['Löydä osaamiseesi sopivia työmahdollisuuksia', 'Tarjoa osaamistasi yli ammattinimikkeiden', 'Tee yhteistyötä muiden osaajien kanssa', 'Kehitä osaamistasi oikeiden ongelmien parissa'])}
 <p><a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Ilmoittaudu tekijäksi</a></p>
 
-<h2>Oikea ihminen oikeaan tehtävään.</h2>
-${list(['Varmennettu profiili', 'Ihminen päättää', 'Lupaus pidetään'])}
+<h2>Oikea ratkaisu oikeaan ongelmaan.</h2>
+<p>Hyvä ratkaisu lähtee oikeasta tarpeesta. Haluamme varmistaa, että osaaminen, keinot ja sovittu lopputulos kohtaavat.</p>
 
-<h2>Enemmän kuin keikkojen välitys.</h2>
-<p>Get to Work on väliporras omaan palveluun ja paikka lahjakkaille ihmisille. <strong>Homma hoidetaan. Se on lupauksemme.</strong></p>
+<h2>Työn tekemisen uusi aika.</h2>
+<p>Maailma on täynnä ratkaisemattomia ongelmia ja hyödyntämätöntä osaamista. Teknologia muuttaa käsitystämme siitä, mitä yksittäinen ihminen pystyy saamaan aikaan. Get to Work auttaa yrittäjiä saavuttamaan tavoitteensa nykyaikaisilla keinoilla ja tarjoaa osaajille kanavan, jonka kautta he voivat muuttaa kykynsä työksi. Meitä kiinnostaa vähemmän ammattinimike ja enemmän se, mitä ihminen pystyy saamaan aikaan.</p>
+<p><strong>Missio:</strong> Auttaa yrittäjiä onnistumaan ja ihmisiä hyödyntämään osaamistaan.</p>
+<p><strong>Visio:</strong> Maailma, jossa hyvät tavoitteet eivät jää saavuttamatta siksi, ettei oikeaa ratkaisua tai osaamista löydetä.</p>
+<p><strong>Yrityksille ratkaisuja. Ihmisille mahdollisuuksia.</strong></p>
 
 <h2>Get to Work PRO (kehitteillä)</h2>
-<p>Kumppani, ei vain tekijöitä: oma vastuuhenkilö, useampi Crew, raportointi ja yksi sopimus.</p>
+<p>Jatkuva yhteistyö ja laajemmat ratkaisukokonaisuudet.</p>
 
-<h2>Selitä tarpeesi. Get to Work saa sen tehtyä.</h2>
+<h2>Kerro tavoitteesi. Otetaan seuraava askel.</h2>
 <p><a href="mailto:${EMAIL}?subject=Ty%C3%B6tilaus">Kerro tarpeesi ilmaiseksi</a></p>
-<p>Prompt to done.</p>`,
+<p>Better ways to get work done. Better ways to get to work.</p>`,
   },
   {
     path: '/kysely',
