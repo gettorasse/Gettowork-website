@@ -12,7 +12,7 @@ import './company-at.css';
 // Asiakas saa yhden selkeän ehdotuksen. Suunnitteilla olevat asiat on merkitty esimerkeiksi.
 
 const EMAIL = 'rasmus@gettowork.fi';
-const ORDER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Työtilaus')}&body=${encodeURIComponent('Mitä pitää saada tehdyksi:\n\nMissä:\n\nMilloin:\n')}`;
+const ORDER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Ratkaistava haaste')}&body=${encodeURIComponent('Mitä haluaisit saavuttaa?\n\nMikä estää sinua tällä hetkellä?\n\n')}`;
 const PARTNER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kumppaniksi')}`;
 const WORK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Tekijäksi Get to Workiin')}`;
 const IMG = '/img/tietoa';
@@ -132,7 +132,7 @@ const DOCK: DockItem[] = [
   { id: 'miksi', label: 'Miksi' },
   { id: 'mita-teemme', label: 'Mitä teemme' },
   { id: 'nain-se-toimii', label: 'Näin se toimii' },
-  { id: 'tavat', label: 'Tilaustavat' },
+  { id: 'tavat', label: 'Ratkaisut' },
   { id: 'crews', label: 'Crewit' },
   { id: 'tyontekijoille', label: 'Tekijöille' },
   { id: 'laatu', label: 'Laatu' },
@@ -281,7 +281,7 @@ const PILLARS = [
 ];
 
 type Maker = { role: string; also?: string; d: string; img: string; pos?: string };
-/** Osaajat, joiden palvelut ovat tilattavissa nyt. Lyhyt rooli ja pieni selitys, kuten Airtaskerin listassa. */
+/** Kuvitetut esimerkit verkostoon sopivasta osaamisesta. */
 const PROS: Maker[] = [
   { role: 'Siivouksen ammattilainen', also: 'Tapahtuma-avustaja', d: 'Toimitilat, rakennus- ja muuttosiivous', img: 'p8-pinkki' },
   { role: 'Verkkosuunnittelija', also: 'Myyjä', d: 'Kotisivut ja verkkokaupat, jotka myyvät', img: 'p2-lasit' },
@@ -501,9 +501,9 @@ function ChatDemo() {
 }
 
 const LEVELS = [
-  { k: 'Tehtävä', fill: 1, d: 'Yksi tekijä nopeasti. Tekijät tarjoavat, sinä valitset.', ex: 'Tekijä kolmeksi tunniksi varastolle, kuvaaja tapahtumaan', who: [['c07-pipo', 'Tekijä']] },
-  { k: 'Urakka', fill: 2, d: 'Isompi työ urakkana. Kokoamme siihen oman Crew’n puolestasi.', ex: 'Ruuvivaraston lajittelu, toimistomuutto, messut', who: [['c06-luumu', 'Crew Leader'], ['c04-vaalea', 'Tekijä'], ['c08-pinkki', 'Tekijä']] },
-  { k: 'PRO', fill: 3, d: 'Jatkuva yhteistyö, jossa olemme mukana suunnittelusta laatuun.', ex: 'Useampi Crew, oma vastuuhenkilö ja kuukausiraportti', who: [['c02-lasit', 'Vastuuhenkilö'], ['c05-punakihara', 'Crew'], ['c07-pipo', 'Crew']] },
+  { k: 'Työkalu', fill: 1, d: 'Joskus oikea työkalu tai toimintamalli riittää.', ex: 'Tekoälyavustaja, automaatio tai uusi työprosessi', who: [['c07-pipo', 'Osaaja']] },
+  { k: 'Toteutus', fill: 2, d: 'Kun tarvitaan tekijä tai tiimi, etsitään sopiva osaaminen.', ex: 'Myynnin automaatio, verkkosivujen kehitys tai prosessin uudistus', who: [['c06-luumu', 'Vastuuhenkilö'], ['c04-vaalea', 'Osaaja'], ['c08-pinkki', 'Osaaja']] },
+  { k: 'Yhteistyö', fill: 3, d: 'Laajempi ja jatkuva kehittäminen tarpeen mukaan. Kehitteillä.', ex: 'Myynnin, markkinoinnin tai yrityksen toimintatapojen kehittäminen', who: [['c02-lasit', 'Vastuuhenkilö'], ['c05-punakihara', 'Osaaja'], ['c07-pipo', 'Osaaja']] },
 ] as const;
 
 function Levels() {
@@ -511,7 +511,7 @@ function Levels() {
   const [i, pick] = useCycle(LEVELS.length, 4200, on);
   const l = LEVELS[i];
   return <div ref={ref} className="at-levels" data-reveal>
-    <div className="at-levels__tabs" role="tablist" aria-label="Tilaustavat">
+    <div className="at-levels__tabs" role="tablist" aria-label="Ratkaisuvaihtoehdot">
       {LEVELS.map((x, n) => <button key={x.k} type="button" role="tab" aria-selected={i === n}
         className={`at-levels__tab${i === n ? ' is-on' : ''}`} onClick={() => pick(n)}>
         <span className="at-levels__meter" aria-hidden="true">{[1, 2, 3].map(s => <i key={s} className={s <= x.fill ? 'is-f' : ''} />)}</span>
@@ -563,7 +563,7 @@ function HowItWorks() {
 function Ways() {
   return <section id="tavat" className="at-band" aria-labelledby="at-ways-title">
     <div className="at-wrap">
-      <p className="at-kicker at-kicker--blue" data-reveal>Tilaaminen</p>
+      <p className="at-kicker at-kicker--blue" data-reveal>Ratkaisuvaihtoehdot</p>
       <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Monta tapaa ratkaista ongelma.</h2>
       <p className="at-lead" data-reveal>Ratkaisu voi olla yksittäinen työkalu, toimintamalli tai toteutus osaajan kanssa. Kehitämme myös laajempia yhteistyömalleja.</p>
       <Levels />
@@ -693,7 +693,7 @@ function Workers() {
         <ul className="at-ticks" data-reveal>
           {PERKS.map(p => <li key={p}><Check />{p}</li>)}
         </ul>
-        <p className="at-lead at-lead--on-blue" data-reveal>Kokoamme parhaillaan ensimmäisiä tekijöitä ja Crewejä. Jätä yhteystietosi, niin kerromme, kun pääset mukaan.</p>
+        <p className="at-lead at-lead--on-blue" data-reveal>Rakennamme parhaillaan osaajaverkostoa. Kerro, mitä osaat, niin voimme yhdistää sinut sopiviin tarpeisiin niiden ilmaantuessa.</p>
         <a className="at-btn at-btn--white" href={WORK_HREF} data-reveal>Ilmoittaudu tekijäksi <span aria-hidden="true">→</span></a>
       </div>
     </div>
