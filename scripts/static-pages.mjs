@@ -34,7 +34,7 @@ const PAGES = [
     description: 'Pyöritätkö sinä yritystä, vai pyörittääkö se sinua? Testaa, minkälainen yrittäjä sinä olet. Yrittäjätesti vie noin 10 minuuttia: löydät syyt ja näet, mitä sinun kannattaa parantaa ja mihin keskittyä.',
     body: `<h1>Pyöritätkö sinä yritystä, vai pyörittääkö se sinua?</h1>
 <p>Testaa, minkälainen yrittäjä sinä olet. Löydät syyt, miksi kiire ei lopu, ja näet, mitä sinun kannattaa parantaa ja mihin keskittyä.</p>
-${list(['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraavat asiakkaat?', 'Mihin aikani oikeasti menee?'])}
+${list(['Miksi aina kiire?', 'Onko hinta kohdallaan?', 'Mistä uusia asiakkaita?', 'Mihin aika menee?'])}
 <p>Yrittäjätestissä on 72 lyhyttä väittämää 12 osa-alueelta. Testi vie noin 10 minuuttia, ja tuloksen näet heti: pisteet, tasosi ja yrittäjätyyppisi. <a href="/kysely">Lue lisää testistä</a>.</p>
 <p>Get to Work kokoaa yritysten ongelmien ympärille oikeat projektitiimit ja johtaa työn maaliin. <a href="/tietoa">Tietoa yrityksestä</a>.</p>`,
   },

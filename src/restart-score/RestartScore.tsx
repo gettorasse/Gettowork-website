@@ -22,7 +22,7 @@ const TITLE_2 = 'vai pyörittääkö se sinua?';
 const TITLE = `${TITLE_1} ${TITLE_2}`;
 const SUBTITLE = 'Testaa, minkälainen yrittäjä sinä olet. Löydät syyt, miksi kiire ei lopu, ja näet, mitä sinun kannattaa parantaa ja mihin keskittyä.';
 const TYPED = `${TITLE} ${SUBTITLE}`;
-const QUESTION_PILLS = ['Miksi kiire ei lopu?', 'Onko hinnoittelu kohdallaan?', 'Mistä seuraavat asiakkaat?', 'Mihin aikani oikeasti menee?'];
+const QUESTION_PILLS = ['Miksi aina kiire?', 'Onko hinta kohdallaan?', 'Mistä uusia asiakkaita?', 'Mihin aika menee?'];
 let typedOnce = false;
 
 /** Testi etenee etusivulla: tausta ja hahmo pysyvät, vain sisältö vaihtuu. */
