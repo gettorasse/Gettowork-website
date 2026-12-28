@@ -7,11 +7,11 @@ import './company-at.css';
 
 // "Tietoa yrityksestä", Airtasker-henkinen vaalea ilme: valkoinen pohja, isot tiiviit otsikot,
 // sininen ja laivastonsininen pinta, kelluvat käyttöliittymäkortit ja Get to Workin omat 3D-hahmot.
-// Konsepti 18.12.2026: ongelmalähtöisesti kootut ja johdetut projektitiimit.
+// The Restart Company
 // Kuvitteelliset esimerkit; osaajayhteisöä rakennetaan parhaillaan.
 
 const EMAIL = 'rasmus@gettowork.fi';
-const ORDER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Ratkaistava haaste')}&body=${encodeURIComponent('Mitä haluaisit saavuttaa?\n\nMikä estää sinua tällä hetkellä?\n\n')}`;
+const ORDER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Yritykseni Restart')}&body=${encodeURIComponent('Mitä haluaisit saavuttaa?\n\nMikä estää sinua tällä hetkellä?\n\n')}`;
 const PARTNER_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kumppaniksi')}`;
 const WORK_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Tekijäksi Get to Workiin')}`;
 const IMG = '/img/tietoa';
@@ -130,6 +130,7 @@ const Face = ({ c, className = '' }: { c: string; className?: string }) =>
 const DOCK: DockItem[] = [
   { id: 'miksi', label: 'Miksi' },
   { id: 'mita-teemme', label: 'Mitä teemme' },
+  { id: 'nopeus', label: 'Nopeus' },
   { id: 'nain-se-toimii', label: 'Näin se toimii' },
   { id: 'tavat', label: 'Esimerkit' },
   { id: 'crews', label: 'Tiimit' },
@@ -157,18 +158,21 @@ function Shell({ dock, children }: { dock: DockItem[]; children: (ref: React.Ref
 /** Tietoa yrityksestä: koko Get to Workin malli yhdellä sivulla, jokaisesta osiosta vain tärkein. */
 export function Company() {
   return <Shell dock={DOCK}>{ref => <>
-    <Hero headingRef={ref} t1="Työ tehdään" t2="yhdessä."
-      sub="Kokoamme oikeat ihmiset oikeiden ongelmien ympärille. Johdamme työn ja viemme ratkaisut maaliin."
-      primary={{ label: 'Kerro tarpeesi ilmaiseksi', href: ORDER_HREF }} secondary={{ label: 'Liity osaajayhteisöön', href: '#tyontekijoille' }}
-      note="Rakennamme parhaillaan osaajayhteisöä. Aloitamme markkinoinnin ja digitaalisen kehityksen projekteista." />
+    <Hero headingRef={ref} kicker="Get to Work · The Restart Company"
+      t1="Jos perustaisit yrityksesi tänään," t2="mitä tekisit toisin?"
+      sub="Autamme vakiintuneita yrityksiä uudistamaan tapaansa tehdä töitä. Tuomme tiimiisi uuden sukupolven osaamista, tekoälyä ja käytännön apua muutoksen toteuttamiseen."
+      primary={{ label: 'Löydä kehityskohteesi', to: '/' }} secondary={{ label: 'Liity osaajayhteisöön', href: '#tyontekijoille' }}
+      note="Tee maksuton yrittäjätesti. Saat 90 päivän Restart-suunnitelman jättämällä yhteystietosi." />
     <Why />
     <WhatWeDo />
+    <Speed />
     <HowItWorks />
     <Ways />
     <Crews />
     <Workers />
     <Quality />
     <About />
+    <FAQ />
     <Closing />
   </>}</Shell>;
 }
@@ -210,7 +214,7 @@ function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, second
         </div>
         {chips && <ul className="at-hero__chips">{chips.map((c, n) => <li key={c}><Icon n={['zap', 'users', 'ok'][n] ?? 'ok'} />{c}</li>)}</ul>}
         {note && <p className="at-hero__beta">{note}</p>}
-        <p className="at-hero__foot" lang="en">Better ways to get work done.<br />Better ways to get to work.</p>
+        <p className="at-hero__foot" lang="en">Better ways to get work done.</p>
       </div>
     </div>
   </section>;
@@ -251,9 +255,9 @@ function Why() {
   return <section id="miksi" className="at-band at-band--blue" aria-labelledby="at-why-title">
     <div className="at-wrap at-split">
       <div>
-        <h2 id="at-why-title" className="at-h2" data-reveal>Kuka kokoaa kokonaisuuden?</h2>
-        <p className="at-lead at-lead--on-blue" data-reveal>Yritykset tarvitsevat ratkaisuja, mutta eivät aina tiedä, mitä osaamista niiden ongelma vaatii. Samaan aikaan osaajat joutuvat hankkimaan projektit, myymään palvelunsa ja hoitamaan hallinnon yksin.</p>
-        <p className="at-lead at-lead--on-blue at-strong" data-reveal>Me yhdistämme osaamisen, yhteisön ja vastuun. Yritys saa ratkaisun, osaaja tiimin ja mahdollisuuden jatkuvuuteen.</p>
+        <h2 id="at-why-title" className="at-h2" data-reveal>Kaikkien ei tarvitse perustaa startupia.</h2>
+        <p className="at-lead at-lead--on-blue" data-reveal>Talot tarvitsevat huoltoa, tavarat kuljetusta ja toimistot siivousta. Yrityksesi on ehkä tehnyt tätä jo vuosikymmeniä. Samalla työpäivään on voinut kertyä viisi järjestelmää, kolme taulukkoa ja monta vaihetta, joiden syytä kukaan ei enää muista.</p>
+        <p className="at-lead at-lead--on-blue at-strong" data-reveal>Mitä jos voisit aloittaa alusta kaikella sillä kokemuksella, joka sinulla on tänään? Me kutsumme sitä Restartiksi.</p>
       </div>
       <div className="at-media" data-reveal>
         <img className="at-media__img" src={`${IMG}/workspace.webp`} alt="Get to Workin tekijöitä saman pöydän ääressä." loading="lazy" />
@@ -261,19 +265,16 @@ function Why() {
         <Pill className="at-pill--lime at-pill--ml" icon="bell" t="Tiimi kootaan!" />
       </div>
     </div>
-    <div className="at-wrap">
-      <h3 className="at-h3" data-reveal>Miten eroamme muista?</h3>
-      <Fixes />
-    </div>
+
   </section>;
 }
 
 // --- Mitä teemme: mikä Get to Work on ja kaksi palvelumallia --------------------------------
 
 const PILLARS = [
-  { i: 'search', t: 'Ongelma ensin', d: 'Selvitämme, mikä oikeasti estää tavoitteen saavuttamisen.' },
-  { i: 'users', t: 'Oikea tiimi', d: 'Kokoamme verkostosta tehtävään sopivan osaamisen.' },
-  { i: 'shield', t: 'Yhteinen vastuu', d: 'Johdamme projektia ja vastaamme sovitusta lopputuloksesta.' },
+  { i: 'search', t: 'Liiketoiminta', d: 'Käymme yhden työn läpi alusta loppuun. Missä aikaa kuluu, kauppa viivästyy tai kate katoaa?' },
+  { i: 'zap', t: 'Teknologia', d: 'Poistamme turhat vaiheet ja kokeilemme, missä automaatio tai tekoäly säästää työtä turvallisesti.' },
+  { i: 'users', t: 'Ihmiset', d: 'Tuomme tarvittavat osaajat tiimisi rinnalle. Kokeilemme uutta työtapaa yhdessä ja opetamme sen käyttäjille.' },
 ];
 
 type Maker = { role: string; d: string; img: string; pos?: string };
@@ -313,10 +314,10 @@ function Pros() {
 function WhatWeDo() {
   return <section id="mita-teemme" className="at-band" aria-labelledby="at-what-title">
     <div className="at-wrap">
-      <p className="at-kicker at-kicker--blue" data-reveal>Mikä Get to Work on</p>
-      <h2 id="at-what-title" className="at-h2 at-ink" data-reveal>Ratkaisu, ei resurssilista.</h2>
-      <p className="at-lead" data-reveal>Get to Work auttaa yrityksiä ratkaisemaan todellisia liiketoiminnan haasteita. Sinun ei tarvitse määritellä ratkaisua, etsiä eri tekijöitä tai johtaa heidän työtään. Me hoidamme kokonaisuuden.</p>
-      <p className="at-big" data-reveal>Älä aloita palvelusta. <span>Aloita tavoitteesta.</span></p>
+      <p className="at-kicker at-kicker--blue" data-reveal>Mikä on Restart?</p>
+      <h2 id="at-what-title" className="at-h2 at-ink" data-reveal>Pidetään se, mikä toimii. Uudistetaan loput.</h2>
+      <p className="at-lead" data-reveal>Sinä tunnet asiakkaasi ja toimialasi. Me autamme löytämään arjesta yhden asian, jonka muuttaminen hyödyttää sekä asiakkaitasi että henkilöstöäsi.</p>
+
 
       <div className="at-sol">
         {PILLARS.map((s, n) => <div key={s.t} className="at-sol__card" data-reveal style={d(n)}>
@@ -328,9 +329,9 @@ function WhatWeDo() {
 
       <div className="at-people">
         <div>
-          <h3 className="at-h3 at-ink" data-reveal>Erilaiset kyvyt. Yksi verkosto.</h3>
-          <p className="at-lead" data-reveal>Rakennamme eri alojen osaajaverkostoa. Projektit kootaan ihmisten kykyjen, ei pelkkien ammattinimikkeiden perusteella. Jokainen tuo tiimiin oman vahvuutensa.</p>
-          <a className="at-btn at-btn--pri at-people__btn" href={ORDER_HREF} data-reveal>Kerro ongelmasi</a>
+          <h3 className="at-h3 at-ink" data-reveal>Uutta osaamista osaksi yritystäsi.</h3>
+          <p className="at-lead" data-reveal>Tarvitsetko markkinoinnin vetäjän muutamaksi kuukaudeksi tai tekijän automatisoimaan tarjousprosessin? Interim-osaaja työskentelee määräajan tiimisi rinnalla. Get to Work johtaa toteutusta ja vastaa sovitusta lopputuloksesta.</p>
+          <a className="at-btn at-btn--pri at-people__btn" href={ORDER_HREF} data-reveal>Kerro osaamistarpeesi</a>
           <p className="at-small" data-reveal>Kuvitettuja esimerkkejä osaamisalueista.</p>
         </div>
         <Pros />
@@ -342,10 +343,10 @@ function WhatWeDo() {
 // --- Näin se toimii: tekoälyavustaja ja työn vaativuus -------------------------------------
 
 const STEPS = [
-  { t: 'Ymmärrämme', d: 'Selvitämme todellisen ongelman, tavoitteen ja esteet.' },
-  { t: 'Suunnittelemme', d: 'Ehdotamme ratkaisua, sovimme rajauksesta, hinnasta ja onnistumisen mittareista.' },
-  { t: 'Kokoamme tiimin', d: 'Valitsemme verkostosta oikeat osaajat ja määrittelemme heidän roolinsa.' },
-  { t: 'Viemme maaliin', d: 'Johdamme työtä, seuraamme etenemistä ja huolehdimme sovitusta toimituksesta.' },
+  { t: 'Tutustutaan', d: 'Tee yrittäjätesti tai kerro suoraan, mikä yrityksessäsi vie liikaa aikaa.' },
+  { t: 'Valitaan kohde', d: 'Mittaamme lähtötilanteen ja sovimme tavoitteesta, aikataulusta ja hinnasta.' },
+  { t: 'Ryhdytään töihin', d: 'Kokoamme tiimin ja toteutamme ensimmäisen rajatun muutoksen yhdessä henkilöstösi kanssa.' },
+  { t: 'Todistetaan tulokset', d: 'Vertaamme tulosta lähtötilanteeseen ja varmistamme, että tiimisi osaa jatkaa itsenäisesti.' },
 ];
 
 type Msg = { me?: boolean; t?: string; photo?: string };
@@ -483,16 +484,18 @@ function ChatDemo() {
 }
 
 const LEVELS = [
-  { k: 'Markkinointi', icon: 'trend', d: 'Markkinointi, joka toimii yhteen.', ex: 'Kohderyhmä, viesti, ilme, sisältö, ostopolku ja seuranta. Tavoitteena enemmän oikeita yhteydenottoja.', who: [['c06-luumu', 'Strategia'], ['c04-vaalea', 'Luova työ'], ['c08-pinkki', 'Teknologia']] },
-  { k: 'Myynti', icon: 'users', d: 'Selkeämpi reitti kiinnostuksesta kauppaan.', ex: 'Myyntiprosessi, asiakashankinta ja CRM. Tavoitteena sujuvampi myyntityö.', who: [['c02-lasit', 'Myynti'], ['c05-punakihara', 'Prosessit'], ['c07-pipo', 'Teknologia']] },
-  { k: 'Prosessit', icon: 'tool', d: 'Vähemmän toistuvaa käsityötä.', ex: 'Työvaiheiden kartoitus, automaatio ja perehdytys. Tavoitteena vapauttaa aikaa olennaiseen.', who: [['c07-pipo', 'Prosessit'], ['c02-lasit', 'Automaatio'], ['c04-vaalea', 'Kehitys']] },
+  { k: 'Markkinointi', icon: 'trend', d: 'Hyvä palvelu jää piiloon.', ex: 'Rakennamme kampanjan ja ostopolun. Mittaamme, kuinka moni kävijä pyytää tarjouksen.', who: [['c06-luumu', 'Strategia'], ['c04-vaalea', 'Luova työ'], ['c08-pinkki', 'Teknologia']] },
+  { k: 'Myynti', icon: 'users', d: 'Tarjouspyynnöt jäävät sähköpostiin.', ex: 'Ohjaamme pyynnöt suoraan CRM:ään, nimeämme vastuuhenkilön ja seuraamme vastausaikaa.', who: [['c02-lasit', 'Myynti'], ['c05-punakihara', 'Prosessit'], ['c07-pipo', 'Teknologia']] },
+  { k: 'Prosessit', icon: 'tool', d: 'Samat tiedot syötetään kolmesti.', ex: 'Yhdistämme tilauksen ja työmääräyksen. Vertaamme kirjaamiseen kuluvaa aikaa ja virheiden määrää.', who: [['c07-pipo', 'Prosessit'], ['c02-lasit', 'Automaatio'], ['c04-vaalea', 'Kehitys']] },
+  { k: 'Asiakaspalvelu', icon: 'users', d: 'Samat kysymykset toistuvat.', ex: 'Kokoamme ohjeet ja otamme käyttöön tekoälyn tekemät vastausluonnokset. Asiakaspalvelija tarkistaa vastauksen.', who: [['c07-pipo', 'Prosessit'], ['c02-lasit', 'Automaatio'], ['c04-vaalea', 'Kehitys']] },
+  { k: 'Johtaminen', icon: 'trend', d: 'Kaikki odottavat yrittäjän päätöstä.', ex: 'Sovimme päätösvallasta ja yhteisestä viikkoraportista. Seuraamme, kuinka moni asia ratkeaa ilman yrittäjää.', who: [['c02-lasit', 'Johto'], ['c05-punakihara', 'Prosessit'], ['c07-pipo', 'Teknologia']] },
+  { k: 'Tekoäly', icon: 'zap', d: 'Tekoälystä on puhuttu, mutta mistä aloittaa?', ex: 'Kokeilemme yhtä työvaihetta, kuten tarjousluonnoksen laatimista. Mittaamme ajan myös tarkistuksineen.', who: [['c07-pipo', 'Prosessit'], ['c02-lasit', 'Automaatio'], ['c04-vaalea', 'Kehitys']] },
 ] as const;
 
 function Levels() {
-  const [ref, on] = useVisible<HTMLDivElement>(0.4);
-  const [i, pick] = useCycle(LEVELS.length, 4200, on);
+  const [i, pick] = useState(0);
   const l = LEVELS[i];
-  return <div ref={ref} className="at-levels" data-reveal>
+  return <div className="at-levels" data-reveal>
     <div className="at-levels__tabs" role="tablist" aria-label="Esimerkkiprojektit">
       {LEVELS.map((x, n) => <button key={x.k} type="button" role="tab" aria-selected={i === n}
         className={`at-levels__tab${i === n ? ' is-on' : ''}`} onClick={() => pick(n)}>
@@ -519,17 +522,17 @@ function HowItWorks() {
   return <section id="nain-se-toimii" className="at-band at-band--navy" aria-labelledby="at-how-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Näin se toimii</p>
-      <h2 id="at-how-title" className="at-h2 at-ink" data-reveal>Ei irrallisia keikkoja. Johdettuja projekteja.</h2>
+      <h2 id="at-how-title" className="at-h2 at-ink" data-reveal>Ideasta käytäntöön.</h2>
       <div className="at-how">
         <div>
-          <p className="at-lead" data-reveal>Kerro, mikä yrityksessäsi ei toimi. Selvitämme, mitä sen ratkaiseminen vaatii, ja johdamme projektin alusta loppuun.</p>
+          <p className="at-lead" data-reveal>Ensimmäinen Restart voi olla yksi rajattu projekti. Jos muutos vaatii pidempää tukea, sovitaan jatkosta yhdessä.</p>
           <ol className="at-steps">
             {STEPS.map((s, i) => <li key={s.t} data-reveal style={d(i)}>
               <span className="at-steps__n">{i + 1}</span>
               <span><b>{s.t}</b><small>{s.d}</small></span>
             </li>)}
           </ol>
-          <a className="at-btn at-btn--pri at-btn--block" href={ORDER_HREF} data-reveal>Kerro tarpeesi ilmaiseksi</a>
+          <a className="at-btn at-btn--pri at-btn--block" href={ORDER_HREF} data-reveal>Suunnitellaan ensimmäinen Restart</a>
         </div>
         <ChatDemo />
       </div>
@@ -546,8 +549,8 @@ function Ways() {
   return <section id="tavat" className="at-band" aria-labelledby="at-ways-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Kuvitteellisia asiakastilanteita</p>
-      <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Ongelma määrittää ratkaisun.</h2>
-      <p className="at-lead" data-reveal>Jos markkinointi ei tuo asiakkaita, ratkaisu ei välttämättä ole lisää mainoksia. Ensin selvitetään, miksi asiakkaat eivät osta. Sitten kootaan tiimi, joka ratkaisee ongelman kokonaisuutena.</p>
+      <h2 id="at-ways-title" className="at-h2 at-ink" data-reveal>Mistä yrityksesi Restart alkaa?</h2>
+      <p className="at-lead" data-reveal>Aloitamme markkinoinnista ja digitaalisesta kehityksestä. Muut esimerkit näyttävät, mihin laajennamme osaajaverkoston kasvaessa. Varmistamme tekijöiden saatavuuden ennen kuin sovimme työstä.</p>
       <Levels />
       <p className="at-note" data-reveal><b>Yksi projektinjohto.</b> Jokaisen osaajan työ palvelee samaa tavoitetta. Get to Work vastaa suunnitelmasta ja sovitusta toteutuksesta.</p>
       <div id="pro" className="at-propill" data-reveal>
@@ -611,10 +614,10 @@ function Crews() {
 // --- Työntekijöille (sininen osio) ja urapolku ----------------------------------------------
 
 const PERKS = [
-  'Me hankimme ja myymme sopivia projekteja.',
-  'Työskentelet muiden osaajien kanssa.',
-  'Saat projektijohdon, yhteiset käytännöt ja tukea.',
-  'Onnistunut työ avaa uusia mahdollisuuksia.',
+  'Saat tiimin, projektinjohdon ja tukea työhösi.',
+  'Opit hyödyntämään yhteisiä tekoälytyökaluja.',
+  'Hyvä yhteistyö voi jatkua seuraavassa projektissa.',
+  'Haluamme palkita tehokkuudesta ja työn laadusta.',
 ];
 
 function Workers() {
@@ -627,8 +630,8 @@ function Workers() {
       </div>
       <div>
         <p className="at-kicker" data-reveal>Osaajille</p>
-        <h2 id="at-workers-title" className="at-h2" data-reveal>Sinun ei tarvitse tehdä kaikkea yksin.</h2>
-        <p className="at-lead at-lead--on-blue" data-reveal>Itsenäinen työ ei saisi tarkoittaa sitä, että myyt, hankit asiakkaat, johdat projektit ja hoidat kaiken yksin. Get to Workista rakennamme ammatillista yhteisöä, johon osaaja voi kuulua.</p>
+        <h2 id="at-workers-title" className="at-h2" data-reveal>Uudistetaan yrityksiä yhdessä.</h2>
+        <p className="at-lead at-lead--on-blue" data-reveal>Rakennamme yhteisöä ihmisille, jotka haluavat yhdistää oman osaamisensa uuteen teknologiaan. Me hankimme asiakkaat ja johdamme projektit. Sinä pääset ratkaisemaan oikeita ongelmia yhdessä muiden tekijöiden kanssa.</p>
         <ul className="at-ticks" data-reveal>
           {PERKS.map(p => <li key={p}><Check />{p}</li>)}
         </ul>
@@ -642,9 +645,9 @@ function Workers() {
 // --- Laatu ja luottamus ------------------------------------------------------------------------
 
 const TRUST = [
-  { i: 'star', t: 'Sopiva osaaminen', d: 'Varmistamme projektin tavoitteeseen sopivat kyvyt ja kokemuksen.' },
-  { i: 'shield', t: 'Johto ja vastuu', d: 'Sovimme onnistumisen mittarit, seuraamme etenemistä ja vastaamme laadusta.' },
-  { i: 'users', t: 'Yhteinen toimintamalli', d: 'Tiimillä on selkeät roolit ja asiakas asioi yhden kumppanin kanssa.' },
+  { i: 'star', t: 'Aika', d: 'Kuinka nopeasti asiakas saa tarjouksen? Paljonko siihen tarvitaan työaikaa?' },
+  { i: 'shield', t: 'Laatu', d: 'Kuinka moni tarjous menee kerralla oikein? Laskemme mukaan korjaukset.' },
+  { i: 'users', t: 'Hyöty', d: 'Miten kustannus tarjousta kohden muuttui, kun mukaan lasketaan myös työkalut?' },
 ];
 
 function Quality() {
@@ -657,8 +660,8 @@ function Quality() {
       </div>
       <div>
         <p className="at-kicker at-kicker--blue" data-reveal>Laatu</p>
-        <h2 id="at-quality-title" className="at-h2 at-ink" data-reveal>Vastuu ei jää asiakkaalle.</h2>
-        <p className="at-lead" data-reveal>Asiakas ei joudu johtamaan joukkoa erillisiä tekijöitä. Get to Work vastaa yhteisestä suunnitelmasta, projektinjohdosta ja sovitusta lopputuloksesta.</p>
+        <h2 id="at-quality-title" className="at-h2 at-ink" data-reveal>Mikä muuttui käytännössä?</h2>
+        <p className="at-lead" data-reveal>Sovimme etukäteen, mistä tunnistamme onnistumisen. Esimerkiksi tarjousprosessissa tarkastelemme kolmea asiaa.</p>
         <ul className="at-trust">
           {TRUST.map((t, i) => <li key={t.t} data-reveal style={d(i)}>
             <span className="at-trust__i"><Icon n={t.i} /></span>
@@ -682,8 +685,8 @@ function About() {
   return <section id="meista" className="at-band at-band--tint" aria-labelledby="at-about-title">
     <div className="at-wrap">
       <p className="at-kicker at-kicker--blue" data-reveal>Meistä</p>
-      <h2 id="at-about-title" className="at-h2 at-ink" data-reveal>Enemmän kuin yksittäinen projekti.</h2>
-      <p className="at-lead" data-reveal>Get to Workin idea on parempi tapa järjestää työ. Jokaisesta projektista jää yhteisöön osaamista, luottamusta ja toimintatapoja. Aloitamme kolmen veljeksen voimin markkinoinnista ja digitaalisesta kehityksestä. Kysynnän ja näyttöjen perusteella laajennamme uusiin osaamisalueisiin, kuten myyntiin, tekoälyyn ja yritysten sisäisiin prosesseihin.</p>
+      <h2 id="at-about-title" className="at-h2 at-ink" data-reveal>Miksi perustimme Get to Workin?</h2>
+      <p className="at-lead" data-reveal>Moni yrittäjä tietää, mitä haluaisi parantaa, mutta arki vie kaiken ajan. Samaan aikaan osaavat ihmiset etsivät tilaisuutta päästä näyttämään kykynsä. Perustimme Get to Workin kolmen veljeksen voimin tuodaksemme nämä ihmiset yhteen.</p>
       <div className="at-sol at-sol--white">
         {MEANING.map((m, n) => <div key={m.t} className="at-sol__card" data-reveal style={d(n)}>
           <span className="at-sol__i"><Icon n={m.i} /></span>
@@ -691,11 +694,11 @@ function About() {
         </div>)}
       </div>
       <div className="at-mv">
-        <div className="at-mv__card" data-reveal><p className="at-kicker at-kicker--blue">Missio</p><p>Koota oikeat ihmiset oikeiden ongelmien ympärille ja kantaa vastuu yhteisestä työstä.</p></div>
-        <div className="at-mv__card at-mv__card--blue" data-reveal style={d(1)}><p className="at-kicker">Visio</p><p>Työelämä, jossa osaajat eivät jää yksin ja yritykset saavat kokonaisia ratkaisuja.</p></div>
+        <div className="at-mv__card" data-reveal><p className="at-kicker at-kicker--blue">Missio</p><p>Autamme yrityksiä uudistumaan yhdistämällä niiden kokemuksen uuden sukupolven osaamiseen ja teknologiaan.</p></div>
+        <div className="at-mv__card at-mv__card--blue" data-reveal style={d(1)}><p className="at-kicker">Visio</p><p>Jokainen yritys voi hyödyntää uusinta teknologiaa ja jokainen osaaja pääsee tekemään merkityksellistä työtä.</p></div>
       </div>
       <p className="at-promise" data-reveal>Yrityksille ratkaisuja. <span>Osaajille yhteisö.</span></p>
-      <p className="at-tagline at-tagline--center" data-reveal>Tulevaisuuden työ tehdään yhdessä.</p>
+      <p className="at-tagline at-tagline--center" data-reveal>The next great companies might already exist.</p>
     </div>
   </section>;
 }
@@ -708,15 +711,63 @@ function Closing() {
   return <section className="at-end" data-section-dock-hide aria-labelledby="at-close-title">
     <div className="at-end__in">
       <img className="at-end__logo" src="/group-2.svg" alt="Get to Work" width="500" height="176" loading="lazy" />
-      <h2 id="at-close-title" className="at-end__title" data-reveal>Kerro ongelmasi. <span>Ratkaistaan se yhdessä.</span></h2>
+      <h2 id="at-close-title" className="at-end__title" data-reveal>Mitä tekisit <span>toisin?</span></h2>
       <div className="at-end__btns" data-reveal>
-        <a className="at-btn at-end__btn" href={ORDER_HREF}>Kerro tarpeesi ilmaiseksi</a>
+        <a className="at-btn at-end__btn" href={ORDER_HREF}>Suunnitellaan ensimmäinen Restart</a>
         <a className="at-btn at-end__btn at-end__btn--ghost" href={WORK_HREF}>Liity osaajayhteisöön</a>
       </div>
-      <p className="at-end__foot">Rakennamme tulevaisuuden tapaa tehdä työtä.</p>
+      <p className="at-end__foot">Get to Work · The Restart Company</p>
     </div>
     <ul className="at-end__crowd" aria-hidden="true" data-reveal>
       {CROWD.map(([n, sc], i) => <li key={n} style={{ ...v('--s', sc), ...v('--i', Math.abs(i - 3.5)) }}><img src={`${IMG}/up-${n}.webp`} alt="" loading="lazy" /></li>)}
     </ul>
+  </section>;
+}
+
+function FAQ() {
+  return <section className="at-band at-band--blue" aria-label="Usein kysyttyä">
+    <div className="at-wrap">
+      <details className="restart-faq">
+        <summary>Usein kysyttyä · Miten Get to Work eroaa muista?</summary>
+        <Fixes />
+      </details>
+    </div>
+  </section>;
+}
+
+const money = new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+function Speed() {
+  const [hours, setHours] = useState(40);
+  const [rate, setRate] = useState(150);
+  const [factor, setFactor] = useState(10);
+  const before = hours * rate;
+  const after = before / factor;
+  const controls = [
+    ['Nykyinen työmäärä', hours, setHours, 1, 160, 1, ' h'],
+    ['Tuntihinta', rate, setRate, 10, 300, 5, ' €'],
+    ['Nopeutustavoite', factor, setFactor, 1, 10, 1, '×'],
+  ] as const;
+  return <section id="nopeus" className="at-band speed" aria-labelledby="speed-title">
+    <div className="at-wrap speed-grid">
+      <div>
+        <p className="at-kicker">Tavoitteemme</p>
+        <strong className="speed-ten">10×</strong>
+        <h2 className="at-h2" id="speed-title">Kuinka paljon nopeammin tämän voisi tehdä?</h2>
+        <p className="at-lead">Etsimme työvaiheita, jotka voimme tehdä kymmenen kertaa nopeammin laadusta tinkimättä. Laskemme mukaan myös tarkistukset ja korjaukset.</p>
+      </div>
+      <div className="speed-box">
+        <h3 className="at-h3 at-ink">Kokeile omilla luvuilla</h3>
+        {controls.map(([label, value, set, min, max, step, unit]) =>
+          <label key={label}>{label}<b>{value}{unit}</b>
+            <input type="range" aria-label={label} aria-valuetext={value + unit} min={min} max={max} step={step} value={value} onChange={e => set(Number(e.target.value))} />
+          </label>)}
+        <div className="speed-results" aria-live="polite">
+          <div>Nykyisin · {hours} h<b>{money.format(before)}</b></div>
+          <div>Tavoite · {(hours / factor).toLocaleString('fi-FI', { maximumFractionDigits: 2 })} h<b>{money.format(after)}</b></div>
+          <div>Mahdollinen säästö<b>{money.format(before - after)}</b></div>
+        </div>
+        <small>Esimerkkilaskelma samalla tuntihinnalla. Todellinen säästö riippuu tehtävästä sekä käyttöönoton ja työkalujen kuluista.</small>
+      </div>
+    </div>
   </section>;
 }

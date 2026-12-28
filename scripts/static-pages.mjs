@@ -36,61 +36,32 @@ const PAGES = [
 <p>Testaa, minkälainen yrittäjä sinä olet. Löydät syyt, miksi kiire ei lopu, ja näet, mitä sinun kannattaa parantaa ja mihin keskittyä.</p>
 ${list(['Miksi aina kiire?', 'Onko hinta kohdallaan?', 'Mistä uusia asiakkaita?', 'Mihin aika menee?'])}
 <p>Yrittäjätestissä on 72 lyhyttä väittämää 12 osa-alueelta. Testi vie noin 10 minuuttia, ja tuloksen näet heti: pisteet, tasosi ja yrittäjätyyppisi. <a href="/kysely">Lue lisää testistä</a>.</p>
-<p>Get to Work kokoaa yritysten ongelmien ympärille oikeat projektitiimit ja johtaa työn maaliin. <a href="/tietoa">Tietoa yrityksestä</a>.</p>`,
+<p>Get to Work auttaa vakiintuneita yrityksiä uudistamaan työtapojaan. <a href="/tietoa">Tietoa yrityksestä</a>.</p>`,
   },
   {
     path: '/tietoa',
-    title: 'Get to Work – Johdetut projektit ja osaajayhteisö',
-    description: 'Kerro yrityksesi haaste. Get to Work selvittää ongelman, kokoaa oikean projektitiimin ja johtaa työn loppuun. Osaajille projekteja, yhteisö ja tukea.',
-    body: `<p>Get to Work</p>
-<h1>Työ tehdään yhdessä.</h1>
-<p>Kokoamme oikeat ihmiset oikeiden ongelmien ympärille. Johdamme työn ja viemme ratkaisut maaliin.</p>
-<p><a href="mailto:${EMAIL}?subject=Ratkaistava%20haaste">Kerro tarpeesi ilmaiseksi</a> · <a href="#tyontekijoille">Liity osaajayhteisöön</a></p>
-<p>Rakennamme parhaillaan osaajayhteisöä. Aloitamme markkinoinnin ja digitaalisen kehityksen projekteista.</p>
-
-<h2 id="miksi">Kuka kokoaa kokonaisuuden?</h2>
-<p>Yritykset tarvitsevat ratkaisuja, mutta eivät aina tiedä, mitä osaamista niiden ongelma vaatii. Samaan aikaan osaajat joutuvat hankkimaan projektit, myymään palvelunsa ja hoitamaan hallinnon yksin. Me yhdistämme osaamisen, yhteisön ja vastuun. Yritys saa ratkaisun, osaaja tiimin ja mahdollisuuden jatkuvuuteen.</p>
-<h3>Miten eroamme muista?</h3>
-<ul><li>Henkilöstövuokraus: painopiste on työntekijän ja työajan välittämisessä. Get to Work kokoaa tiimin ja johtaa työtä.</li><li>Freelancer-markkinapaikka: asiakas etsii usein tekijät ja johtaa kokonaisuutta. Get to Work vastaa yhteisestä lopputuloksesta.</li><li>Kevytyrittäjäpalvelu: tekijä hankkii itse asiakkaat ja projektit. Get to Work hankkii projektit, tiimin ja tuen.</li></ul>
-
-<h2 id="mita-teemme">Ratkaisu, ei resurssilista.</h2>
-<p>Get to Work auttaa yrityksiä ratkaisemaan todellisia liiketoiminnan haasteita. Sinun ei tarvitse määritellä ratkaisua, etsiä eri tekijöitä tai johtaa heidän työtään. Me hoidamme kokonaisuuden.</p>
-${list(['Ongelma ensin', 'Oikea tiimi', 'Yhteinen vastuu'])}
-<p>Rakennamme eri alojen osaajaverkostoa. Projektit kootaan ihmisten kykyjen, ei pelkkien ammattinimikkeiden perusteella. Tarpeen mukaan valitsemme myös työkalut, teknologian ja tekoälyn.</p>
-
-<h2 id="nain-se-toimii">Ei irrallisia keikkoja. Johdettuja projekteja.</h2>
-<ol><li>Ymmärrämme: selvitämme todellisen ongelman, tavoitteen ja esteet.</li><li>Suunnittelemme: ehdotamme ratkaisua, sovimme rajauksesta, hinnasta ja onnistumisen mittareista.</li><li>Kokoamme tiimin: valitsemme verkostosta oikeat osaajat ja määrittelemme heidän roolinsa.</li><li>Viemme maaliin: johdamme työtä, seuraamme etenemistä ja huolehdimme sovitusta toimituksesta.</li></ol>
-<p>Yksi kumppani, yhteinen tavoite ja vastuu kokonaisuudesta. Oikeat projektit suunnitellaan ihmisten kesken, ja toteutuksesta sovitaan erikseen.</p>
-
-<h2 id="tavat">Ongelma määrittää ratkaisun.</h2>
-<p>Jos markkinointi ei tuo asiakkaita, ratkaisu ei välttämättä ole lisää mainoksia. Ensin selvitetään, miksi asiakkaat eivät osta. Sitten kootaan tiimi, joka ratkaisee ongelman kokonaisuutena.</p>
-<p>Kuvitteellinen markkinointiprojekti:</p>
-${list(['Strategia: kohderyhmä, viesti ja markkinoinnin suunta.', 'Luova työ: ilme, sisältö ja asiakkaalle näkyvä kokemus.', 'Teknologia: kanavat, ostopolku, toteutus ja seuranta.'])}
-<p>Get to Work johtaa eri osaajien työtä. Tavoitteena enemmän oikeita yhteydenottoja ja parempi näkyvyys siihen, mikä tuottaa tuloksia.</p>
-<p>Myynnin ja prosessien kehittäminen voivat hyödyntää samaa mallia. Yksi ensimmäisistä tuotteistetuista ratkaisuista on <a href="https://webshow.fi">Webshow</a>, kampanja lanseeraukseen, sesonkiin tai yhteistyöhön.</p>
-
-<h2 id="crews">Oikeat ihmiset. Yksi tiimi.</h2>
-<p>Kokoamme jokaiseen projektiin sopivan tiimin verkoston eri osaajista. Get to Work hankkii projektit ja johtaa työtä. Hyvin yhdessä toimivat tiimit voivat jatkaa seuraaviin projekteihin. Verkostoon voivat liittyä yksittäiset osaajat ja kumppaniyritykset.</p>
-
-<h2 id="tyontekijoille">Sinun ei tarvitse tehdä kaikkea yksin.</h2>
-<p>Get to Workista rakennamme ammatillista yhteisöä, johon osaaja voi kuulua.</p>
-${list(['Me hankimme ja myymme sopivia projekteja.', 'Työskentelet muiden osaajien kanssa.', 'Saat projektijohdon, yhteiset käytännöt ja tukea.', 'Onnistunut työ avaa uusia mahdollisuuksia.'])}
-<p>Rakennamme osaajaverkostoa parhaillaan. Yhteistyön sopimus- ja korvausmallit, mukaan lukien mahdolliset työsuhteet, määritellään erikseen.</p>
-<p><a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Liity osaajayhteisöön</a></p>
-
-<h2 id="laatu">Vastuu ei jää asiakkaalle.</h2>
-<p>Asiakas ei joudu johtamaan joukkoa erillisiä tekijöitä. Get to Work vastaa yhteisestä suunnitelmasta, projektinjohdosta ja sovitusta lopputuloksesta.</p>
-
-<h2 id="meista">Enemmän kuin yksittäinen projekti.</h2>
-<p>Get to Workin idea on parempi tapa järjestää työ. Jokaisesta projektista jää yhteisöön osaamista, luottamusta ja toimintatapoja. Aloitamme kolmen veljeksen voimin markkinoinnista ja digitaalisesta kehityksestä. Kysynnän ja näyttöjen perusteella laajennamme uusiin osaamisalueisiin, kuten myyntiin, tekoälyyn ja yritysten sisäisiin prosesseihin.</p>
-${list(['Projektit kasvattavat asiakasymmärrystä.', 'Tiimit oppivat toimimaan yhdessä ja rakentavat luottamusta.', 'Opit parantavat seuraavaa projektia.'])}
-<p><strong>Missio:</strong> Koota oikeat ihmiset oikeiden ongelmien ympärille ja kantaa vastuu yhteisestä työstä.</p>
-<p><strong>Visio:</strong> Työelämä, jossa osaajat eivät jää yksin ja yritykset saavat kokonaisia ratkaisuja.</p>
-<p><strong>Yrityksille ratkaisuja. Osaajille yhteisö.</strong></p>
-<p>Tulevaisuuden työ tehdään yhdessä.</p>
-
-<h2>Kerro ongelmasi. Ratkaistaan se yhdessä.</h2>
-<p><a href="mailto:${EMAIL}?subject=Ratkaistava%20haaste">Kerro tarpeesi ilmaiseksi</a> · <a href="mailto:${EMAIL}?subject=Tekij%C3%A4ksi%20Get%20to%20Workiin">Liity osaajayhteisöön</a></p>`,
+    title: 'Get to Work – The Restart Company',
+    description: 'Uudistamme vakiintuneiden yritysten työtapoja yhdessä henkilöstön kanssa. Aloita maksuttomalla yrittäjätestillä ja löydä ensimmäinen kehityskohteesi.',
+    body: `<p>Get to Work · The Restart Company</p>
+<h1>Jos perustaisit yrityksesi tänään, mitä tekisit toisin?</h1>
+<p>Autamme vakiintuneita yrityksiä uudistamaan tapaansa tehdä töitä. Tuomme tiimiisi uuden sukupolven osaamista, tekoälyä ja käytännön apua muutoksen toteuttamiseen.</p>
+<p><a href="/">Löydä kehityskohteesi</a> · <a href="#tyontekijoille">Liity osaajayhteisöön</a></p>
+<p>Tee maksuton yrittäjätesti. Saat 90 päivän Restart-suunnitelman jättämällä yhteystietosi.</p>
+<h2>Pidetään se, mikä toimii. Uudistetaan loput.</h2>
+<p>Selvitämme, missä aikaa tai rahaa kuluu turhaan. Kokoamme tiimin, sovimme mittareista ja viemme muutoksen käytäntöön. Interim-osaaja voi työskennellä määräajan henkilöstösi rinnalla.</p>
+<h2 id="nopeus">Kuinka paljon nopeammin tämän voisi tehdä?</h2>
+<p>Etsimme työvaiheita, joissa tavoitteena on 10× nopeus laadusta tinkimättä. Esimerkiksi 40 tunnin työ 150 euron tuntihinnalla maksaa 6 000 euroa ja neljän tunnin työ 600 euroa. Todelliset kulut vaihtelevat.</p>
+<h2>Mistä yrityksesi Restart alkaa?</h2>
+<p>Aloitamme markkinoinnista ja digitaalisesta kehityksestä. <a href="https://webshow.fi">Webshow</a> on tuotteistettu kampanja. Tulevat osaamisalueet riippuvat kysynnästä ja tekijöiden saatavuudesta.</p>
+<ul><li>Markkinointi · Hyvä palvelu jää piiloon. Rakennamme kampanjan ja ostopolun. Mittaamme, kuinka moni kävijä pyytää tarjouksen.</li>
+<li>Myynti · Tarjouspyynnöt jäävät sähköpostiin. Ohjaamme pyynnöt suoraan CRM:ään, nimeämme vastuuhenkilön ja seuraamme vastausaikaa.</li>
+<li>Prosessit · Samat tiedot syötetään kolmesti. Yhdistämme tilauksen ja työmääräyksen. Vertaamme kirjaamiseen kuluvaa aikaa ja virheiden määrää.</li>
+<li>Asiakaspalvelu · Samat kysymykset toistuvat. Kokoamme ohjeet ja otamme käyttöön tekoälyn tekemät vastausluonnokset. Asiakaspalvelija tarkistaa vastauksen.</li>
+<li>Johtaminen · Kaikki odottavat yrittäjän päätöstä. Sovimme päätösvallasta ja yhteisestä viikkoraportista. Seuraamme, kuinka moni asia ratkeaa ilman yrittäjää.</li>
+<li>Tekoäly · Tekoälystä on puhuttu, mutta mistä aloittaa? Kokeilemme yhtä työvaihetta, kuten tarjousluonnoksen laatimista. Mittaamme ajan myös tarkistuksineen.</li></ul>
+<h2 id="tyontekijoille">Uudistetaan yrityksiä yhdessä.</h2>
+<p>Rakennamme kolmen veljeksen voimin osaajayhteisöä. Get to Work hankkii projektit ja johtaa työtä. Korvauksista sovitaan erikseen.</p>
+<p><a href="mailto:${EMAIL}?subject=Restart">Suunnitellaan ensimmäinen Restart</a> · <a href="mailto:${EMAIL}?subject=Tekijaksi">Liity osaajayhteisöön</a></p>`,
   },
   {
     path: '/kysely',
@@ -180,7 +151,7 @@ ${PAGES.map(p => `  <url><loc>${SITE}${p.path === '/' ? '/' : p.path}</loc><last
 
 writeFileSync(new URL('llms.txt', dist), `# Get to Work
 
-> Get to Work (Gettowork Oy, Espoo) ratkaisee yritysten liiketoiminnan haasteita kokoamalla oikeat ihmiset ongelman ympärille. Get to Work ymmärtää ongelman, suunnittelee ratkaisun, kokoaa projektitiimin, johtaa toteutuksen ja vastaa sovitusta lopputuloksesta.
+> Get to Work (Gettowork Oy, Espoo) on The Restart Company. Uudistamme vakiintuneiden yritysten työtapoja teknologian ja osaajatiimien avulla. Get to Work ymmärtää ongelman, suunnittelee ratkaisun, kokoaa projektitiimin, johtaa toteutuksen ja vastaa sovitusta lopputuloksesta.
 
 Get to Work rakentaa osaajayhteisöä, jossa osaajien ei tarvitse myydä, hankkia projekteja ja työskennellä yksin. Yhteinen projektinjohto, käytännöt ja tuki auttavat osaajia onnistumaan. Sopimus- ja korvausmallit sovitaan erikseen. Toiminta alkaa markkinoinnin ja digitaalisen kehityksen projekteista; tavoitteena on laajentua kysynnän ja näyttöjen perusteella. Sivulla näkyvät tiimit ja asiakastilanteet ovat kuvitteellisia esimerkkejä.
 

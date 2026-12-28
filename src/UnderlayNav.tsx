@@ -9,7 +9,7 @@ import './UnderlayNav.css';
 const EMAIL = 'rasmus@gettowork.fi';
 const PHONE_LABEL = '044 236 1914';
 const PHONE_HREF = 'tel:+358442361914';
-const IDEA_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kerro ideastasi')}&body=${encodeURIComponent('Hei Rasmus,\n\nidea, josta haluaisin jutella:\n\n')}`;
+const IDEA_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent('Kerro haasteestasi')}&body=${encodeURIComponent('Hei Rasmus,\n\nyrityksessäni haluaisin uudistaa seuraavan asian:\n\n')}`;
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/gettorasse/' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@gettorasse?_r=1&_t=ZN-9AxQ1UF0XLC' },
@@ -248,7 +248,7 @@ export function UnderlayNav({ route }: { route: Route }) {
               className={`underlay-nav__link-large${route === 'company' ? ' w--current' : ''}`}><span className="underlay-nav__link-label">Tietoa yrityksestä</span></a>
           </li>
           <li data-reveal-l>
-            <a href={IDEA_HREF} onClick={closeAfter} className="underlay-nav__link-large"><span className="underlay-nav__link-label">Kerro ideastasi</span></a>
+            <a href={IDEA_HREF} onClick={closeAfter} className="underlay-nav__link-large"><span className="underlay-nav__link-label">Kerro haasteestasi</span></a>
           </li>
           <li data-reveal-l>
             <a href="https://webshow.fi" target="_blank" rel="noopener" onClick={closeAfter} className="underlay-nav__link-large">

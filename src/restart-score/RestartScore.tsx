@@ -313,7 +313,7 @@ function Report({ rs, ev, selected, start }: { rs: RestartScoreState; ev: Ok; se
 
     <section className="rs-section" aria-labelledby="rs-plan-title">
       <div className="rs-plan-head">
-        <h2 id="rs-plan-title" className="rs-h2">90 päivän ohjelma</h2>
+        <h2 id="rs-plan-title" className="rs-h2">Restart-suunnitelmasi · 90 päivää</h2>
         <button type="button" className="pill outline-pill rs-btn rs-noprint" aria-expanded={planOpen} aria-controls="rs-plan" onClick={() => setPlanOpen(v => !v)}>{planOpen ? 'Piilota' : 'Näytä ohjelma'}</button>
       </div>
       <p className="rs-muted">{LEVER_BY_ID[selected[0]].name} ja {LEVER_BY_ID[selected[1]].name.toLowerCase()} · alkaa {formatFi(start)} · tarkistus päivinä 30, 60 ja 90.</p>
@@ -338,7 +338,7 @@ function Report({ rs, ev, selected, start }: { rs: RestartScoreState; ev: Ok; se
       <Notices rs={rs} />
     </section>
 
-    <Contact />
+    <Contact focus={LEVER_BY_ID[selected[0]].name} />
   </>;
 }
 
@@ -440,7 +440,7 @@ function LeadGate({ payload, onUnlocked }: { payload: Omit<LeadPayload, keyof Le
   );
   return <section className="rs-section rs-gate rs-noprint" aria-labelledby="rs-gate-title">
     <h2 id="rs-gate-title" className="rs-h2">Avaa koko raporttisi</h2>
-    <p className="rs-muted">Kaikki 12 osa-aluetta, omistajan portaat, vahvuudet, varoitusmerkit ja 90 päivän ohjelma. Jätä yhteystietosi, niin raportti avautuu heti.</p>
+    <p className="rs-muted">Kaikki 12 osa-aluetta, omistajan portaat, vahvuudet, varoitusmerkit ja 90 päivän Restart-suunnitelma. Jätä yhteystietosi, niin raportti avautuu heti.</p>
     <form className="rs-gate__form" noValidate onSubmit={submit}>
       {field('name', 'Nimi', 'text', 'name', true)}
       {field('email', 'Sähköposti', 'email', 'email', true)}
@@ -520,17 +520,17 @@ function Plan({ id, open, plans, start }: { id: string; open: boolean; plans: [A
   </div>;
 }
 
-function Contact() {
+function Contact({ focus }: { focus: string }) {
   const [copied, setCopied] = useState(false);
   const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(CONTACT_SUBJECT)}&body=${encodeURIComponent(CONTACT_BODY)}`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(CONTACT_EMAIL); setCopied(true); } catch { setCopied(false); }
   };
   return <section className="rs-section rs-contact" aria-labelledby="rs-contact-title">
-    <h2 id="rs-contact-title" className="rs-h2">Haluatko sparrata seuraavat askeleet?</h2>
-    <p className="rs-muted">Ota tulos mukaan keskusteluun. Käydään läpi, mistä kannattaa aloittaa.</p>
+    <h2 id="rs-contact-title" className="rs-h2">Suunnitellaan ensimmäinen Restart.</h2>
+    <p className="rs-muted">Ensimmäinen kehityskohteesi on <strong>{focus}</strong>. Maksuttomassa keskustelussa rajaamme yhden muutoksen ja sovimme, miten sen hyöty mitataan.</p>
     <div className="rs-actions">
-      <a className="pill white-pill rs-btn rs-noprint" href={href}>Keskustele tuloksesta</a>
+      <a className="pill white-pill rs-btn rs-noprint" href={href}>Sovi maksuton keskustelu</a>
       <button type="button" className="rs-link rs-noprint" onClick={copy}>{copied ? 'Kopioitu' : `Kopioi ${CONTACT_EMAIL}`}</button>
       <span className="rs-print-only">{CONTACT_EMAIL}</span>
     </div>
