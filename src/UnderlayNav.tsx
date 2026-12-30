@@ -36,7 +36,8 @@ function getGsap(): Gsap | null {
 
 export function UnderlayNav({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
-  // Tietoa-sivuilla: palkki piiloutuu alas vieritettäessä ja palaa lasitaustalla ylös vieritettäessä.
+  // Tietoa-sivuilla: sivun alussa palkki on läpinäkyvä heron päällä, alas vieritettäessä se piiloutuu
+  // ja ylös vieritettäessä palaa valkoisella taustalla.
   const light = isCompanyRoute(route);
   const [hidden, setHidden] = useState(false);
   const [glass, setGlass] = useState(false);
@@ -46,14 +47,14 @@ export function UnderlayNav({ route }: { route: Route }) {
     const update = () => {
       raf = 0;
       const y = window.scrollY;
-      setGlass(y > 12);
-      if (y < 80) setHidden(false);
-      else if (y > last + 6) setHidden(true);
-      else if (y < last - 6) setHidden(false);
-      if (Math.abs(y - last) > 6 || y < 80) last = y;
+      if (y <= 12) { setHidden(false); setGlass(false); last = y; return; }
+      if (Math.abs(y - last) <= 6) return;
+      if (y < last) { setHidden(false); setGlass(true); }
+      else if (y > 80) setHidden(true);
+      last = y;
     };
     const onScroll = () => { if (!raf) raf = window.requestAnimationFrame(update); };
-    update();
+    setGlass(last > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => { window.removeEventListener('scroll', onScroll); if (raf) window.cancelAnimationFrame(raf); };
   }, [light]);
@@ -214,7 +215,7 @@ export function UnderlayNav({ route }: { route: Route }) {
   const toHome = go(HOME_PATH, { rs: { view: 'intro', step: 0 } });
   const closeAfter = () => setState(false);
 
-  return <div className={`underlay-nav${light ? ' underlay-nav--light' : ''}${light && hidden && !open ? ' underlay-nav--hide' : ''}${light && glass && !open ? ' underlay-nav--glass' : ''}`} lang="fi">
+  return <div className={`underlay-nav${light ? ' underlay-nav--light' : ''}${light && hidden && !open ? ' underlay-nav--hide' : ''}${light && glass ? ' underlay-nav--ink' : ''}${light && glass && !open ? ' underlay-nav--glass' : ''}${light && open ? ' underlay-nav--open' : ''}`} lang="fi">
     <header className="underlay-nav__header">
       <div className="underlay-nav__bar">
         <div className="underlay-nav__container">

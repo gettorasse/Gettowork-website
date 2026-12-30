@@ -716,15 +716,15 @@
 @media(max-width:850px){.speed-grid{grid-template-columns:1fr}.at .at-levels__tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.at .at-levels__tab{font-size:14px;padding:12px 4px;justify-content:center}.at .at-levels__tab svg{display:none}.at .at-hero__title{font-size:clamp(29px,8.4vw,42px)}}
 
-/* Hero täysleveänä: tummansininen pinta ulottuu reunasta reunaan heti ylävalikon alta */
-.at .at-hero { padding: 76px 0 0; }
-.at .at-hero__card { max-width: none; border-radius: 0; min-height: min(calc(100svh - 76px), 820px); }
+/* Hero täysleveänä: tummansininen pinta ulottuu reunasta reunaan läpinäkyvän ylävalikon alle */
+.at .at-hero { padding: 0; }
+.at .at-hero__card { max-width: none; border-radius: 0; min-height: min(100svh, 896px); padding-top: 76px; }
 @media (min-width: 1081px) {
-  .at .at-hero__fig { height: min(84%, 46vw); }
+  .at .at-hero__fig { height: min(77%, 46vw); }
   .at .at-hero__fig--l { left: max(-8vw, calc(50% - 860px)); }
   .at .at-hero__fig--r { right: max(-3vw, calc(50% - 860px)); }
 }
-@media (max-width: 640px) { .at .at-hero { padding-top: 66px; } .at .at-hero__card { min-height: 0; } }
+@media (max-width: 640px) { .at .at-hero__card { min-height: 0; padding-top: 66px; } }
 
 /* Miksi-osio vaalealla pohjalla */
 .at-why { background: #f7f9ff; }
