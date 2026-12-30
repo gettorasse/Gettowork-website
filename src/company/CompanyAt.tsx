@@ -172,7 +172,6 @@ export function Company() {
     <Workers />
     <Quality />
     <About />
-    <FAQ />
     <Closing />
   </>}</Shell>;
 }
@@ -221,35 +220,6 @@ function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, second
 }
 
 // --- Miksi (sininen osio): ongelma kääntyy ratkaisuksi ------------------------------------
-
-const FIXES = [
-  ['Henkilöstövuokraus', 'Työntekijä ja työaika välitetään asiakkaalle.', 'Get to Work kokoaa tiimin ja johtaa työtä.'],
-  ['Freelancer-markkinapaikka', 'Asiakas etsii tekijät ja johtaa kokonaisuutta.', 'Yksi kumppani vastaa yhteisestä lopputuloksesta.'],
-  ['Kevytyrittäjäpalvelu', 'Tekijä hankkii itse asiakkaat ja projektit.', 'Get to Work hankkii projektit, tiimin ja tuen.'],
-] as const;
-
-function Fixes() {
-  const [ref, on] = useVisible<HTMLDivElement>(0.4);
-  const [i, pick] = useCycle(FIXES.length, 3200, on);
-  return <div ref={ref} className="at-fix" data-reveal>
-    <div className="at-fix__list" role="group" aria-label="Työn tekemisen mallit">
-      {FIXES.map(([p], n) => <button key={p} type="button" aria-pressed={n === i}
-        className={`at-fix__btn${n === i ? ' is-on' : ''}`} onClick={() => pick(n)}>
-        <span className="at-fix__n">{String(n + 1).padStart(2, '0')}</span>{p}
-      </button>)}
-    </div>
-    <div className="at-fix__card" aria-live="polite">
-      <div key={i} className="at-fix__in">
-        <p className="at-fix__k">{FIXES[i][0]}</p>
-        <p className="at-fix__p" style={{ textDecoration: 'none' }}>{FIXES[i][1]}</p>
-        <span className="at-fix__arrow" aria-hidden="true"><Icon n="arrow" /></span>
-        <p className="at-fix__k at-fix__k--blue">Get to Work</p>
-        <p className="at-fix__s">{FIXES[i][2]}</p>
-      </div>
-      <span className="at-fix__bar" aria-hidden="true"><span key={i} /></span>
-    </div>
-  </div>;
-}
 
 function Why() {
   return <section id="miksi" className="at-band at-band--blue" aria-labelledby="at-why-title">
@@ -708,30 +678,18 @@ function About() {
 const CROWD = [['pipo', 0.7], ['kihara', 0.8], ['lasit', 0.9], ['luumu', 1], ['tweed', 1], ['turkoosi', 0.9], ['vaalea', 0.8], ['pinkki', 0.7]] as const;
 
 function Closing() {
-  return <section className="at-end" data-section-dock-hide aria-labelledby="at-close-title">
+  return <section className="at-end" data-section-dock-hide aria-label="Ota yhteyttä">
     <div className="at-end__in">
       <img className="at-end__logo" src="/group-2.svg" alt="Get to Work" width="500" height="176" loading="lazy" />
-      <h2 id="at-close-title" className="at-end__title" data-reveal>Mitä tekisit <span>toisin?</span></h2>
+      <p className="at-end__foot">Get to Work · The Restart Company</p>
       <div className="at-end__btns" data-reveal>
         <a className="at-btn at-end__btn" href={ORDER_HREF}>Suunnitellaan ensimmäinen Restart</a>
         <a className="at-btn at-end__btn at-end__btn--ghost" href={WORK_HREF}>Liity osaajayhteisöön</a>
       </div>
-      <p className="at-end__foot">Get to Work · The Restart Company</p>
     </div>
     <ul className="at-end__crowd" aria-hidden="true" data-reveal>
       {CROWD.map(([n, sc], i) => <li key={n} style={{ ...v('--s', sc), ...v('--i', Math.abs(i - 3.5)) }}><img src={`${IMG}/up-${n}.webp`} alt="" loading="lazy" /></li>)}
     </ul>
-  </section>;
-}
-
-function FAQ() {
-  return <section className="at-band at-band--blue" aria-label="Usein kysyttyä">
-    <div className="at-wrap">
-      <details className="restart-faq">
-        <summary>Usein kysyttyä · Miten Get to Work eroaa muista?</summary>
-        <Fixes />
-      </details>
-    </div>
   </section>;
 }
 
