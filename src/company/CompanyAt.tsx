@@ -219,15 +219,15 @@ function Hero({ headingRef, kicker = 'Get to Work', t1, t2, sub, primary, second
   </section>;
 }
 
-// --- Miksi (sininen osio): ongelma kääntyy ratkaisuksi ------------------------------------
+// --- Miksi (vaalea osio): ongelma kääntyy ratkaisuksi ------------------------------------
 
 function Why() {
-  return <section id="miksi" className="at-band at-band--blue" aria-labelledby="at-why-title">
+  return <section id="miksi" className="at-band at-why" aria-labelledby="at-why-title">
     <div className="at-wrap at-split">
       <div>
-        <h2 id="at-why-title" className="at-h2" data-reveal>Kaikkien ei tarvitse perustaa startupia.</h2>
-        <p className="at-lead at-lead--on-blue" data-reveal>Talot tarvitsevat huoltoa, tavarat kuljetusta ja toimistot siivousta. Yrityksesi on ehkä tehnyt tätä jo vuosikymmeniä. Samalla työpäivään on voinut kertyä viisi järjestelmää, kolme taulukkoa ja monta vaihetta, joiden syytä kukaan ei enää muista.</p>
-        <p className="at-lead at-lead--on-blue at-strong" data-reveal>Mitä jos voisit aloittaa alusta kaikella sillä kokemuksella, joka sinulla on tänään? Me kutsumme sitä Restartiksi.</p>
+        <h2 id="at-why-title" className="at-h2 at-ink" data-reveal>Kaikkien ei tarvitse perustaa startupia.</h2>
+        <p className="at-lead" data-reveal>Talot tarvitsevat huoltoa, tavarat kuljetusta ja toimistot siivousta. Yrityksesi on ehkä tehnyt tätä jo vuosikymmeniä. Samalla työpäivään on voinut kertyä viisi järjestelmää, kolme taulukkoa ja monta vaihetta, joiden syytä kukaan ei enää muista.</p>
+        <p className="at-lead at-why__strong" data-reveal>Mitä jos voisit aloittaa alusta kaikella sillä kokemuksella, joka sinulla on tänään? Me kutsumme sitä Restartiksi.</p>
       </div>
       <div className="at-media" data-reveal>
         <img className="at-media__img" src={`${IMG}/workspace.webp`} alt="Get to Workin tekijöitä saman pöydän ääressä." loading="lazy" />

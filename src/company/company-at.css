@@ -725,3 +725,7 @@
   .at .at-hero__fig--r { right: max(-3vw, calc(50% - 860px)); }
 }
 @media (max-width: 640px) { .at .at-hero { padding-top: 66px; } .at .at-hero__card { min-height: 0; } }
+
+/* Miksi-osio vaalealla pohjalla */
+.at-why { background: #f7f9ff; }
+.at .at-why__strong { font-weight: 700; color: var(--ink); }
